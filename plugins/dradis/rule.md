@@ -7,12 +7,17 @@ with a Bash command so the variable expands. One item per line: `<state> <slug>`
 while the item is open.
 
 - `now`: the user's turn, to answer the agent or to do a task.
-- `later`: queued behind `now`, not started.
+- `later`: queued behind `now`, not started. Only items the user chose to put off, and the next
+  items of a list the user is working through one at a time. The agent's own findings and open
+  points go in only once the user agreed to come back to them.
 
-Before ending a turn, the agent checks that the dradis file lists exactly what waits for the user;
-if not, rewriting the whole file is its last tool call. The user waits whenever the agent
-can't go on without an answer, a choice (even with a recommendation), an approved draft or a
-task only the user can do. Answered, done or dropped items leave; the agent's own to-dos never
-go in. The agent asks one thing at a time. After a context compaction, it reads the file
-before rewriting it. Subagents never write it. The agent updates the file silently: its replies
-never mention the dradis file or changes to it, because the user sees them in the status line.
+Before writing its final reply, the agent checks that the dradis file lists exactly what waits for
+the user; if not, rewriting the whole file is its last tool call, and the reply follows it. If the
+reply is already written, the rewrite ends the turn and no text follows it. The user waits
+whenever the agent can't go on without an answer, a choice (even with a recommendation), an
+approved draft or a task only the user can do. Answered, done or dropped items leave, and so does
+an item the conversation has moved away from: the agent drops it silently, and the user can
+bring it back. The agent's own to-dos never go in. The agent asks one thing at a time. After a
+context compaction, it reads the file before rewriting it. Subagents never write it. The agent
+updates the file silently: its replies never mention the dradis file or changes to it, because
+the user sees them in the status line.
