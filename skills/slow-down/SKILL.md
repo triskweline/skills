@@ -20,6 +20,8 @@ Your job is the items already on the table. If re-reading the code shows you som
 
 ## Start with an overview
 
+If the human has just confirmed which items they want to decide, for example after you sorted out the items you can handle yourself, skip the overview and the 🤖 marks. Keep the items' existing numbers and start with the first item.
+
 The human wants to see the shape of what is open before the first item. Number the items before you write the overview (see below), then group them into the big topics that need deciding.
 
 Give each topic a name, and a short abstract:
