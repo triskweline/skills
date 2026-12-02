@@ -163,6 +163,27 @@ of the install command, which takes any number of skill names.
 
 </details>
 
+### ⚔️ [`/pick-battles`](skills/pick-battles/SKILL.md)
+
+> Cuts a long list of open questions and decisions down to the few where your input improves
+> the work the most. Lists everything else in one line each with how the agent would handle it
+> on its own, waits for you to confirm that list, then goes through your items one at a time.
+
+<details>
+<summary>Install this skill</summary>
+
+> ```bash
+> npx skills add triskweline/skills --global --skill pick-battles \
+>   slow-down
+> ```
+>
+> The first name is the skill itself, the rest are the skills it uses for single steps of its
+> process. They are optional: leave any of them out and the agent tells you in one line what
+> is missing and what it does instead. Drop `--global` to install into the current project instead
+> of your user account.
+
+</details>
+
 ### 🐢 [`/slow-down`](skills/slow-down/SKILL.md)
 
 > Slows down a conversation where the agent raised more open questions or findings than you
