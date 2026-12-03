@@ -114,18 +114,19 @@ of the install command, which takes any number of skill names.
 
 </details>
 
-### 🧹 [`/streamline-instructions`](skills/streamline-instructions/SKILL.md)
+### 🧹 [`/skill-hygiene`](skills/skill-hygiene/SKILL.md)
 
-> Makes instructions for agents clearer and leaner: `AGENTS.md`, skills and sub-agent
-> prompts. A fresh sub-agent looks for repeated and contradictory rules, chains of
-> exceptions, inconsistent terms and overfit rules. Applies what leaves the agent's behavior
-> intact, and brings you only the decisions that would change it.
+> Keeps skills and `AGENTS.md` files coherent and lean as they grow through many edits.
+> Guides agents while they edit instructions, so ideas stay in one place, rules state their
+> purpose, terms stay consistent and nothing contradicts itself. Its streamlining pass has a
+> fresh sub-agent look at whole files after larger edits, applies what leaves the agents'
+> behavior intact, and brings you only the decisions that would change it.
 
 <details>
 <summary>Install this skill</summary>
 
 > ```bash
-> npx skills add triskweline/skills --global --skill streamline-instructions
+> npx skills add triskweline/skills --global --skill skill-hygiene
 > ```
 >
 > Drop `--global` to install into the current project instead of your user account.
