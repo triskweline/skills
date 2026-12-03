@@ -47,6 +47,16 @@ Some text has readers besides agents: templates that other files copy verbatim, 
 that other files link to, and anything tools or tests parse, such as frontmatter. Keep it,
 or change everything that depends on it.
 
+### Consistent terms (firm)
+
+An agent takes a different word as a hint that a different concept is meant. Synonyms make
+it look for differences that don't exist, and an overloaded term makes it apply a rule in the
+wrong place. Name each concept the same way everywhere. When two words mean the same thing,
+use the one the project or the human already uses. When one word is used for two things,
+split it. That much is firm. Define once the concepts that a newcomer wouldn't understand,
+or that differ from their everyday meaning (in a glossary when several sections use them),
+and use them exactly as defined.
+
 ### Start with why
 
 An agent applies rules well when it knows their goal: it can tell whether a situation really
@@ -63,14 +73,11 @@ in one place and refer to it from others. A procedure that serves several uses i
 once. Keep duplication where it makes the control flow clearer, so the reader doesn't have
 to jump away in the middle of a sequence of steps.
 
-### Different readers get their own copy
-
-When instructions are split across files read by different agents (the main agent, its
-sub-agents) or at different times (an always-loaded `AGENTS.md`, a skill loaded on demand, a
-reference file that one step reads), each file must make sense to its own reader. A
-sub-agent sees only its prompt and the files it is told to read, never the main agent's
-instructions. Duplication across these files is intended. Watch for the opposite too: a term
-or rule a reader relies on but never sees.
+When you refer to another place, say why the reader needs it at this point, not just where
+to look: "before writing to a client, read the API guide's 'Messages': it says what clients
+may see" works better than "see the API guide". Where a mistake would be serious or can't be
+undone, put the key point into the reference itself: "write for the client, without our
+internal assessment (details in the API guide's 'Messages')".
 
 ### General rules over chains of exceptions
 
@@ -85,6 +92,37 @@ the next one. Prefer a general rule or a statement of purpose. Watch especially 
 
 Some exceptions are unavoidable. Keep a case when the general statement wouldn't predict it,
 or when the agent would likely get it wrong without it.
+
+### Resolve contradictions, name the tensions
+
+When two rules disagree, an agent picks one more or less at random, often the one it read
+last, or it stops to ask the human about something minor. Rules that prescribe different
+behavior for the same situation, within a file or across files, usually come from a rule
+changed in one place but not in its copy, or an exception added in one section that another
+section doesn't know about. Remove such contradictions.
+
+Some tensions are real: goals that pull in different directions, like the dimensions of a
+code review, or speed and thoroughness. Leave them in, but name the tension, state the goal
+that decides between them, and leave the weighing to the agent's judgement.
+
+### Leave out what the agent would do anyway
+
+Every rule costs context in every session, and a pile of minutiae narrows the agent's
+judgement more than it helps. Leave out rules where you are confident that an Opus-level
+model would do the right thing without them; for a sub-agent prompt, think of the smaller
+model it may run on. When unsure, keep the rule. Don't judge a rule by whether recent runs
+needed it: a rule for a rare case is supposed to sit unused most of the time.
+
+### Avoid overfitting
+
+A rule overfit to one incident costs context in every session, and pushes the agent to apply
+it to situations that only look similar, instead of using its judgement. When a rule grows
+out of one incident, state the class of problem it stands for, not the details of that run.
+A rule that names a specific project, file or error message, or retells what happened once,
+is a sign of overfitting: generalize it, or cut it when an Opus-level model would handle the
+problem on its own. A specific example inside a general rule is fine. In instructions for
+one project, project-specific rules are exactly right. And a rule that guards against a
+severe problem stays, even if it looks specific.
 
 ### Judgement over thresholds
 
@@ -101,16 +139,6 @@ Capitals, MUST, IMPORTANT and bold make an agent apply a rule more broadly and r
 intended, and when everything is emphasized, nothing stands out. State rules plainly, and
 keep emphasis for the few where a mistake would be severe.
 
-### Consistent terms (firm)
-
-An agent takes a different word as a hint that a different concept is meant. Synonyms make
-it look for differences that don't exist, and an overloaded term makes it apply a rule in the
-wrong place. Name each concept the same way everywhere. When two words mean the same thing,
-use the one the project or the human already uses. When one word is used for two things,
-split it. That much is firm. Define once the concepts that a newcomer wouldn't understand,
-or that differ from their everyday meaning (in a glossary when several sections use them),
-and use them exactly as defined.
-
 ### Permissions keep their scope (firm)
 
 Lists of what the agent may do without asking, and what it must never do, often record
@@ -118,25 +146,6 @@ someone's consent. Rewording or restructuring them is fine where it aids clarity
 stays the same: never widen a permission or weaken a limit without discussing it with the
 human. Take care that generalizing doesn't widen one by accident ("may install Ruby and
 Bundler" is not "may install what the project needs").
-
-### Avoid overfitting
-
-A rule overfit to one incident costs context in every session, and pushes the agent to apply
-it to situations that only look similar, instead of using its judgement. When a rule grows
-out of one incident, state the class of problem it stands for, not the details of that run.
-A rule that names a specific project, file or error message, or retells what happened once,
-is a sign of overfitting: generalize it, or cut it when an Opus-level model would handle the
-problem on its own. A specific example inside a general rule is fine. In instructions for
-one project, project-specific rules are exactly right. And a rule that guards against a
-severe problem stays, even if it looks specific.
-
-### Leave out what the agent would do anyway
-
-Every rule costs context in every session, and a pile of minutiae narrows the agent's
-judgement more than it helps. Leave out rules where you are confident that an Opus-level
-model would do the right thing without them; for a sub-agent prompt, think of the smaller
-model it may run on. When unsure, keep the rule. Don't judge a rule by whether recent runs
-needed it: a rule for a rare case is supposed to sit unused most of the time.
 
 ### Separate files earn their place
 
@@ -154,24 +163,14 @@ loses the thread when steps jump between files.
 - Open each separate file with what it covers, or a table of contents, so that a skim leads
   to a full read when the file is relevant.
 
-### Resolve contradictions, name the tensions
+### Different readers get their own copy
 
-When two rules disagree, an agent picks one more or less at random, often the one it read
-last, or it stops to ask the human about something minor. Rules that prescribe different
-behavior for the same situation, within a file or across files, usually come from a rule
-changed in one place but not in its copy, or an exception added in one section that another
-section doesn't know about. Remove such contradictions.
-
-Some tensions are real: goals that pull in different directions, like the dimensions of a
-code review, or speed and thoroughness. Leave them in, but name the tension, state the goal
-that decides between them, and leave the weighing to the agent's judgement.
-
-### Instructions match the project
-
-Instructions rot when the project changes under them: a path moves, a command is renamed, a
-tool is replaced, a referenced section disappears. An agent that follows a stale rule fails
-or improvises. The files, commands, scripts and skills the instructions name should exist
-and do what the text says.
+When instructions are split across files read by different agents (the main agent, its
+sub-agents) or at different times (an always-loaded `AGENTS.md`, a skill loaded on demand, a
+reference file that one step reads), each file must make sense to its own reader. A
+sub-agent sees only its prompt and the files it is told to read, never the main agent's
+instructions. Duplication across these files is intended. Watch for the opposite too: a term
+or rule a reader relies on but never sees.
 
 ### Skill descriptions say what and when
 
