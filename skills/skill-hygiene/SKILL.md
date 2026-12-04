@@ -108,10 +108,12 @@ that decides between them, and leave the weighing to the agent's judgement.
 ### Leave out what the agent would do anyway
 
 Every rule costs context in every session, and a pile of minutiae narrows the agent's
-judgement more than it helps. Leave out rules where you are confident that an Opus-level
-model would do the right thing without them; for a sub-agent prompt, think of the smaller
-model it may run on. When unsure, keep the rule. Don't judge a rule by whether recent runs
-needed it: a rule for a rare case is supposed to sit unused most of the time.
+judgement more than it helps. Leave out rules where you trust an Opus-level model to do the
+right thing without them. That trust is your judgement. Is the right choice the obvious one,
+or one of several reasonable ones? Does it follow from goals the instructions state, or from
+one only the human knows? How costly is a wrong choice? What agents did in past runs is one
+more input, worth as much as it covers: a rule for a rare case may simply not have come up,
+and good behavior may have come from the human asking for it. When unsure, keep the rule.
 
 ### Avoid overfitting
 
