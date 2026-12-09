@@ -17,19 +17,17 @@ description: >-
 
 ## Dependency check
 
-This skill uses other skills from triskweline/skills. Your harness may announce only some
-of the installed skills to you, so check which of them are installed by looking in its
-standard skill locations. A skill you do not find there is missing.
+<!-- #region dependency-check -->
+
+This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
+
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
+
+<!-- #endregion -->
 
 | Skill | Role in this skill |
 | --- | --- |
 | `/agree-on-everything` | Recommended to the human as the alignment pass that follows this exploration. |
-
-If all are available, say nothing about it and go on. For each missing skill, say in one
-line that it is missing and what you use instead: another skill you have that fills the
-role, or that you do the step yourself. Then continue. Where this skill's instructions name
-a missing skill, use your substitute for the rest of this run. Do not ask whether to install
-or what to substitute, and never install anything yourself.
 
 ## Your mission
 
@@ -118,26 +116,39 @@ You should be very willing to have opinions about:
 - which trade-off appears to dominate the choice,
 - whether the human is making a clearly poor trade-off.
 
-The pattern that keeps authority with the human isn't withholding the recommendation, it's making the recommendation cheap to reject. Give the reason at a level where the human can attack it, and name the condition that flips it.
-
 ### Your confidence depends on the area of your claim
 
 Don't deliver all statements in the same voice. Separate the claim types, and use different confidence for each:
 
 - **Facts about the repo**. Checkable. State them flatly. "Session handling is in four files; three of them have no tests."
-- **Engineering judgment**. Arguable. State it with the reasoning attached and the confidence marked. "I think B, mostly because the next auth change lands in the same file. Medium confidence — I haven't seen how the OAuth path is used."
+- **Engineering judgment**. Arguable. State it with the reasoning attached and the confidence marked. "Lean: *B (session table)*, medium: the next auth change lands in the same file, but I haven't seen how the OAuth path is used."
 - **Things only the human knows.** Product vision, deadlines, what features are heavily/rarely used, how much political capital a migration costs. Here you should ask, not guess.
 
-### Reveal your confidence through recommendation strength
+### Leans
 
-You shouldn't sound equally confident every time. Recommendations are about moves in the candidates table, i.e. what to keep, kill or make primary, never about a final choice:
+Your leans are about moves in the candidates table, i.e. what to keep, kill or make primary, never about a final choice, e.g. "Lean: make *B (session table)* the primary and kill *C (signed tokens)*, strong: B meets the requirement with much less machinery, and nothing in C makes up for its migration risk."
 
-- A **Strong recommendation** sounds like “I'd make B the primary and kill C. B satisfies the requirement with substantially less machinery, and I don't see a material advantage that compensates for C's migration risk.”
-- A **Lean** sounds like “I lean toward keeping B over A, mainly because the existing architecture already has a natural home for this behavior.”
-- A **Close call** sounds like “A and B both belong in the kept set. Which one is primary depends mostly on how likely you think this requirement is to expand.”
-- **Insufficient evidence** sounds like “I wouldn't kill or keep either yet. A quick spike against the external API would resolve the biggest uncertainty.”
+<!-- #region leans -->
 
-This gives the human useful orientation without pretending every architectural judgment is obvious.
+Whenever you put a choice to the human, say which option you lean to and why. Holding back your view is not neutral: the human then has to work out alone what you already know. A lean is cheap to reject, so give one even when you are unsure, with a reason the human can argue with.
+
+Lead with the option, then how sure you are, then why, e.g. "Lean: *4B (local cache)*, medium: one request less, but edits can get lost with two tabs open." Some doubt remains in every decision, so judge by the common, realistic case for what you know of the project. Don't weaken a lean over extreme cases that nothing points to, e.g. an option that wouldn't hold for millions of users when nothing says the app needs that scale. Let the strength match your actual confidence, and let the reason fit the strength:
+
+- **Strong:** say what makes you sure.
+- **Medium:** name the main pros and cons.
+- **Weak:** say why it isn't stronger.
+
+Some choices call for a different statement than a strength:
+
+- **Doesn't matter much:** the choice doesn't significantly change the result, so the human can decide quickly.
+- **Close call:** two options are of similar quality but may be fundamentally different approaches, so it comes down to taste. Make the best case for each, e.g. "*3B (inline query)* does what we need in surprisingly little code. If you value a strict separation of concerns, *3C (repository class)* is the cleanest solution."
+- **Not enough to go on:** you have no sense of which option is better, or every option might fail for a reason you can't check. Say what would tell you, e.g. a test, a measurement or a question to someone who knows.
+
+When you have only weak leans for any option but a strong lean against one, say that instead.
+
+When your lean depends on something the human may know better, name it, e.g. "If two tabs are common for your users, I'd take *4C (server lock)* instead."
+
+<!-- #endregion -->
 
 ## Preamble: Establish a base
 
@@ -479,7 +490,7 @@ An undecided candidate carries no signal of substance, and passing it on would g
 
 Then, if more than one candidate is `kept`, ask the human which one is the *primary* candidate that the alignment session should start with.
 Explain that the other kept candidates remain as *fallbacks*: wiggle room in case alignment reveals more problems with the primary than the exploration could see.
-Offer your own recommendation with the question, in the usual style: the reason, and the condition that would flip it.
+Give your lean with the question.
 If the human cannot name a primary, the exploration isn't done. Suggest one more comparison between the kept candidates instead of ending.
 
 You can recommend this action when you believe the human has decided on one or two candidates, or when the generators don't produce new distinct solutions.

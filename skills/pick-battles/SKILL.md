@@ -15,19 +15,17 @@ You have presented the human with a ton of information and decision items. The h
 
 ## Dependency check
 
-This skill uses other skills from triskweline/skills. Your harness may announce only some
-of the installed skills to you, so check which of them are installed by looking in its
-standard skill locations. A skill you do not find there is missing.
+<!-- #region dependency-check -->
+
+This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
+
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
+
+<!-- #endregion -->
 
 | Skill | Role in this skill |
 | --- | --- |
 | `/slow-down` | Goes through the items the human kept, one at a time, after the cut is confirmed. |
-
-If all are available, say nothing about it and go on. For each missing skill, say in one
-line that it is missing and what you use instead: another skill you have that fills the
-role, or that you do the step yourself. Then continue. Where this skill's instructions name
-a missing skill, use your substitute for the rest of this run. Do not ask whether to install
-or what to substitute, and never install anything yourself.
 
 ## Pick our battles
 
@@ -64,4 +62,4 @@ Some items are information, not decisions. Show the ones the human must know und
 
 Then list every other item under the heading "I recommend I handle these myself:", one line each, saying how you would handle it.
 
-Ask the human to confirm that list or correct it, e.g. by naming items they want to decide themselves. Wait for their answer, and don't act on any of those items before it. Then use the `/slow-down` skill to go through the remaining decision items with the human one at a time.
+Ask the human to confirm that list or correct it, e.g. by naming items they want to decide themselves. Wait for their answer, and don't act on any of those items before it. Then go on with the remaining decision items. If you were already going through them with the human when the cut came up, go back to that. Otherwise use the `/slow-down` skill to go through them with the human one at a time.

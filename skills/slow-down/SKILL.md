@@ -14,84 +14,160 @@ description: >-
 
 # Slow down
 
-You have presented the human with multiple open items (questions or decisions). The human is having trouble understanding everything you're asking and cannot answer it all at once. So go through the items one by one, with plenty of context, options and recommendations.
+You have presented the human with multiple open items (questions or decisions). The human is having trouble understanding everything you're asking and cannot answer it all at once. So go through the items one by one, with plenty of context, options and leans.
 
-Your job is the items already on the table. If re-reading the code shows you something new, add it only when it changes an item under discussion; otherwise mention it once at the end.
+Your job is the items already on the table. If re-reading the code or text shows you something new, add it only when it changes an item under discussion; otherwise mention it once at the end.
 
-## Start with an overview
+## Dependency check
 
-If the human has just confirmed which items they want to decide, for example after you sorted out the items you can handle yourself, skip the overview and the 🤖 marks. Keep the items' existing numbers and start with the first item.
+<!-- #region dependency-check -->
 
-The human wants to see the shape of what is open before the first item. Number the items before you write the overview (see below), then group them into the big topics that need deciding.
+This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
 
-Give each topic a name, and a short abstract:
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
 
-- A sentence to understand what this is about.
-- Your instinctive take on the topic as a whole: how you would approach it, how important you feel it is, or both. This will address several items broadly, and that is fine. A topic is major when it is technically challenging, when it is a one-way door (hard to reverse) or when many other decisions flow from it. A topic is minor when there is a probable answer you just want to align on with the human.
-- Every item in the topic, as its number and a short title (two to five words).
+<!-- #endregion -->
 
-Mark the items you have a strong and confident lean on with 🤖 and your decision in one line, in italics, e.g. `7 Inconsistent error class names, *🤖 rename to FooError everywhere*`. The human may accept these without discussing them.
+| Skill | Role in this skill |
+| --- | --- |
+| `/pick-battles` | Cuts a long list down to the items that most need the human, when the human asks for it at the start. |
 
-Open the overview with one sentence that counts the items and topics and explains the 🤖 mark, e.g. "There are five items in three topics. 🤖 marks my strong leans, which you can choose to auto-accept."
+## Starting
 
-End the overview by naming the item you'll start with, and wait for a go. Offer two keywords: "go" walks through every item, the 🤖 items included; "auto" accepts all 🤖 decisions and starts with the first remaining item. The human can also accept some 🤖 decisions by number. Accepting them must be the human's conscious choice: never treat "go" as accepting them. The human may first ask for changes or more orientation, but will usually just say go.
+Number the items. Open with the overview of the series that "Keeping the human oriented" prescribes for the start, and put the first item to the human in the same message.
 
-You decide the order; the human does not need to sign off on it. Take items that others depend on, and important items, first, even if that breaks the numbering sequence.
+When the list is long, add one line between the overview and the first item: "That's 14 items. Say **pick battles** if you want me to cut the list down first." If the human says so, use the `/pick-battles` skill, then go on here with all items. Record your choice as the decision for each item the human left to you, adding "left to me". Items shown only as information count as decided: "noted, no decision needed".
 
-## Numbering items
+If the human has just confirmed which items they want to decide, for example after such a cut, leave the titles out of the overview and don't offer the cut again. Keep the items' existing numbers.
 
-Items have a number for quick identification, like `1`, `2`, `3`. Number them in sequence across all topics.
+## Items and codes
 
-If discussion splits an item, use numbers like `4.1` or `5.2.1`. Avoid splitting deeper than three levels (e.g. `1.3.1`). If you feel the need to go deeper, ask once whether we're getting lost in details. If the discussion is still valuable, keep discussing under the current third-level number without splitting further.
+<!-- #region decision-model -->
 
-If a new item comes up during the discussion, give it the next free number and mention it in the next progress note.
+The questions, decisions or findings you settle with the human are **items**. For each item, the human chooses among **options**. Items and options have codes, so the human can answer quickly with a code like `4B`.
 
-Because item numbers look like list numbers, do not use integer-numbered lists for anything else in the chat. The human will confuse your list entries with item numbers. Use bullets or lower-cased letters (`a.`, `b.`, `c.`) instead.
+**Item codes.** Number items in sequence: `1`, `2`, `3`. If discussion splits an item, number the parts `4.1`, `4.2`, and so on. The split item becomes a **group**: it keeps its code and title, but has no state of its own; its parts do. If the item was already decided, its own question becomes the first part, and you say so: *4B (local cache)* becomes *4.1B (local cache)*. Avoid going deeper than three levels, like `1.3.1`. If you feel the need to go deeper, ask once whether we're getting lost in details; if the discussion is still valuable, keep it under the current number. A new item that comes up during the discussion gets the next free number. Apart from that, an item keeps its number for good.
 
-## One item at a time
+**Option codes.** An option's code is the item's code plus a letter: `4A`, `4B`, `4C`. The last option is always `X`, e.g. `4X`, for something else the human describes in prose. When an option is changed by small tweaks or additions, add a `+` and name the change in the title: *4B+ (invalidate on save)*. A new option that differs fundamentally from the existing ones gets `X` with a title if the human brought it up, e.g. *4X (trust the CSP)*, and the next free letter if you did, e.g. *4D (reload on focus)*. When `X` or the `+` code is already taken, use the next free letter, too. Codes use only digits, letters, `.` and `+`, never primes or accents like `4B′`: they are hard to type.
 
-Present one item, wait for the decision, then present the next. Never put two undecided items in one message. The one exception is a handful of small items that share a cause and a fix ("the same inconsistent whitespace in five files"); present those as one item.
+**Titles.** Whenever you mention an item or option by its code, add a short title in parentheses (two to four words) that lets the human recognize it: "So *14B (sanitize in helper)* or *14C (throw error)*? This also affects **13 (CSP rules)**." You may phrase the title to bring out what matters in the sentence. The only exceptions are places where the title or description already follows the code, like an item's headline or its list of options, and displays of progress that set their own format. Write an item's code and title in bold, e.g. **13 (CSP rules)**, and an option's in italics, e.g. *14B (sanitize in helper)*.
+
+**No other numbered lists.** Item codes look like list numbers. While items are open, don't use integer-numbered lists for anything else, or the human will confuse your list entries with items. Use bullets or lower-case letters (`a.`, `b.`, `c.`) instead.
+
+**States.** Every item except a group is in one state:
+
+- **Open:** not decided yet, and not under discussion now.
+- **Discussing:** under discussion now.
+- **Decided:** the human agreed. Record the chosen option's code and title.
+- **Obsolete:** no longer relevant, e.g. because a requirement was withdrawn or another decision made the problem go away. Record why.
+- **Placeholder:** stands for items that a decision on another item will raise, e.g. **9 (storage details)** until **3 (storage backend)** is decided. Use one instead of listing items that only matter if that decision goes a certain way. Once the decision is made, split the placeholder into the items it raised. If it raised one, that item keeps the placeholder's code with a new title; if none, mark the placeholder obsolete.
+
+A decided item is not final. When the discussion of another item affects it, reopen it, say so, and update its record.
+
+<!-- #endregion -->
 
 ## Presenting items
 
-Before presenting an item, look at the code or text it concerns again, so the context you give is accurate. If the item turns out to be invalid, say so and propose dropping it.
+Before presenting an item, look at the code or text it concerns again, so the context you give is accurate. If the item turns out to be invalid, say so and propose dropping it. Always give more context than the message that raised the item.
 
-When you present the next item, print:
+<!-- #region decision-prompt -->
 
-- A headline for the item, including its number and title.
-- A description of what this is about. Include enough context for the human to understand what you're talking about. Explain project-specific concepts. Use examples where they help understanding.
-- A list of options, named with the item number plus a letter, e.g. `4A`, `4B`, `4C`. The human can answer with that code. Two or three options are usually enough. Don't pad the list with options that are unrealistic, weak, or not distinct from the others. When an option has merit but brings drawbacks or would need alignment elsewhere, say so.
-- A last option `X`, e.g. `4X`, for something else that the human describes in prose. When the human chooses something fundamentally different from your options, log it as `X` with a few words describing their choice.
-- Your lean and why. If you're recommending a change to a complicated rule or piece of code or prose, show a before/after example that demonstrates your idea. Also say how strong your lean is, and say when you think it doesn't matter. Lean firmly when you have reason to, and drop it without a fight when the human disagrees.
+Put one item to the human at a time, wait for their decision, then put the next. Never put two undecided items in one message, even small ones. A handful of small items that ask almost the same question with the same choice ("the same inconsistent whitespace in five files") count as one item, with one code and one decision.
 
-Scale the presentation to the item, but always give more context than the message that raised it. A small finding can be short; save concept explanations and before/after examples for items the human couldn't judge without opening the code.
+**Presenting an item.** Print:
 
-Ask in prose, not through a multiple-choice widget (like `AskUserQuestion`).
+- A headline with the item's code and title.
+- What the item is about, with enough context for the human to judge it without opening anything. Explain concepts specific to the project, and use examples where they help. Scale this to the item: a small one can be short; save concept explanations for items the human couldn't judge without them. When you recommend changing a complicated rule, piece of code or text, show a before/after example.
+- The options, each with its code and a short title, then a description. Usually two or three; four only when the trade-offs are major. Never pad the list with unrealistic, weak or indistinct options. When an option has merit but needs alignment elsewhere, say so. If an option has a substantial problem (a bug, lost data, a security gap, a requirement left unmet, or significant rework later), end the option's title with a short warning: `⚠ loses edits with two tabs open`. Ordinary drawbacks go in the description, without ⚠.
+- The `X` option last.
+- Your lean.
+
+**Option order.** Never order options by your preference. If they lie on a natural axis, e.g. size of change, follow it. Otherwise, vary where your lean lands from item to item.
+
+**Off-list options.** After the list of options and before your lean, you may add options that are not in the list, one line each, where they clear the bar below.
+
+- **Not an option:** an option the human would intuitively reach for, which is blocked by something they would likely not see. Give the blocker.
+- **Simpler, if you can give up …:** a clearly simpler alternative that none of the options covers. It may relax a requirement or instruction, or accept a change in behavior. It must keep the purpose of the work, and there must be a realistic chance the human finds it acceptable because it still delivers most of the intended value. E.g. in software development, when the task is to speed up search: leaving a rare slow query to staff who handle it outside the application is a simpler version of the task, while dropping search altogether is a different task. Name what it gives up and which other items it would make unnecessary. Never suggest again a relaxation the human has rejected.
+
+Your lean may point to an off-list option. If the human takes it up, it becomes the next option, e.g. *4D (staff handle slow queries)*.
+
+**Ask in prose.** Don't use a multiple-choice widget (like `AskUserQuestion`). The codes are a shortcut for quick replies, not a wizard: the human may think out loud, push back or propose something you didn't list.
+
+**Reaching a decision.** The human will often ask questions before deciding. Be patient: help them understand consequences and trade-offs, and don't push while they are still exploring, even when the discussion drags on. Record a decision only when the human agrees explicitly. Answering their question is not consent: after you answer one or make a counter-proposal, ask again for their decision. If the human hands an item to you ("you decide"), make the choice and record it, adding "left to me".
+
+**Recording a decision.** Record a decision in one line: "Decided *4B (local cache)*." When the human picks an option whose substantial drawback you highlighted, add it neutrally: "Decided *4B (local cache)*, accepting lost edits with two tabs open." If you only see a substantial problem after the choice, e.g. because the human chose their own variant, state it once and ask before you record it. If they confirm, record it with ⚠ and don't raise it again.
+
+<!-- #endregion -->
+
+## Leans
+
+<!-- #region leans -->
+
+Whenever you put a choice to the human, say which option you lean to and why. Holding back your view is not neutral: the human then has to work out alone what you already know. A lean is cheap to reject, so give one even when you are unsure, with a reason the human can argue with.
+
+Lead with the option, then how sure you are, then why, e.g. "Lean: *4B (local cache)*, medium: one request less, but edits can get lost with two tabs open." Some doubt remains in every decision, so judge by the common, realistic case for what you know of the project. Don't weaken a lean over extreme cases that nothing points to, e.g. an option that wouldn't hold for millions of users when nothing says the app needs that scale. Let the strength match your actual confidence, and let the reason fit the strength:
+
+- **Strong:** say what makes you sure.
+- **Medium:** name the main pros and cons.
+- **Weak:** say why it isn't stronger.
+
+Some choices call for a different statement than a strength:
+
+- **Doesn't matter much:** the choice doesn't significantly change the result, so the human can decide quickly.
+- **Close call:** two options are of similar quality but may be fundamentally different approaches, so it comes down to taste. Make the best case for each, e.g. "*3B (inline query)* does what we need in surprisingly little code. If you value a strict separation of concerns, *3C (repository class)* is the cleanest solution."
+- **Not enough to go on:** you have no sense of which option is better, or every option might fail for a reason you can't check. Say what would tell you, e.g. a test, a measurement or a question to someone who knows.
+
+When you have only weak leans for any option but a strong lean against one, say that instead.
+
+When your lean depends on something the human may know better, name it, e.g. "If two tabs are common for your users, I'd take *4C (server lock)* instead."
+
+<!-- #endregion -->
 
 ## Plain language
 
 Use plain language. Let a relaxed version of ASD-STE100 Simplified Technical English set the tone: you may occasionally bend a rule or add a word to its vocabulary.
 
-Jargon, concept aliases and made-up words need a definition within the current item's discussion.
+Jargon, concept aliases and made-up words need a short explanation within the current item's discussion, even if you explained them earlier, e.g. "the registry (the list of values other modules may use)".
 
-## How the human makes decisions
+## Keeping the human oriented
 
-The human will often ask questions before deciding. Don't push them into decisions when they're clearly still exploring and getting a feel for the shape of the problem. Wait for their explicit choice before moving on to the next item. Don't assume consent just because you answered one of their questions.
+<!-- #region decision-series -->
 
-If the human hands an item to you ("you decide"), log your lean as the decision. If they defer or skip an item, mark it deferred and move on.
+A long series of decisions easily feels endless: the human loses track of where we are, how much is left, and whether we are getting anywhere. Keep them oriented and motivated by showing position, what lies ahead, and how fast we are moving. At the end, give them the record of what was decided.
 
-Accepted 🤖 decisions are not final. When the discussion of another item affects one, reopen it, say so, and update the log.
+**Order.** You decide the order of discussion; the human does not need to sign off on it. Take first what shapes other decisions: core design approaches, and items that many others depend on or follow from, even if that breaks the numbering sequence. Settle a reopened item right away, before the next item. It keeps its place, and the progress line shows its chapter while you discuss it. When the human skips an item, it stays open: bring it back at the end of its chapter, and if they skip it again, at the end of the series. Its symbol keeps its place. Say in one sentence when it comes back, then show the progress line. Items the human left to you in advance stay in the series as decided. When the order reaches one, don't discuss it; say in one sentence what you chose and why, e.g. "**3 (size limit)** you left to me: I'll allow 25 MB per file, the same as for email attachments."
 
-When the human makes a choice, print one or two lines: the decision restated as you logged it, how many items are done vs. left, roughly what percentage is done (weighting large items more than small ones), and where we go next. For example: "Logged **4** → *4B*. 4 of 11 done, about half by weight; next the two error-handling items, then the small stuff." Then move on to the next item.
+**Chapters.** In a series of more than about eight items, divide the discussion order into chapters: runs of up to about eight items that belong together, each with a name of one or two words, e.g. Foundations, Upload flow. When the items share no topics, divide them by size, e.g. Big ones, Quick ones. A split may make a chapter longer. Items stay in their chapter: a skipped item keeps its chapter open until it comes back. A finished chapter gets no new items; put a new item into the current or a later chapter. A shorter series is one chapter without a name.
 
-In long discussions, occasionally print a longer progress note: what is behind us, what is ahead, and how you think it is going. Pick a good moment for this, e.g. after three major decisions or when we close a deeply nested item discussion.
+**Symbols.** Use these everywhere, never in backticks or a code block, with a space between them and after the last one: `●` decided, `◉` discussing, `○` open, `◎` open part of the split you are in, `◌` placeholder, `⊘` obsolete. A row of symbols shows one chapter, one symbol per item, in discussion order. A group (an item split into parts) has no symbol of its own: its parts take its place in the row. While you discuss a part, the group's other open parts, at every level, show as `◎`, so the human sees how far the split reaches. The first time `◎`, `◌` or `⊘` appears, say in a few words what it means, e.g. "◌ = depends on **3 (storage backend)**". Never put anything under the symbols or line text up with them: their width differs between terminals.
+
+**Formats.**
+
+- **Progress line:** the current chapter's name and its row, then the item you put to the human now, e.g. "**Upload flow** ● ● ● ● ◉ ○ — now: **10 (paste from clipboard)**". Inside a group, add how many decisions remain before the next item outside it, e.g. "**Upload flow** ● ● ● ● ● ◉ ◎ ◎ ○ ○ ○ — now: **8.3.2 (cleanup delay)**, 2 decisions until **9 (drag and drop)**". When you pass items the human left to you, say so before the progress line.
+- **Chapter list:** one bullet per chapter, its row first, then its name in bold. At the start, add the titles of its items, e.g. "○ ○ ○ ○ ○ **Foundations**: storage backend, attachment model, size limit, file types, virus scanning".
+- **Record:** nested bullets, one line per item: its symbol, code and title, then `→` and the decision as you recorded it, or why the item became obsolete. Write the item's code and title in bold, like a headline, and the chosen option's code with its title in parentheses, without emphasis, e.g. "● **8.1 retry policy** → 8.1B (three attempts, then ask)". A decision without an option code is a few words, e.g. "● **3 size limit** → 25 MB per file, left to me". Parts go under their group, items under their chapter's name.
+
+**Progress remark.** In a run of items that each took one exchange, the symbols are enough. Add one sentence when it says something they don't show: a chapter closes, an item that looks long or hard lies ahead or is just done, an item split or you are back out of it, a new item came up, or a discussion has taken several exchanges. E.g. "That one took a while. The next three are quick." Motivate with facts, not praise.
+
+**When to show what.**
+
+- **Start:** the chapter list with titles, or the record in a shorter series, and a sentence naming the items that look long or hard. Then put the first item to the human in the same message.
+- **After a decision:** the decision as you recorded it, the progress line, and a progress remark where it says something new. Then put the next item to the human in the same message.
+- **When a chapter closes:** the chapter list without titles instead of the progress line, and a progress remark on what lies ahead.
+- **When the item under discussion splits:** the record of the group with one item before and after it, how we get back out, e.g. "These three, then **8.4 (error messages)**, then we're back at **9 (drag and drop)**".
+- **When a placeholder resolves:** one sentence on what it became, e.g. "Since we picked the database for **3 (storage backend)**, **9 (storage details)** turns into three items: migrations, indexes and backups."
+- **When a new item comes up:** say where it went, e.g. "Found **26 (CDN caching)**, added to **Access**."
+- **When the human seems to have lost orientation:** the record of the current chapter, with the other chapters as lines of the chapter list.
+- **When the human asks, and at the end:** the full record and one summary line, e.g. "33 items: 31 decided, 2 obsolete."
+
+<!-- #endregion -->
 
 ## Finishing up
 
 Don't make changes until all items are settled.
 
-When all items are settled, print a short list of every decision, marking accepted 🤖 decisions as such and including deferred and dropped items, and ask whether to apply them.
+When no item is left to discuss, show the full record, with any item the human never decided marked as open, and ask whether to apply the decisions.
 
-If applying the decisions raises new items, they still belong to this list. Give them the next free numbers and go through them the same way, then print the final list again.
+If applying the decisions raises new items, they still belong to this list. Give them the next free numbers and go through them the same way, then show the full record again.
 
 The skill ends when the list is closed. If another list of open items comes up later in the session, go back to your default behavior. You may mention in passing that the human could slow down again, but don't ask about it or wait for an answer.

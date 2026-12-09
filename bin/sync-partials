@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Rewrite every partial region in skills/*/SKILL.md from its source.
+
+    bin/sync-partials           # rewrite regions in place
+    bin/sync-partials --check   # report drift and unknown names, change nothing
+
+A skill embeds the partial partials/<name>.md between two mute markers:
+
+    <!-- #region <name> -->
+    ...
+    <!-- #endregion -->
+
+See "Partials" in AGENTS.md. Standard library only, like everything else here.
+"""
+
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PARTIALS_DIR = os.path.join(ROOT, 'partials')
+SKILLS_DIR = os.path.join(ROOT, 'skills')
+
+# The body may not cross another marker, so a missing end marker cannot swallow
+# the prose and regions after it.
+REGION = re.compile(r'(<!-- #region ([a-z0-9-]+) -->\n)'
+                    r'((?:(?!<!--\s*#\s*(?:region|endregion)\b).)*?)'
+                    r'(<!-- #endregion -->)', re.S)
+# Loose on purpose: anything that looks like a marker counts, so a malformed one
+# is reported instead of silently ignored.
+MARKER = re.compile(r'<!--\s*#\s*(region|endregion)\b')
+
+
+def partial_names():
+    return sorted(f[:-3] for f in os.listdir(PARTIALS_DIR) if f.endswith('.md'))
+
+
+def partial_text(name):
+    with open(os.path.join(PARTIALS_DIR, name + '.md'), encoding='utf-8') as f:
+        return f.read().strip('\n')
+
+
+def skill_files():
+    for name in sorted(os.listdir(SKILLS_DIR)):
+        path = os.path.join(SKILLS_DIR, name, 'SKILL.md')
+        if os.path.isfile(path):
+            yield path
+
+
+def synced(text):
+    """Return (new_text, problems) for one SKILL.md."""
+    known = set(partial_names())
+    problems = []
+
+    def fill(match):
+        name = match.group(2)
+        if name not in known:
+            problems.append('unknown partial "%s"' % name)
+            return match.group(0)
+        return match.group(1) + '\n' + partial_text(name) + '\n\n' + match.group(4)
+
+    new = REGION.sub(fill, text)
+    markers = len(MARKER.findall(text))
+    if markers != 2 * len(REGION.findall(text)):
+        problems.append('unbalanced or malformed region markers')
+    return new, problems
+
+
+def main(argv):
+    check = '--check' in argv
+    failed = False
+    for path in skill_files():
+        with open(path, encoding='utf-8') as f:
+            text = f.read()
+        new, problems = synced(text)
+        rel = os.path.relpath(path, ROOT)
+        for problem in problems:
+            print('%s: %s' % (rel, problem))
+            failed = True
+        if problems:
+            continue
+        if new != text:
+            if check:
+                print('%s: regions differ from their partials; run bin/sync-partials' % rel)
+                failed = True
+            else:
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(new)
+                print('%s: synced' % rel)
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

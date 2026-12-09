@@ -15,8 +15,9 @@ that over time, and this suite catches both:
     the body started using a skill the table does not list, or the table still
     lists a skill the body no longer uses.
 
-Deliberately small. The template wording of the section and the README's
-companion install line are not checked; a grep shows drift there in a second.
+Deliberately small. The section's prose is the dependency-check partial, which
+tests/test_partials.py checks. The README's companion install line is not
+checked; a grep shows drift there in a second.
 """
 
 import os

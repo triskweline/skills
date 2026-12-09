@@ -56,28 +56,78 @@ an unquoted value and YAML reads the colon-space as a key/value separator. Quote
 value or make it a block scalar (`description: >-`) when the prose needs punctuation that
 YAML wants for itself.
 
+## Dependencies or shared text
+
+When several skills need the same behavior, they get it in one of two ways.
+
+**A dependency**, when a reasonable user would want to swap it for their own skill or the
+harness's built-in one, and the skill still does its core job without it. `build-alone`
+defaults to `/self-review`, but someone may prefer their own reviewer. Every dependency is
+one more install for users, and a skill installed alone silently loses what the dependency
+did, so a dependency must never carry a skill's core.
+
+**A partial**, when the text is part of how the skill behaves or speaks, so a user who
+installed only this skill must get it: how options are presented, how leans are stated,
+how progress is shown.
+
+### Partials
+
+Each partial's source is `partials/<name>.md`. Look there before writing prose that a
+partial may already cover; a new skill should build on existing partials rather than
+redefine them. When something you add to a skill repeats a substantial part of another
+skill, propose turning it into a partial.
+
+A skill embeds a partial between markers:
+
+    <!-- #region leans -->
+    …
+    <!-- #endregion -->
+
+`bin/sync-partials` rewrites every region from its source. Never edit inside a region: edit
+the partial, then run the script. `tests/test_partials.py` fails when a region differs
+from its source or names a partial that does not exist. To diverge on purpose, a skill
+deletes the markers and owns the text. Ask the human before you remove a region.
+
+The markers say nothing on purpose. An agent that loads an installed skill knows nothing of
+this repo. A path or an explanation in a marker sends it looking for files it does not have.
+
+Write partials so they fit into any skill:
+
+- One concept per partial. Split along topics a skill might want to take or replace on its
+  own. A concept lives in the partial that uses it, and moves to a more basic partial once
+  a second partial needs it.
+- No headings: they clash with the headings of the skill around the region. Structure a
+  partial with bold lead-ins. A long partial may use `####` headings and no other level
+  (the test checks this). Place such a region last in its section, or the text after it
+  reads as part of the partial's last sub-section.
+- Paragraphs and flat bullets only. Partials never include each other and never name other
+  skills; a call to another skill stays in the skill's own prose and its dependency table.
+- A partial should not know the details of other partials. Where it builds on something
+  another one covers, refer to it in abstract terms, e.g. "items with codes and states".
+- Nothing specific to one skill or one domain: `slow-down` is used for writing and
+  strategy, too. Use the terms the existing partials use; the skill's own prose
+  connects them to its world, e.g. "Each question, blocker or decision you discovered is an item."
+- Examples follow the rules of all partials, e.g. a code always comes with its title.
+  Agents copy examples more faithfully than they follow rules.
+- No variables or conditionals. Text that differs between skills goes outside the region.
+
 ## Skills that use other skills declare it in a dependency check
 
 A skill whose instructions tell the agent to use another skill from this repo carries a
 `## Dependency check` section directly after its title and intro paragraph, before any
-other `##` heading. Its prose is this template, verbatim; only the table rows change:
+other `##` heading. It holds the `dependency-check` partial, then a table; only the table
+rows differ between skills:
 
 ```markdown
 ## Dependency check
 
-This skill uses other skills from triskweline/skills. Your harness may announce only some
-of the installed skills to you, so check which of them are installed by looking in its
-standard skill locations. A skill you do not find there is missing.
+<!-- #region dependency-check -->
+…
+<!-- #endregion -->
 
 | Skill | Role in this skill |
 | --- | --- |
 | `/<name>` | <what the skill does in this skill's process, one line> |
-
-If all are available, say nothing about it and go on. For each missing skill, say in one
-line that it is missing and what you use instead: another skill you have that fills the
-role, or that you do the step yourself. Then continue. Where this skill's instructions name
-a missing skill, use your substitute for the rest of this run. Do not ask whether to install
-or what to substitute, and never install anything yourself.
 ```
 
 The table lists exactly the repo skills the body refers to as `/name` in backticks, one row
@@ -95,8 +145,7 @@ the call site invites it to skip the installed skill.
 When you add, remove or rename a reference to another skill, update the table, and the
 install command in the README entry of the skill you changed (see below).
 `tests/test_skill_references.py` fails when a referenced skill does not exist or when a
-table and its body disagree. The template wording and the README are not checked;
-keep them in step by hand.
+table and its body disagree. The README is not checked; keep it in step by hand.
 
 ## The README has one entry per skill
 

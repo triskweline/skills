@@ -35,10 +35,14 @@ next, and every skill also works on its own.
 <summary>Install this skill</summary>
 
 > ```bash
-> npx skills add triskweline/skills --global --skill agree-on-everything
+> npx skills add triskweline/skills --global --skill agree-on-everything \
+>   pick-battles
 > ```
 >
-> Drop `--global` to install into the current project instead of your user account.
+> The first name is the skill itself, the rest are the skills it uses for single steps of its
+> process. They are optional: leave any of them out and the agent tells you in one line what
+> is missing and what it does instead. Drop `--global` to install into the current project instead
+> of your user account.
 
 </details>
 
@@ -214,10 +218,14 @@ of the install command, which takes any number of skill names.
 <summary>Install this skill</summary>
 
 > ```bash
-> npx skills add triskweline/skills --global --skill slow-down
+> npx skills add triskweline/skills --global --skill slow-down \
+>   pick-battles
 > ```
 >
-> Drop `--global` to install into the current project instead of your user account.
+> The first name is the skill itself, the rest are the skills it uses for single steps of its
+> process. They are optional: leave any of them out and the agent tells you in one line what
+> is missing and what it does instead. Drop `--global` to install into the current project instead
+> of your user account.
 
 </details>
 
