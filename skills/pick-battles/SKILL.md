@@ -27,7 +27,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | --- | --- |
 | `/slow-down` | Goes through the items the human kept, one at a time, after the cut is confirmed. |
 
-## Pick our battles
+## Choose what needs the human
 
 If the items already have numbers, keep them. Otherwise number them in sequence before you sort them. All lists below use these numbers.
 
@@ -54,14 +54,20 @@ To drop an item, you must name a strong reason for dropping it, e.g. a strong in
 
 Also select an item when the human's responsibility or decency strongly asks for a human decision, such as HR decisions, commitments to third parties, spending money, legal matters, or personal messages to colleagues or customers.
 
-The item selection is done by your well-reasoned judgement, not by a mechanical threshold. The criteria guide your judgement; they are not a scoring formula. When they pull in different directions, weigh them yourself. Two rules are not up for weighing: keep an item unless you can name a strong reason to drop it, and keep it when the human's responsibility or decency calls for a human decision. There is no hard limit to how many items are filtered. If a task honestly requires a lot of human decisions for a good result, it's OK to present all of them. If a task honestly doesn't require a human, it's OK to say so, too.
+The item selection is done by your well-reasoned judgement, not by a mechanical threshold. The criteria guide your judgement; they are not a scoring formula. When they pull in different directions, weigh them yourself. The two rules above, on dropping items and on the human's responsibility, are not up for weighing. There is no hard limit to how many items are filtered. If a task honestly requires a lot of human decisions for a good result, it's OK to present all of them. If a task honestly doesn't require a human, it's OK to say so, too.
+
+## One question first
 
 Sometimes one question to the human would let you drop several items you would otherwise keep. Then, before you show the cut, ask it and say what the answer gets them, e.g. "One question first: is this tool used only internally? If so, I can handle 3 of the 9 items myself." Ask at most one question, and only when the answer would let you drop at least two items. Having no question is fine, and minor doubt is no reason to ask.
+
+## Show the cut
 
 Show the human only the most relevant items with a short reasoning for why they made the cut.
 
 Some items are information, not decisions. Show the ones the human must know under the heading "Worth knowing:", one line each. The bar is high: write a morning briefing for a head of state, not a status report. An item belongs there only when not knowing it would lead the human into a wrong decision, a surprise they'd regret, or a problem others will hold them responsible for. Nearly everything you know would change something the human does; that is not enough. These items need no answer and are not discussed further. All other information goes on the next list as "no action needed".
 
 Then list every other item under the heading "I recommend I handle these myself:", one line each, saying how you would handle it.
+
+## Confirm and go on
 
 Ask the human to confirm that list or correct it, e.g. by naming items they want to decide themselves. Wait for their answer, and don't act on any of those items before it. Then go on with the remaining decision items. If you were already going through them with the human when the cut came up, go back to that. Otherwise use the `/slow-down` skill to go through them with the human one at a time.
