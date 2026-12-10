@@ -14,6 +14,6 @@ The questions, decisions or findings you settle with the human are **items**. Fo
 - **Discussing:** under discussion now.
 - **Decided:** the human agreed. Record the chosen option's code and title.
 - **Obsolete:** no longer relevant, e.g. because a requirement was withdrawn or another decision made the problem go away. Record why.
-- **Placeholder:** stands for items that a decision on another item will raise, e.g. **9 (storage details)** until **3 (storage backend)** is decided. Use one instead of listing items that only matter if that decision goes a certain way. Once the decision is made, split the placeholder into the items it raised. If it raised one, that item keeps the placeholder's code with a new title; if none, mark the placeholder obsolete.
+- **Placeholder:** stands for items that a decision on another item will raise, e.g. **14 (storage details)** until **1 (storage backend)** is decided. Use one instead of listing items that only matter if that decision goes a certain way. Once the decision is made, split the placeholder into the items it raised. If it raised one, that item keeps the placeholder's code with a new title; if none, mark the placeholder obsolete.
 
 A decided item is not final. When the discussion of another item affects it, reopen it, say so, and update its record.
