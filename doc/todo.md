@@ -1,14 +1,6 @@
 Refactoring and streamlining existing skills
 ============================================
 
-- diff-tour
-  - Diffs should have an icon to copy path + line number, so you can talk about a file. It's currently hard to copy the path, since clicking toggles the diff. Show a flash message saying what was copied.
-  - In the diffs, the left side rail should have clickable rows. Clicking highlights a line and copies file + line number.
-  - The "Inside a hunk" example looks like part of the diff when reviewing Ruby code. We should give it a diagonal "EXAMPLE" stamp, or set it apart from the diff through other styling.
-  - "Mark viewed" should scroll to the next unviewed item in order, even if an earlier item is still unviewed. Only if there is no unviewed item after it, search from the top.
-  - Button to mark all tests viewed
-  - Skip the commit prompt if the discussion already makes clear what should be toured
-  - The intro section (before the first topic) is too long
 - trim-code
   - Too much focus on lines of code
   - We should focus on reducing concepts, terms or states, e.g. similar logic to get similar data
