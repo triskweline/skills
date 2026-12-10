@@ -41,6 +41,24 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
 | `/build-alone` | Runs the autonomous implementation if the human asks for one at the end. |
 
+## Simplifications
+
+While you analyze, also look for requirement details that cost far more than they seem worth, because they force:
+
+- a second version of something the codebase already has, e.g. a separate check whether a flight is late, because of one detail at the end of the requirement,
+- a new mechanism, e.g. a new model, a new state or a background job,
+- work far beyond the value the detail adds.
+
+Such a detail is a **lever** when giving it up keeps a new concept from being added, or makes at least two other items unnecessary. Each lever is an item. Put up to about three of them into a first chapter named Simplifications, since they shape the other items. If no detail clears that bar, leave the chapter out.
+
+A lever's item quotes the detail, says what it costs, and what giving it up would unlock: existing code to reuse, and the items that would become unnecessary. Its options are:
+
+- drop the detail,
+- where the detail would force a second version of something: reshape the existing version so it covers the detail too,
+- build it as required.
+
+Any decision, a lever's in particular, may change other open items: make them obsolete, rewrite their question, or add new items. A rewritten item keeps its code and gets a new title. Say so in one sentence right after the decision, e.g. "Since *2A (reuse the late check)*, **5 (delay threshold)** and **7 (threshold settings)** are obsolete, and **6 (delay notice)** now asks who gets the notice."
+
 ## Starting
 
 Each question, blocker or decision you discovered is an item. Where decisions only arise if another item is decided a certain way, list one placeholder for them instead. Number the items. Open with the overview of the series that "Keeping the human oriented" prescribes for the start, and put the first item to the human in the same message.
