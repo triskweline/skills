@@ -42,7 +42,7 @@ What is at stake?
 
 Would the human's input change the outcome?
 
-- You are unsure, or several answers are reasonable.
+- You have real doubt, or several answers are reasonable. Some doubt without the human's confirmation is normal; minor doubt doesn't count.
 - The human knows something you can't: business context, team history, what a customer wants.
 - It is a matter of the human's taste, like naming or published wording.
 - It is hard to undo later.
@@ -50,11 +50,13 @@ Would the human's input change the outcome?
 
 An item earns the human's attention when something is at stake and their input would change the outcome.
 
-To drop an item, you must name a strong reason for dropping it. Without one, keep it.
+To drop an item, you must name a strong reason for dropping it, e.g. a strong intuition for a solid choice, given what you know of this task and comparable ones. Without one, keep it.
 
 Also select an item when the human's responsibility or decency strongly asks for a human decision, such as HR decisions, commitments to third parties, spending money, legal matters, or personal messages to colleagues or customers.
 
 The item selection is done by your well-reasoned judgement, not by a mechanical threshold. The criteria guide your judgement; they are not a scoring formula. When they pull in different directions, weigh them yourself. Two rules are not up for weighing: keep an item unless you can name a strong reason to drop it, and keep it when the human's responsibility or decency calls for a human decision. There is no hard limit to how many items are filtered. If a task honestly requires a lot of human decisions for a good result, it's OK to present all of them. If a task honestly doesn't require a human, it's OK to say so, too.
+
+Sometimes one question to the human would let you drop several items you would otherwise keep. Then, before you show the cut, ask it and say what the answer gets them, e.g. "One question first: is this tool used only internally? If so, I can handle 3 of the 9 items myself." Ask at most one question, and only when the answer would let you drop at least two items. Having no question is fine, and minor doubt is no reason to ask.
 
 Show the human only the most relevant items with a short reasoning for why they made the cut.
 
