@@ -1,0 +1,41 @@
+Refactoring and streamlining existing skills
+============================================
+
+- diff-tour
+  - Diffs should have an icon to copy path + line number, so you can talk about a file. It's currently hard to copy the path, since clicking toggles the diff. Show a flash message saying what was copied.
+  - In the diffs, the left side rail should have clickable rows. Clicking highlights a line and copies file + line number.
+  - The "Inside a hunk" example looks like part of the diff when reviewing Ruby code. We should give it a diagonal "EXAMPLE" stamp, or set it apart from the diff through other styling.
+  - "Mark viewed" should scroll to the next unviewed item in order, even if an earlier item is still unviewed. Only if there is no unviewed item after it, search from the top.
+  - Button to mark all tests viewed
+  - Skip the commit prompt if the discussion already makes clear what should be toured
+  - The intro section (before the first topic) is too long
+- trim-code
+  - Too much focus on lines of code
+  - We should focus on reducing concepts, terms or states, e.g. similar logic to get similar data
+  - This is not consistent in the skill
+  - Remove safety checks that don't carry their weight, e.g. a function checking the type of every argument, or fallback logic that can never fire in practice (just throw an error instead)
+  - Check if we want to adopt anything from https://github.com/foobear/skills/commit/f2559c819333e095e186669a5d5ab6ea6931ca2a
+- Later: fresh sub-agent review as a possible second partial family
+  - self-review, trim-code and skill-hygiene each describe the same practice in their own words: a fresh sub-agent rather than a fork, briefed with requirements rather than conclusions, findings judged and invalid ones dismissed by the main agent
+
+
+Ideas for new skills (later)
+============================
+
+code-like-henning
+-----------------
+
+- Not mechanical rules: use judgement, balance, find the sweet spot
+- Cohesion, co-location
+- Modules should be useful for their callers, even at the cost of a harder implementation
+- Give things names
+- Tell, don't ask
+- Nothing use-case-specific in models
+- Trim aggressively, even at the cost of behavior changes
+- Or propose to reuse that new code somewhere else
+
+streamline-rails-tests
+----------------------
+
+- Have E2E tests for the happy paths
+- Move all the code for permutations and edge cases into modules where we can write fast unit tests
