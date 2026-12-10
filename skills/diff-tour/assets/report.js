@@ -58,6 +58,11 @@
   function seen(fig) { return fig.classList.contains('seen'); }
   function allSeen(figs) { return figs.length > 0 && figs.every(seen); }
   function countSeen(figs) { return figs.filter(seen).length; }
+  /* Progress counts only the hunks the reader owes a look. A skip hunk is not one: the
+     legend tells the reader to trust its description, so it opens folded and never
+     stands between them and a finished chapter. It can still be opened and marked. */
+  function owed(figs) { return figs.filter(function (f) { return level(f) !== '0'; }); }
+  function finished(figs) { return owed(figs).every(seen); }
 
   /* Collapsing is a separate, unpersisted state: the path in a hunk's header toggles it,
      marking sets it, jumping to a hunk clears it. */
@@ -92,21 +97,16 @@
 
   var painters = [];      // each repaints one widget from the `seen` classes; order is irrelevant
   var chapterRecs = [];   // {el, link, num, figs, done}, in document order
-  var beatRecs = [];      // {el, chapter, figs, done}, in document order; only beats with hunks
 
-  /* Repaint everything, then work out what this change finished: which beats and which
-     chapters went from unfinished to finished, and which chapters are still open. */
+  /* Repaint everything, then work out what this change finished: which chapters went
+     from unfinished to finished, and which are still open. A chapter of skip hunks only
+     is finished from the start. */
   function repaint() {
     painters.forEach(function (paint) { paint(); });
-    var delta = { beats: [], completed: [], remaining: [] };
-    beatRecs.forEach(function (rec) {
-      var now = allSeen(rec.figs);
-      if (now && !rec.done) delta.beats.push(rec);
-      rec.done = now;
-    });
+    var delta = { completed: [], remaining: [] };
     chapterRecs.forEach(function (rec) {
       if (!rec.figs.length) return;
-      var now = allSeen(rec.figs);
+      var now = finished(rec.figs);
       if (now && !rec.done) delta.completed.push(rec);
       if (!now) delta.remaining.push(rec);
       rec.done = now;
@@ -187,7 +187,6 @@
     var say = beat.querySelector('.say');
     var own = [].slice.call(beat.querySelectorAll('.show figure.hunk'));
     if (!say || !own.length) return;
-    beatRecs.push({ el: beat, chapter: beat.closest('section.chapter'), figs: own, done: false });
     var box = document.createElement('div');
     box.className = 'changes';
     var lbl = document.createElement('p');
@@ -318,11 +317,12 @@
   painters.push(function () {
     chapterRecs.forEach(function (rec) {
       var c = rec.link.querySelector('.c');
-      c.textContent = rec.figs.length ? countSeen(rec.figs) + '/' + rec.figs.length : '';
-      rec.link.classList.toggle('done', allSeen(rec.figs));
+      var need = owed(rec.figs);
+      c.textContent = need.length ? countSeen(need) + '/' + need.length : '';
+      rec.link.classList.toggle('done', rec.figs.length > 0 && finished(rec.figs));
     });
-    var bar = document.querySelector('.progress i');
-    if (bar) bar.style.setProperty('--progress', (hunks.length ? 100 * countSeen(hunks) / hunks.length : 0) + '%');
+    var bar = document.querySelector('.progress i'), need = owed(hunks);
+    if (bar) bar.style.setProperty('--progress', (need.length ? 100 * countSeen(need) / need.length : 100) + '%');
   });
 
   /* ---- the sidebar's bulk buttons: every skip hunk, every read hunk, or every skip or
@@ -440,14 +440,15 @@
       flash('Chapter ' + last.num + ' done', delta.remaining.length + ' remaining');
     }
     if (!marked) return;
-    /* Move on to the next unviewed hunk after the last one marked, so the reader never
-       hunts; only when nothing after it is left, start again from the top. A hunk that
+    /* Move on to the next unviewed hunk after the last one marked, skip hunks aside, so
+       the reader never hunts; only when nothing after it is left, start again from the top. A hunk that
        opens its beat is shown with the beat's prose, and one that opens its chapter with
        the chapter's title. */
     var after = Math.max.apply(null, marked.map(function (f) { return hunks.indexOf(f); }));
     var next = null;
-    for (var i = after + 1; i < hunks.length && !next; i++) if (!seen(hunks[i])) next = hunks[i];
-    for (var j = 0; j < hunks.length && !next; j++) if (!seen(hunks[j])) next = hunks[j];
+    function open(f) { return !seen(f) && level(f) !== '0'; }
+    for (var i = after + 1; i < hunks.length && !next; i++) if (open(hunks[i])) next = hunks[i];
+    for (var j = 0; j < hunks.length && !next; j++) if (open(hunks[j])) next = hunks[j];
     if (!next) return;
     var target = next, beat = next.closest('section.beat'), ch = next.closest('section.chapter');
     if (beat && beat.querySelector('figure.hunk') === next) {
