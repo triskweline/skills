@@ -67,6 +67,7 @@
     down: '<path d="M8 14l3.5-3.5H9.25V7h-2.5v3.5H4.5z"/><path d="M2 3.5h2M5.5 3.5h2M9 3.5h2M12.5 3.5h1.5" stroke="currentColor" stroke-width="1.5"/>',
     all: '<path d="M8 1 5 4h2v2.5h2V4h2zM8 15l3-3H9V9.5H7V12H5z"/><path d="M2 8h2M5.5 8h2M9 8h2M12.5 8h1.5" stroke="currentColor" stroke-width="1.5"/>',
     fold: '<path d="M8 6.5 5 3.5h2V1h2v2.5h2zM8 9.5l3 3H9V15H7v-2.5H5z"/><path d="M2 8h2M5.5 8h2M9 8h2M12.5 8h1.5" stroke="currentColor" stroke-width="1.5"/>',
+    copy: '<path d="M5.75 1h7.5c.97 0 1.75.78 1.75 1.75v7.5c0 .97-.78 1.75-1.75 1.75h-7.5C4.78 12 4 11.22 4 10.25v-7.5C4 1.78 4.78 1 5.75 1zm0 1.5a.25.25 0 0 0-.25.25v7.5c0 .14.11.25.25.25h7.5c.14 0 .25-.11.25-.25v-7.5a.25.25 0 0 0-.25-.25z"/><path d="M1 5.75C1 4.78 1.78 4 2.75 4H3v1.5h-.25a.25.25 0 0 0-.25.25v7.5c0 .14.11.25.25.25h7.5c.14 0 .25-.11.25-.25V13h1.5v.25c0 .97-.78 1.75-1.75 1.75h-7.5C1.78 15 1 14.22 1 13.25z"/>',
     chev: '<path d="M4.5 6 8 9.5 11.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   function icon(name) {
@@ -113,7 +114,9 @@
     return delta;
   }
 
-  function mark(figs, on) {
+  /* `move` is for marks made while reading: the page then moves on to the next unviewed
+     hunk. A bulk mark from the legend or the sidebar leaves the page where it is. */
+  function mark(figs, on, move) {
     /* The same hunk can be shown in two chapters, so two figures can share a key; a mark
        on one is a mark on both. */
     var keys = {};
@@ -124,7 +127,7 @@
       f.classList.toggle('seen', on);
       collapse(f, on);
     });
-    announce(repaint());
+    announce(repaint(), on && move ? figs : null);
   }
 
   /* ---- each hunk: the path collapses, the button marks ----
@@ -150,6 +153,12 @@
         if (e.target !== hit) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       });
+      /* The path no longer fills the header, so the empty space beside it toggles too. */
+      hit.parentNode.addEventListener('click', function (e) { if (e.target === hit.parentNode) toggle(); });
+    }
+    if (hit && fig.getAttribute('data-loc')) {
+      var loc = fig.getAttribute('data-loc');
+      hit.parentNode.insertBefore(iconButton('copy', 'Copy ' + loc, function () { copy(loc); }), hit.nextSibling);
     }
     /* A viewed hunk opens folded, and so does a skip hunk: the reader was told not to
        read it. The skip hunk is not marked viewed by that. */
@@ -160,7 +169,7 @@
       var b = document.createElement('button');
       b.className = 'seen';
       b.type = 'button';
-      b.addEventListener('click', function () { mark([fig], !seen(fig)); });
+      b.addEventListener('click', function () { mark([fig], !seen(fig), true); });
       tools.appendChild(b);
       painters.push(function () {
         var on = seen(fig);
@@ -192,7 +201,7 @@
       var sq = document.createElement('button');
       sq.type = 'button';
       sq.className = 'sq l' + (fig.getAttribute('data-level') || '1');
-      sq.addEventListener('click', function () { mark([fig], !seen(fig)); });
+      sq.addEventListener('click', function () { mark([fig], !seen(fig), true); });
       var where = fig.querySelector('figcaption .where');
       var loc = document.createElement('a');
       loc.className = 'loc';
@@ -213,7 +222,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'seen group';
-    b.addEventListener('click', function () { mark(own, !allSeen(own)); });
+    b.addEventListener('click', function () { mark(own, !allSeen(own), true); });
     box.appendChild(b);
     say.appendChild(box);
 
@@ -295,7 +304,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'seen group';
-    b.addEventListener('click', function () { mark(rec.figs, !allSeen(rec.figs)); });
+    b.addEventListener('click', function () { mark(rec.figs, !allSeen(rec.figs), true); });
     h2.appendChild(b);
     painters.push(function () {
       var all = allSeen(rec.figs), n = countSeen(rec.figs), total = rec.figs.length;
@@ -316,24 +325,35 @@
     if (bar) bar.style.setProperty('--progress', (hunks.length ? 100 * countSeen(hunks) / hunks.length : 0) + '%');
   });
 
-  /* ---- the legend's buttons: one per lower level, marking every hunk of that level
-     viewed (or, when all of them already are, unmarking them). A reader who wants a
-     skim presses skip, read and note and is left with fishy and hot. ---- */
-  [].slice.call(document.querySelectorAll('.legend button.level')).forEach(function (b) {
-    var lvl = b.getAttribute('data-level');
-    var own = hunks.filter(function (f) { return (f.getAttribute('data-level') || '1') === lvl; });
+  /* ---- the sidebar's bulk buttons: every skip hunk, every read hunk, or every skip or
+     read hunk in a test file (told by path, by the assembler). A press marks them all
+     viewed, or unmarks them when all already are. Note, fishy and hot hunks are never
+     marked in bulk, tests included: their warning is the reason to read them. The
+     count goes in the tooltip, so the row stays one line. ---- */
+  function level(f) { return f.getAttribute('data-level') || '1'; }
+  var BULK = {
+    skip: { figs: hunks.filter(function (f) { return level(f) === '0'; }), what: 'skip hunk' },
+    read: { figs: hunks.filter(function (f) { return level(f) === '1'; }), what: 'read hunk' },
+    tests: { figs: hunks.filter(function (f) { return f.hasAttribute('data-test') && (level(f) === '0' || level(f) === '1'); }),
+             what: 'skip or read hunk in a test file' }
+  };
+  [].slice.call(document.querySelectorAll('button.bulk')).forEach(function (b) {
+    var set = BULK[b.getAttribute('data-bulk')];
+    if (!set) return;
+    var own = set.figs, n = own.length;
     b.addEventListener('click', function () { mark(own, !allSeen(own)); });
     painters.push(function () {
       var all = allSeen(own);
-      b.textContent = all ? '✓ ' + own.length + ' viewed' : 'Mark ' + own.length + ' viewed';
+      b.disabled = n === 0;
       b.setAttribute('aria-pressed', all ? 'true' : 'false');
-      b.disabled = own.length === 0;
+      b.title = n === 0 ? 'No ' + set.what + 's in this tour'
+        : (all ? 'Unmark the ' : 'Mark ') + (n === 1 ? 'the one ' + set.what : 'all ' + n + ' ' + set.what + 's') + (all ? '' : ' viewed');
     });
   });
 
   var reset = nav && nav.querySelector('.reset');
   if (reset) reset.addEventListener('click', function () { mark(hunks, false); });
-  var themer = nav && nav.querySelector('.theme');
+  var themer = document.querySelector('button.theme');
   if (themer) themer.addEventListener('click', toggleTheme);
 
   /* ---- finishing a chapter. A reader marking hunks viewed loses track of what is left
@@ -343,7 +363,7 @@
      so and the page returns to the top. Only `mark()` announces, so marks restored on
      load never do, and unmarking cannot complete anything. ---- */
   var flashBox, flashTimer;
-  function flash(title, line, done) {
+  function flash(title, line, done, brief) {
     if (!flashBox) {
       var wrap = document.createElement('div');
       wrap.className = 'flash';
@@ -358,8 +378,37 @@
     flashBox.lastChild.textContent = line;
     flashBox.parentNode.classList.add('on');
     flashBox.parentNode.classList.toggle('done', !!done);
+    flashBox.parentNode.classList.toggle('brief', !!brief);
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(function () { flashBox.parentNode.classList.remove('on'); }, 3000);
+    flashTimer = setTimeout(function () { flashBox.parentNode.classList.remove('on'); }, brief ? 1500 : 3000);
+  }
+
+  /* ---- copying a reference: the reader wants to talk about a place in the code, so a
+     copy says in a brief flash exactly what went to the clipboard. The async clipboard
+     needs a secure context; elsewhere a hidden textarea and execCommand do it. ---- */
+  function copy(text, ln) {
+    function done(ok) {
+      flash(ok ? 'Copied' : 'Could not copy', text, false, true);
+      if (ok && ln) {
+        ln.classList.remove('copied');
+        void ln.offsetWidth;   // restart the animation on a second click
+        ln.classList.add('copied');
+      }
+    }
+    function fallback() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
   }
   /* A few seconds of falling emoji when the whole tour is done. */
   function party() {
@@ -379,36 +428,33 @@
     document.body.appendChild(wrap);
     setTimeout(function () { wrap.remove(); }, 4000);
   }
-  function announce(delta) {
-    if (!delta.completed.length) {
-      /* No chapter finished, but a beat did: move on to the next unfinished beat of the
-         same chapter, wrapping around to an earlier one, so the reader never hunts. */
-      if (!delta.beats.length) return;
-      var beat = delta.beats[delta.beats.length - 1];
-      var siblings = beatRecs.filter(function (r) { return r.chapter === beat.chapter; });
-      var j = siblings.indexOf(beat), nextBeat = null;
-      for (var m = 1; m <= siblings.length && !nextBeat; m++) {
-        var s = siblings[(j + m) % siblings.length];
-        if (!s.done) nextBeat = s;
-      }
-      if (nextBeat) nextBeat.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    if (!delta.remaining.length) {
+  function announce(delta, marked) {
+    if (delta.completed.length && !delta.remaining.length) {
       flash('All chapters done', 'Tour completed', true);
       party();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    var last = delta.completed[delta.completed.length - 1];
-    flash('Chapter ' + last.num + ' done', delta.remaining.length + ' remaining');
-    /* The next unfinished chapter after this one, wrapping around to the first. */
-    var i = chapterRecs.indexOf(last), next = null;
-    for (var k = 1; k <= chapterRecs.length && !next; k++) {
-      var c = chapterRecs[(i + k) % chapterRecs.length];
-      if (delta.remaining.indexOf(c) !== -1) next = c;
+    if (delta.completed.length) {
+      var last = delta.completed[delta.completed.length - 1];
+      flash('Chapter ' + last.num + ' done', delta.remaining.length + ' remaining');
     }
-    if (next) next.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!marked) return;
+    /* Move on to the next unviewed hunk after the last one marked, so the reader never
+       hunts; only when nothing after it is left, start again from the top. A hunk that
+       opens its beat is shown with the beat's prose, and one that opens its chapter with
+       the chapter's title. */
+    var after = Math.max.apply(null, marked.map(function (f) { return hunks.indexOf(f); }));
+    var next = null;
+    for (var i = after + 1; i < hunks.length && !next; i++) if (!seen(hunks[i])) next = hunks[i];
+    for (var j = 0; j < hunks.length && !next; j++) if (!seen(hunks[j])) next = hunks[j];
+    if (!next) return;
+    var target = next, beat = next.closest('section.beat'), ch = next.closest('section.chapter');
+    if (beat && beat.querySelector('figure.hunk') === next) {
+      target = beat;
+      if (ch && ch.querySelector('figure.hunk') === next) target = ch;
+    }
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* First paint: every widget shows the restored state, every chapter record learns
@@ -506,8 +552,60 @@
       run.forEach(function (l) { l.classList.remove('lit'); });
     });
   }
+  /* ---- the rail: a click at the left edge of a code line copies that line's place,
+     path:line in the new file, or the old file's number for a removed line. Numbers are
+     counted when clicked, from where the hunk starts and from the lines grown around it,
+     so they stay right however far the hunk has grown. ---- */
+  function lineRef(fig, ln) {
+    var loc = fig.getAttribute('data-loc') || '', path = loc.replace(/:\d+$/, '');
+    var lines = [].slice.call(ln.parentNode.children);
+    var count = lines[0].classList.contains('grown')
+      ? +fig.getAttribute('data-from')
+      : +(fig.getAttribute('data-from0') || fig.getAttribute('data-new'));
+    var old = +fig.getAttribute('data-old');
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i], sign = l.textContent.charAt(0), grown = l.classList.contains('grown');
+      var here = l === ln;
+      if (sign === '\\') { if (here) return null; continue; }
+      if (sign === '-') {
+        if (here) return grown ? null : path + ':' + old + ' (before the change)';
+        if (!grown) old++;
+        continue;
+      }
+      if (here) return path + ':' + count;
+      count++;
+      if (!grown && sign === ' ') old++;
+    }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var ln = e.target.closest && e.target.closest('figure.hunk pre.diff .ln');
+    if (!ln || ln.classList.contains('elsewhere')) return;
+    var rail = parseFloat(getComputedStyle(ln, '::after').width) || 0;
+    if (e.clientX - ln.getBoundingClientRect().left > rail) return;
+    var fig = ln.closest('figure.hunk'), ref = fig.hasAttribute('data-new') && lineRef(fig, ln);
+    if (ref) copy(ref, ln);
+  });
+
   /* The legend's example hunk is static, so its faded lines get their hover here. */
   [].forEach.call(document.querySelectorAll('.marks-demo .ln.dim'), hoverDim);
+
+  /* ---- the legend is the same on every tour, so once the reader has seen it on two
+     tours it starts folded. Seen means scrolled into view, counted once per page; the key
+     has no tour uid, since every tour on the machine shares the file:// origin. ---- */
+  var guideFold = document.querySelector('details.guide');
+  if (guideFold) {
+    var guideKey = 'difftour.guide-seen', guideSeen = +(store.get(guideKey) || 0);
+    if (guideSeen >= 2) guideFold.open = false;
+    else if (window.IntersectionObserver) {
+      var watch = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        watch.disconnect();
+        store.set(guideKey, String(guideSeen + 1));
+      }, { threshold: 0.6 });
+      watch.observe(guideFold.querySelector('.legend'));
+    }
+  }
 
   /* ---- key concepts: each chapter carries popovers explaining the names its worker
      picked. Every occurrence of such a name in the chapter's code and code spans gets a
@@ -754,7 +852,7 @@
       var src = sources[fig.getAttribute('data-path')];
       if (+fig.getAttribute('data-from') <= 1 && +fig.getAttribute('data-to') >= src.lines.length) { shrink(); return; }
       collapse(fig, false); step(true, true); step(false, true);
-    }), where.nextSibling);
+    }), cap.querySelector('.tools'));
     paintGrow(fig);
   });
 

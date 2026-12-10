@@ -421,9 +421,6 @@ def _chapter(title, raw):
 # Fixed lines under the intro's fixed headings, emitted here so they read identically on
 # every tour and the orchestrator writes only the paragraphs. Keyed by heading text.
 BYLINES = {
-    'the spectrum of solutions':
-        'Three other ways this could have been built, so you can see the room the author '
-        'was standing in. Then where this change sits.',
     'the minimal solution':
         'The smallest patch that gets by: least blast radius, possibly incomplete, possibly not pretty.',
     'the maximal solution':
@@ -431,7 +428,7 @@ BYLINES = {
     'the evaporating solution':
         'Make the problem not arise here at all, by changing something elsewhere.',
 }
-HEADING = re.compile(r'(<h([23])[^>]*>(.*?)</h\2>)', re.S | re.I)
+HEADING = re.compile(r'(<h([234])[^>]*>(.*?)</h\2>)', re.S | re.I)
 
 
 ROW = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S | re.I)
@@ -465,11 +462,30 @@ def _with_bylines(summary_html):
         key = re.sub(r'<[^>]+>', '', m.group(3)).strip().lower().rstrip('.')
         line = BYLINES.get(key)
         return m.group(1) + ('\n<p class="byline">%s</p>' % line if line else '')
-    return _spectrum_rows(_arrow_column(_problem_block(HEADING.sub(add, summary_html))))
+    return _folds(_spectrum_rows(_arrow_column(_problem_block(HEADING.sub(add, summary_html)))))
 
 
-SPECTRUM_H2 = re.compile(r'<h2[^>]*>\s*the spectrum of solutions\s*</h2>', re.I)
-H3_SPLIT = re.compile(r'(<h3[^>]*>.*?</h3>)', re.S | re.I)
+# Two parts of the summary matter only to some readers, some of the time: they start folded
+# under their heading, and a click opens them. Native <details>, so they open with the
+# keyboard and without JavaScript.
+FOLDED = ('not changed, deliberately', 'alternatives')
+FOLD_H3 = re.compile(r'(<h3[^>]*>(.*?)</h3>)(.*?)(?=<h[23]\b|$)', re.S | re.I)
+
+
+def fold(heading, body, cls='fold', open_=False):
+    return ('<details class="%s"%s><summary>%s<span class="toggle" aria-hidden="true"></span></summary>'
+            '<div class="fold-body">%s</div></details>\n' % (cls, ' open' if open_ else '', heading, body.strip()))
+
+
+def _folds(summary_html):
+    def wrap(m):
+        key = re.sub(r'<[^>]+>', '', m.group(2)).strip().lower().rstrip('.')
+        return fold(m.group(1), m.group(3)) if key in FOLDED else m.group(0)
+    return FOLD_H3.sub(wrap, summary_html)
+
+
+SPECTRUM_H3 = re.compile(r'<h3[^>]*>\s*alternatives\s*</h3>', re.I)
+H4_SPLIT = re.compile(r'(<h4[^>]*>.*?</h4>)', re.S | re.I)
 BYLINE_P = re.compile(r'^\s*(<p class="byline">.*?</p>)', re.S)
 # The two fixed labels inside a solution's paragraph. Each label and the text after it, up
 # to the next label or the end of the paragraph, is wrapped so the page can tint it.
@@ -479,14 +495,14 @@ WEIGHS = re.compile(r'(<(?:strong|b)>\s*(buys|costs)\s*:?\s*</(?:strong|b)>.*?)(
 def _spectrum_rows(summary_html):
     """Lay the spectrum's four blocks out as rows of two columns: label and byline on the
     left, the orchestrator's prose on the right."""
-    m = SPECTRUM_H2.search(summary_html)
+    m = SPECTRUM_H3.search(summary_html)
     if not m:
         return summary_html
     head = summary_html[:m.end()]
     rest = summary_html[m.end():]
-    nxt = re.search(r'<h2\b', rest, re.I)
+    nxt = re.search(r'<h[23]\b', rest, re.I)
     section, tail = (rest[:nxt.start()], rest[nxt.start():]) if nxt else (rest, '')
-    parts = H3_SPLIT.split(section)
+    parts = H4_SPLIT.split(section)
     if len(parts) < 3:
         return summary_html
     rows = []
@@ -551,6 +567,18 @@ def _binary(h):
 # assembler embeds every changed file once, and each hunk carries its range in it.
 
 NEW_RANGE = re.compile(r'@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@')
+STARTS = re.compile(r'@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@')
+
+# A test file, told by its path alone, so every script and the page agree without
+# anyone reading the code: a directory named like a test tree anywhere in the path, or a
+# file name in one of the common test spellings.
+TEST_DIRS = {'spec', 'specs', 'test', 'tests', '__tests__', 'features'}
+TEST_NAME = re.compile(r'(_spec|_test|\.spec|\.test)\.[^/]+$|^test_[^/]+\.py$')
+
+
+def is_test(path):
+    parts = path.split('/')
+    return any(d in TEST_DIRS for d in parts[:-1]) or bool(TEST_NAME.search(parts[-1]))
 SOURCE_MAX = 1024 * 1024      # a larger file is not embedded; its hunks cannot grow
 _SOURCES = {}                 # path -> file text, set by render()
 
@@ -691,6 +719,14 @@ def figure(h, ident, level, reason, note='', ranges=None):
     for mark in ('focus', 'dim'):
         if ranges and ranges.get(mark):
             attrs += ' data-%s="%s"' % (mark, ','.join('%d-%d' % r for r in ranges[mark]))
+    # The copy target, and where the hunk's lines start in the old and the new file, so a
+    # click on a line can name its own number.
+    attrs += ' data-loc="%s"' % html.escape('%s:%d' % (h.path, h.line) if h.line else h.path, quote=True)
+    starts = STARTS.match(h.body[0]) if h.body else None
+    if starts:
+        attrs += ' data-old="%s" data-new="%s"' % starts.groups()
+    if is_test(h.path):
+        attrs += ' data-test="1"'
     out = ['<figure class="hunk lvl-%s%s" id="%s" data-key="%s" data-level="%d"%s>'
            % (name, ' file' if not h.body else '', ident, _key(h), LEVELS[level], attrs),
            '<div class="note">%s</div>' % note]
@@ -721,32 +757,23 @@ def figure(h, ident, level, reason, note='', ranges=None):
 
 # ---------------------------------------------------------------------- page
 
-STANDFIRST = (
-    'A fast, narrated tour through one change, for a human reviewing code they did not '
-    'write. It groups the diff into topics and shows every hunk, each with a first-read '
-    'attention level. Nothing was verified, and the judgement is yours.')
-
 # The legend, once, at the top: the level's square on the left, what it asks of the
-# reader on the right, and for the three lower levels a button that marks every hunk
-# of that level viewed, which is how a reader chooses how deep to go.
+# reader on the right. It is explanation only; the buttons that mark whole levels viewed
+# live in the sidebar, where they stay in reach. It opens unfolded until the reader has
+# seen it on two tours; report.js counts and folds it then.
 LEGEND = [
-    (0, 'skip', 'Nothing to decide or fear. Trust the description.', True),
-    (1, 'read', 'Ordinary code. One attentive pass.', True),
-    (2, 'note', 'You have a decision to make. The explanation says which.', True),
-    (3, 'fishy', 'Something here does not add up. The explanation says how far it was checked.', False),
-    (4, 'hot', 'This hunk decides something costly. Read every line, however it looks.', False),
+    (0, 'skip', 'Nothing to decide or fear. Trust the description.'),
+    (1, 'read', 'Ordinary code. One attentive pass.'),
+    (2, 'note', 'You have a decision to make. The explanation says which.'),
+    (3, 'fishy', 'Something here does not add up. The explanation says how far it was checked.'),
+    (4, 'hot', 'This hunk decides something costly. Read every line, however it looks.'),
 ]
 
 
 def legend():
-    rows = []
-    for lvl, name, text, button in LEGEND:
-        rows.append('<div class="row"><span class="sq l%d"></span><b>%s</b><span>%s</span>%s</div>'
-                    % (lvl, name, text,
-                       ('<button type="button" class="seen level" data-level="%d">Mark viewed</button>' % lvl)
-                       if button else '<span></span>'))
-    return ('<h2 class="legend-title">How to read this tour</h2>\n<div class="legend">%s</div>\n%s'
-            % (''.join(rows), marks_example()))
+    rows = ''.join('<div class="row"><span class="sq l%d"></span><b>%s</b><span>%s</span></div>' % row for row in LEGEND)
+    return fold('<h2 class="legend-title">How to read this tour</h2>',
+                '<div class="legend">%s</div>\n%s' % (rows, marks_example()), 'fold guide', open_=True)
 
 
 # The line marks, explained by example: a fixed mini hunk, the same on every tour, with each
@@ -857,8 +884,10 @@ def render(hunks, texts, git_args, out_path='', sources=None):
     uid = hashlib.md5(os.path.abspath(out_path or 'diff-tour.html').encode('utf-8')).hexdigest()[:10]
     title = title or 'Diff tour'
     head = ['<h1>%s</h1>' % title,
-            '<p class="meta">%s</p>' % _meta(hunks, repo, source),
-            '<p class="standfirst">%s</p>' % STANDFIRST]
+            '<p class="meta">%s</p>' % _meta(hunks, repo, source)]
+    # A reader who already knows the change goes straight to the first chapter.
+    if body:
+        head.append('<p class="skip"><a href="#topic-1">Skip to the code</a></p>')
     if summary:
         head.append('<div class="summary">%s</div>' % summary)
     # The legend sits between the summary and the first chapter: the reader meets the
@@ -874,7 +903,6 @@ def render(hunks, texts, git_args, out_path='', sources=None):
     page = _swap(page, 'JS', '\n%s<script>\n%s</script>\n' % (sources_html, _read('report.js')))
     page = _swap(page, 'REPORT', '\n' + '\n\n'.join(head + body) + '\n')
     plain = html.escape(re.sub(r'<[^>]+>', '', title))
-    page = _swap(page, 'NAVTITLE', plain)
     page = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % plain, page, count=1)
     page = page.replace('data-uid="fixture"', 'data-uid="%s"' % uid, 1)
     return page, {'placed': placed, 'missing': missing, 'unknown': unknown, 'dupes': dupes,

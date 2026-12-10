@@ -97,7 +97,7 @@ The tour is *not* printed to this session. It is one self-contained HTML file, o
 
 The file is assembled from **fragments**: each worker writes a plain HTML fragment for its topic into its own directory, the orchestrator writes the opening fragment with the tour summary, and a script lays them out. Nobody ever re-reads a fragment, and nobody ever types out a diff hunk: fragments name hunks by id, and the script splices the real diff bytes in when assembling.
 
-Everything that makes the page pleasant is mechanical and costs no agent tokens: the script numbers the chapters, puts a beat's prose beside its hunks in two columns, highlights the diffs, lets the reader grow a hunk's context from the file at the toured tip, underlines each chapter's key concepts and opens their explanations, and adds viewed marks and a theme switch. From the level in each placeholder, the page's own JavaScript draws a **heat strip** per chapter in the sidebar, one coloured square per hunk in reading order, and gives the legend a **mark viewed** button for skip, read and note, so a reader can fold away whole levels and be left with fishy and hot.
+Everything that makes the page pleasant is mechanical and costs no agent tokens: the script numbers the chapters, puts a beat's prose beside its hunks in two columns, highlights the diffs, lets the reader grow a hunk's context from the file at the toured tip, underlines each chapter's key concepts and opens their explanations, copies a hunk's or a line's `path:line` on click, and adds viewed marks and a theme switch. From the level in each placeholder, the page's own JavaScript draws a **heat strip** per chapter in the sidebar, one coloured square per hunk in reading order, and gives the sidebar **mark viewed** buttons for every skip hunk, every read hunk, and every skip or read hunk in a test file (told by path), so a reader can fold away the routine and be left with what needs reading.
 
 ## The helper script
 
@@ -235,14 +235,23 @@ The commit list is a hint, not the plan. In a perfect world, commits would alrea
 
 So glance at the commit list in case it does give a good signal. The final selection of topics is deferred to a scan of the entire diff.
 
-## Confirm the commits with the human
+## Confirm the commits only when in doubt
 
-A tour built on the wrong range costs minutes to generate and then misleads a review, so the range is confirmed before anything else happens. When the setup output contains an `ASK:` line, put that question to the human with the question widget, **before reading the diff**; the question and the wait cost nothing against any budget, the clustering budget starts after the Read: the `ASK:` text followed by the commit list is the question (up to about fifteen commits in full, then "and N more"), and each `OPTION:` line is one choice, the text before `|` its label and the text after it its description. You compose nothing yourself: the script has already worked out which branches differ from origin and what the alternatives are.
+Most of the time the human knows exactly what they want toured, and a confirmation only costs them time, or stalls a tour they asked for while they were away. A tour of the wrong range costs minutes and misleads a review, though, so ask when there is real doubt:
+
+- The setup output has an `ASK:` line. The script prints one only when the local branch is behind its pushed state or origin could not be reached.
+- The commit list holds many commits that don't belong to what the human asked about, e.g. work from other branches when they asked for the change of this session. That usually means a wrong base. Ask whether to tour all of them or only the ones that belong, given as a range, e.g. `abc123..HEAD`.
+- The request leaves the target open.
+
+When the human is away, e.g. they asked for the tour at the end of autonomous work, don't wait for an answer. Tour the first option, or only the commits that belong to the session, and say so in the one-line note above the link.
+
+When the setup output contains an `ASK:` line and the human is there, put that question to the human with the question widget, **before reading the diff**; the question and the wait cost nothing against any budget, the clustering budget starts after the Read: the `ASK:` text followed by the commit list is the question (up to about fifteen commits in full, then "and N more"), and each `OPTION:` line is one choice, the text before `|` its label and the text after it its description. You compose nothing for it yourself: the script has already worked out which branches differ from origin and what the alternatives are.
 
 Then act on the answer:
 
-- An option that ends in `=> --setup <target>`: run that setup command and treat its output the same way. Its question is normally a one-click confirmation of the commits the human has now seen. Follow at most one such option per tour; if the second run offers another, stop and tell the human what the script found.
+- An option that ends in `=> --setup <target>`: run that setup command and treat its output the same way. It normally asks nothing more. Follow at most one such option per tour; if the second run offers another, stop and tell the human what the script found.
 - "Tour these N commits": continue with the `WORK` directory of the run that asked.
+- Only the commits that belong, after your own question about unrelated commits: run the setup again with that range.
 - "Stop": end with one line saying nothing was generated and why. The human pulls, rebases or pushes at their own pace; you never do any of that for them.
 
 A run that asks and is then abandoned leaves an empty working directory in `tmp/`; leave it. Working-tree targets print no `ASK:` line, since there is no commit list to get wrong; continue straight to the diff.
@@ -328,7 +337,7 @@ You read this part if you are the orchestrator and the workers are running.
 
 ## Write the tour summary while the workers run
 
-**This step is an investment.** It runs while the workers do, so the time you spend here costs the tour nothing until they are done. Before you write, list your doubts: every statement the summary is about to make that you have not grounded, such as why the change was made, what nearby behaviour it leaves alone, or whether the old code did what its names and tests claim. Then check them, one call each, the one that would mislead the reader most first, reading under `SRC`. Keep going while ungrounded doubt remains and your **summary budget** of 5 tool calls lasts; stop early only when nothing ungrounded is left. Doubts the budget did not reach go into the summary as doubts. Then think the spectrum of solutions through before you write it.
+**This step is an investment.** It runs while the workers do, so the time you spend here costs the tour nothing until they are done. Before you write, list your doubts: every statement the summary is about to make that you have not grounded, such as why the change was made, what nearby behaviour it leaves alone, or whether the old code did what its names and tests claim. Then check them, one call each, the one that would mislead the reader most first, reading under `SRC`. Keep going while ungrounded doubt remains and your **summary budget** of 5 tool calls lasts; stop early only when nothing ungrounded is left. Doubts the budget did not reach go into the summary as doubts. Then think the alternatives through before you write them.
 
 The workers need two to three minutes. You are idle for all of it, so this is when you write the opening fragment, `<working dir>/00-intro.html`: the `<h1>` headline and the tour summary. It is the widest zoom level of the tour and the one piece of prose that puts the whole change in context.
 
@@ -336,7 +345,7 @@ The workers need two to three minutes. You are idle for all of it, so this is wh
 
 Like all prose in the tour, the summary follows *Writing the tour* in Part 1; the rules below come on top. **The rule against listing what the code shows matters most here**, because at this zoom level the reader has no diff beside the prose to anchor names to. Describe what a solution or a mechanism changes about the system, never the classes, methods or files it would touch. "Trusted devices become records instead of a cookie" is a mechanism; a list of the six classes that would change is not.
 
-The fragment has this shape. It is the only fragment with an `<h1>`, and that is how the script recognises it; its headings never become chapters. **The headings are fixed text, copy them verbatim**: the script adds a one-line byline under the spectrum heading and under each of the three solutions, the same on every tour, so a returning reader knows the labels at a glance. You write only the paragraphs.
+The fragment has this shape. It is the only fragment with an `<h1>`, and that is how the script recognises it; its headings never become chapters. **The headings are fixed text, copy them verbatim**: the script adds a one-line byline under each of the three solutions, the same on every tour, so a returning reader knows the labels at a glance. The page shows the two `<h3>` parts folded under their heading, for the reader who wants them. You write only the paragraphs.
 
 ```html
 <h1>Tour headline</h1>
@@ -350,24 +359,24 @@ The fragment has this shape. It is the only fragment with an `<h1>`, and that is
   <tr><td>...</td><td>...</td></tr>
 </table>
 
-<h2>Not changed, deliberately</h2>
+<h3>Not changed, deliberately</h3>
 <ul><li>...</li></ul>
 
 <h2>How it was built</h2>
 <ul><li><strong>Mechanism.</strong> ...</li>...</ul>
 
-<h2>The spectrum of solutions</h2>
+<h3>Alternatives</h3>
 
-<h3>The minimal solution</h3>
+<h4>The minimal solution</h4>
 <p>... <strong>Buys:</strong> ... <strong>Costs:</strong> ...</p>
 
-<h3>The maximal solution</h3>
+<h4>The maximal solution</h4>
 <p>... <strong>Buys:</strong> ... <strong>Costs:</strong> ...</p>
 
-<h3>The evaporating solution</h3>
+<h4>The evaporating solution</h4>
 <p>... <strong>Buys:</strong> ... <strong>Costs:</strong> ...</p>
 
-<h3>Where this change sits</h3>
+<h4>Where this change sits</h4>
 <p>...</p>
 ```
 
@@ -387,11 +396,11 @@ A bullet list of what the change leaves alone that a reviewer would otherwise wo
 
 At most 100 words. The mechanisms that carry the change, one list item each, and nothing before the list: no lead sentence. As many as there really are, typically two to four; do not pad to three or merge two real ones to reach three. A change with one mechanism gets one sentence, not a list of one. Tests are never a mechanism: they are expected with every change and belong to the chapter of what they test, so "added tests" or "covered by specs" is not a bullet here. If nothing of substance is left to say, stop; do not invent a bullet to fill the list. "Three mechanisms carry the load" tells the reader what they are about to read instead of reading it, and every such lead has been drivel. If the mechanisms interact in a way the bullets cannot show, say so in one sentence *after* the list, where it has something to point at. This is the mental model a reader needs before the chapters make sense: the shape of the solution, not a list of what was touched.
 
-### The spectrum of solutions
+### Alternatives
 
 The most useful thing a tour can give a reviewer is a sense of where this solution sits among the solutions that were possible. This part is worth the most thought: before choosing, think through several genuinely different approaches for each heading and discard the weaker ones. Where it helps, look at how this repository does things today, so the alternatives are grounded in this codebase rather than generic; those calls come from the summary budget.
 
-If the workers return before you are done, finish the summary, then assemble. Never hand the reader a partial spectrum; two solutions and a missing third reads as a judgement that there is no third.
+If the workers return before you are done, finish the summary, then assemble. Never hand the reader partial alternatives; two solutions and a missing third reads as a judgement that there is no third.
 
 Lay out three alternatives, an exercise borrowed from [Caleb Porzio's deconstructed pull requests](https://calebporzio.com/), under the three fixed headings above, **at most 60 words each**: what the alternative changes about the system, what it buys, what it costs.
 
@@ -405,7 +414,7 @@ Each of the three has to be a realistic, workable change to *this* repository, o
 
 Then, under **Where this change sits**, at most 80 words: which of the three the toured change is closest to, where it deviates, and what that position means for the reviewer. A minimal change invites the question "what did it leave out"; a maximal one invites "was all of this necessary"; a change that sits between them invites both, at the seams. It comes last because it refers to the three the reader has just met.
 
-The spectrum is context, not judgement. You are not saying the author chose wrong. You are giving the reviewer the room the author was standing in when they chose.
+The alternatives are context, not judgement. You are not saying the author chose wrong. You are giving the reviewer the room the author was standing in when they chose.
 
 ## Then wait, silently
 
@@ -451,7 +460,7 @@ Say the word and I will open it in your browser.
 file:///tmp/diff-tour.sLxCWm/diff-tour.html
 ```
 
-The first line exists only for the exceptional: trouble obtaining the diff, a worker that had to be replaced, hunks that ended up unsorted. Unplaced line marks never count. The message does **not** summarise the tour and does **not** point at code worth a closer look; the page does both, with far better presentation, and every extra line makes the URL harder to find. In the normal case the message is the offer and the URL.
+The first line exists only for the exceptional: trouble obtaining the diff, a range you chose without the human because they were away, a worker that had to be replaced, hunks that ended up unsorted. Unplaced line marks never count. The message does **not** summarise the tour and does **not** point at code worth a closer look; the page does both, with far better presentation, and every extra line makes the URL harder to find. In the normal case the message is the offer and the URL.
 
 **Always a `file://` URL, never a bare path.** A URL is what the terminal turns into a link the human can click; a path is not. The assemble command prints the URL in exactly this form as the first thing on its result line; copy it from there. The URL is the last line of the message, alone, with nothing after it.
 

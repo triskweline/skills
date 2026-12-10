@@ -184,10 +184,17 @@ body {
 #nav .nav-head {
   padding: 1.1rem 1rem 1rem 1.25rem;
   border-bottom: 1px solid var(--line-2);
-  display: flex; align-items: center; gap: .4rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .4rem;
 }
-#nav .nav-head b { flex: 1; font-size: 13px; letter-spacing: .02em; }
-#nav .nav-head button.plain { padding: .2rem .45rem; }
+/* The head holds the bulk marks: a small label on its own row, then Skip, Read, Most
+   tests and Reset on one line. A finished bulk button turns green rather than gaining a
+   tick, so the line keeps its width. */
+#nav .nav-head { gap: .5rem .25rem; }
+#nav .nav-head .lbl { flex: 1 0 100%; font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+#nav .nav-head button.plain { padding: .3rem .4rem; display: inline-flex; align-items: center; gap: .3rem; }
+#nav .nav-head button.reset { margin-left: auto; }
+#nav .nav-head .sq { width: 10px; height: 10px; border-radius: 2px; }
+#nav .nav-head button.bulk[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); }
 /* The chapter list shares the sidebar's height in proportion to chapter size: report.js
    sets each entry's flex-grow to its hunk count, so a forty-hunk chapter takes more room
    than a two-hunk one, and every entry keeps a minimum height so small chapters stay
@@ -274,6 +281,10 @@ button.sq:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .flash .box b { display: block; font-size: 34px; font-weight: 700; margin-bottom: .3rem; }
 /* The finish is the one flash in colour: the same green as a viewed mark. */
 .flash.done .box { background: color-mix(in srgb, var(--ok) 88%, transparent); }
+/* A copy confirmation is small and low on the screen, clear of the code it refers to. */
+.flash.brief { align-items: flex-end; padding-bottom: 3.5rem; }
+.flash.brief .box { padding: .7rem 1.3rem; font: 13px/1.4 var(--mono); border-radius: 10px; }
+.flash.brief .box b { font: 600 13px/1.4 var(--sans); margin-bottom: .1rem; }
 
 /* The party: a few seconds of emoji falling past the finish flash. Purely decorative,
    so a reader who asked for reduced motion gets none of it. */
@@ -290,6 +301,9 @@ button.sq:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { .party { display: none; } }
 .flash .box b { display: block; font-size: 17px; margin-bottom: .15rem; }
 
+/* The theme switch: a round button in the page's top-right corner, out of the way. */
+main > button.theme { position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px; padding: 0; border-radius: 999px; font-size: 15px; }
+
 /* Every button on the page, one style: quiet, bordered, no native chrome. */
 button.plain, button.seen {
   font: 11.5px/1 var(--sans);
@@ -304,6 +318,7 @@ button.plain:disabled, button.seen:disabled { opacity: .5; cursor: default; }
 /* ---------------------------------------------------------------------- page */
 
 main {
+  position: relative;
   margin-left: var(--nav-w);
   max-width: 1560px;
   padding: 3.2rem 3rem 8rem;
@@ -321,37 +336,66 @@ p.meta b { color: var(--ink-2); font-weight: 500; }
 p.meta b.added { color: var(--ok); }
 p.meta b.removed { color: var(--fishy); }
 
-/* What this document is, said once, in a voice that is plainly not the narration. */
-p.standfirst {
-  max-width: 900px;
-  margin: 1.5rem 0 0;
-  padding: 0 0 0 1rem;
-  border-left: 3px solid var(--line);
-  color: var(--muted);
-  font-size: 15px;
-  font-style: italic;
-  line-height: 1.6;
+/* The way past the summary and legend, for a reader who already knows the change. */
+p.skip { margin: .8rem 0 0; }
+p.skip a {
+  font: 500 14px/1.4 var(--sans); color: var(--accent);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent); text-underline-offset: 3px;
 }
+p.skip a:hover { text-decoration-color: var(--accent); }
+
+/* A folded part: its heading is the toggle. A chevron hangs in the margin, so the heading
+   lines up with the headings that do not fold, and turns down when open; while folded,
+   a muted ellipsis after the heading says there is more. */
+details.fold > summary { list-style: none; position: relative; display: flex; align-items: baseline; gap: .45rem; cursor: pointer; width: fit-content; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before {
+  content: ""; position: absolute; left: -1.25rem; top: 50%;
+  width: .42rem; height: .42rem; border-right: 1.7px solid var(--muted); border-bottom: 1.7px solid var(--muted);
+  transform: translate(-25%, -60%) rotate(-45deg); transition: transform .15s;
+}
+details.fold[open] > summary::before { transform: translate(-25%, -75%) rotate(45deg); }
+details.fold > summary > :is(h2, h3) { margin: 0; }
+details.fold > summary .toggle { color: var(--muted); font-weight: 400; font-size: 1.05rem; }
+details.fold > summary:has(> h2) .toggle { font-size: 1.37rem; }
+details.fold > summary .toggle::before { content: "…"; }
+details.fold[open] > summary .toggle::before { content: none; }
+details.fold > summary:hover > :is(h2, h3) { color: var(--accent); }
+details.fold > summary:hover::before { border-color: var(--accent); }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.summary details.fold { margin: 1.5rem 0 0; }
+.summary details.fold > .fold-body { margin-top: .5rem; }
+details.fold.guide { margin: 3rem 0 0; }
+details.fold.guide > .fold-body { margin-top: .6rem; }
+
 /* The legend: one row per attention level, the level's square on the left, what it asks
    of the reader, and for skip, read and note a button that marks every hunk of that
    level viewed. That is how a reader chooses how deep to go: a skim marks skip, read
    and note viewed and leaves fishy and hot open. The squares are the strips' squares. */
-h2.legend-title { font-size: 1.37rem; line-height: 1.3; font-weight: 600; margin: 3rem 0 .6rem; color: var(--ink); }
+h2.legend-title { font-size: 1.37rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
 .legend {
   max-width: 900px; margin: 0;
-  display: grid; grid-template-columns: auto auto 1fr auto; gap: .35rem .8rem; align-items: center;
+  display: grid; grid-template-columns: auto auto 1fr; gap: .35rem .8rem; align-items: center;
   font-size: 14.5px; color: var(--ink-2);
 }
 .legend .row { display: contents; }
 .legend b { font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); }
-.legend button.level { justify-self: end; }
 /* Under the levels, the line marks by example: a mini hunk split into one block per group
    of lines, each labelled beside it. Only the card's outer edges are padded. */
 h3.marks-title { font-size: 1.05rem; margin: 1.8rem 0 .6rem; color: var(--ink); }
-.marks-demo { max-width: 960px; display: grid; grid-template-columns: 380px 1fr; column-gap: 1.2rem; --gutter-w: 5px; }
-.marks-demo .code { background: var(--panel); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-.marks-demo .code:first-of-type { border-top: 1px solid var(--line); border-radius: 8px 8px 0 0; padding-top: .45rem; }
-.marks-demo .code:nth-last-child(2) { border-bottom: 1px solid var(--line); border-radius: 0 0 8px 8px; padding-bottom: .45rem; }
+.marks-demo { max-width: 960px; display: grid; grid-template-columns: 380px 1fr; column-gap: 1.2rem; --gutter-w: 5px; position: relative; }
+/* The example is not part of the change: dashed edges and a stamp across it say so, or a
+   reader skimming a Ruby change takes its Ruby lines for the diff. */
+.marks-demo .code { background: var(--panel); border-left: 1px dashed var(--faint); border-right: 1px dashed var(--faint); }
+.marks-demo .code:first-of-type { border-top: 1px dashed var(--faint); border-radius: 8px 8px 0 0; padding-top: .45rem; }
+.marks-demo .code:nth-last-child(2) { border-bottom: 1px dashed var(--faint); border-radius: 0 0 8px 8px; padding-bottom: .45rem; }
+.marks-demo::before {
+  content: "EXAMPLE"; position: absolute; left: 190px; top: 50%; z-index: 1;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font: 700 26px/1 var(--sans); letter-spacing: .3em; padding: .35rem .3rem .35rem .6rem;
+  color: var(--faint); border: 3px solid currentColor; border-radius: 6px;
+  opacity: .45; pointer-events: none;
+}
 .marks-demo pre.diff { overflow: hidden; }
 .marks-demo pre.diff .ln, .marks-demo pre.diff .ln:first-child, .marks-demo pre.diff .ln:last-child { --line-pt: 0; --line-pb: 0; }
 .marks-demo .say { align-self: center; font-size: 14px; color: var(--ink-2); white-space: nowrap; padding-left: .9rem; border-left: 2px solid var(--line); }
@@ -359,6 +403,7 @@ h3.marks-title { font-size: 1.05rem; margin: 1.8rem 0 .6rem; color: var(--ink); 
 .marks-demo .say b { font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); margin-right: .35rem; }
 @media (max-width: 900px) {
   .marks-demo { grid-template-columns: 1fr; }
+  .marks-demo::before { left: 50%; }
   .marks-demo .say { white-space: normal; border-left: none; padding: .3rem 0 .6rem; }
 }
 /* Every viewed-state button on the page, pressed: the per-hunk button, a beat's group
@@ -394,7 +439,7 @@ button.seen[aria-pressed="true"] { color: var(--seen); border-color: var(--seen)
 .summary .spectrum { display: grid; grid-template-columns: minmax(170px, 240px) 1fr; gap: 0 1.6rem; margin-top: .6rem; }
 .summary .spectrum .row { display: contents; }
 .summary .spectrum .lbl, .summary .spectrum .prose { padding: .8rem 0; border-top: 1px solid var(--line-2); }
-.summary .spectrum .lbl h3 { margin: 0 0 .25rem; }
+.summary h4 { font-size: 1rem; line-height: 1.3; font-weight: 600; margin: 0 0 .25rem; color: var(--ink); }
 .summary .spectrum .lbl .byline { margin: 0; font-size: 13px; }
 .summary .spectrum .prose > :first-child { margin-top: 0; }
 .summary .spectrum .prose > :last-child { margin-bottom: 0; }
@@ -537,7 +582,7 @@ figure.hunk > .card {
   display: flex; align-items: center; gap: .6rem;
 }
 figcaption .where {
-  flex: 1;
+  flex: 0 1 auto;
   font: 12px/1.5 var(--mono); color: var(--muted);
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -545,7 +590,10 @@ figcaption .where {
 figcaption .where:hover { color: var(--accent); }
 figcaption .where:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 figcaption .sz { color: var(--faint); }
-figcaption .tools { display: flex; align-items: center; gap: .4rem; }
+figcaption .tools { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
+figcaption button.copy { margin-left: -.35rem; }
+figcaption button.all { margin-left: auto; }
+figcaption button.all + .tools { margin-left: 0; }
 
 /* The kind of file change, a pill after the path and the size. Scoped to figcaption, and
    it must stay scoped: Prism's markup grammar emits <span class="token tag"> for every
@@ -708,6 +756,18 @@ figure.hunk.collapsed figcaption .chev { transform: rotate(-90deg); }
 figure.hunk.collapsed > .card > .grow,
 figure.hunk.collapsed figcaption button.all { display: none; }
 pre.diff .ln.elsewhere { cursor: pointer; }
+
+/* The rail: the strip left of the code text. A click there copies the line's place, and
+   the line lights up briefly to confirm which one went to the clipboard. */
+figure.hunk pre.diff .ln:not(.elsewhere)::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: calc(var(--gutter-w) + .85rem); cursor: copy;
+}
+pre.diff .ln.copied { animation: line-copied 1.1s ease-out; outline: 2px solid transparent; outline-offset: -2px; }
+@keyframes line-copied {
+  from, 35% { outline-color: var(--accent); }
+  to { outline-color: transparent; }
+}
 
 /* Key concepts: a faint dotted underline on every reference, in the reference's own
    colour, so it fades with a dimmed line. A click opens the chapter's popover for it,

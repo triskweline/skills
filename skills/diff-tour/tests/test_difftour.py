@@ -291,23 +291,48 @@ class Repo(RepoCase):
 
     def test_intro_fixed_headings_get_their_bylines(self):
         page, out, err = self.assemble(
-            '<h1>T</h1>\n<h2>The spectrum of solutions</h2>\n<h3>The minimal solution</h3>\n<p>Patch it.</p>\n'
+            '<h1>T</h1>\n<h2>How it was built</h2>\n<ul><li>One.</li></ul>\n<h3>Alternatives</h3>\n'
+            '<h4>The minimal solution</h4>\n<p>Patch it.</p>\n'
             '<p>Patch it. <strong>Buys:</strong> two lines. <b>Costs</b>: still\nleaks.</p>\n'
-            '<h3>The Maximal Solution</h3>\n<p>Rebuild it.</p>\n<h3>The evaporating solution</h3>\n<p>Avoid it.</p>\n'
-            '<h3>Where this change sits</h3>\n<p>Between.</p>',
+            '<h4>The Maximal Solution</h4>\n<p>Rebuild it.</p>\n<h4>The evaporating solution</h4>\n<p>Avoid it.</p>\n'
+            '<h4>Where this change sits</h4>\n<p>Between.</p>',
             '<h2>Only chapter</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('<h2>The spectrum of solutions</h2>\n<p class="byline">Three other ways', page)
-        self.assertIn('<h3>The minimal solution</h3>\n<p class="byline">The smallest patch', page)
-        self.assertIn('<h3>The Maximal Solution</h3>\n<p class="byline">The thorough fix', page)
-        self.assertIn('<h3>The evaporating solution</h3>\n<p class="byline">Make the problem not arise', page)
-        self.assertEqual(page.count('class="byline"'), 4)
+        self.assertIn('<h4>The minimal solution</h4>\n<p class="byline">The smallest patch', page)
+        self.assertIn('<h4>The Maximal Solution</h4>\n<p class="byline">The thorough fix', page)
+        self.assertIn('<h4>The evaporating solution</h4>\n<p class="byline">Make the problem not arise', page)
+        self.assertEqual(page.count('class="byline"'), 3)
         # The four blocks become two-column rows: label and byline left, prose right.
         self.assertEqual(page.count('<div class="row"><div class="lbl">'), 4)
-        self.assertIn('<div class="lbl"><h3>The minimal solution</h3>\n<p class="byline">The smallest patch', page)
+        self.assertIn('<div class="lbl"><h4>The minimal solution</h4>\n<p class="byline">The smallest patch', page)
         self.assertIn('</div><div class="prose"><p>Patch it.</p>\n<p>Patch it. <span class="buys"><strong>Buys:</strong> two lines.</span> '
                       '<span class="costs"><b>Costs</b>: still\nleaks.</span></p></div></div>', page)
-        self.assertIn('<div class="lbl"><h3>Where this change sits</h3>\n</div><div class="prose"><p>Between.</p></div>', page)
-        self.assertLess(page.index('<h2>The spectrum of solutions</h2>\n<p class="byline">'), page.index('<div class="spectrum">'))
+        self.assertIn('<div class="lbl"><h4>Where this change sits</h4>\n</div><div class="prose"><p>Between.</p></div>', page)
+        # Alternatives start folded under their heading, the rows inside the fold.
+        self.assertIn('<details class="fold"><summary><h3>Alternatives</h3><span class="toggle" aria-hidden="true"></span></summary>'
+                      '<div class="fold-body"><div class="spectrum">', page)
+        self.assertLess(page.index('<h2>How it was built</h2>'), page.index('<details class="fold">'))
+
+    def test_not_changed_starts_folded_under_what_changes(self):
+        page, out, err = self.assemble(
+            '<h1>T</h1>\n<h2>What changes</h2>\n<p>Rows.</p>\n<h3>Not changed, deliberately</h3>\n<ul><li>The store.</li></ul>\n'
+            '<h2>How it was built</h2>\n<p>Thus.</p>',
+            '<h2>Only chapter</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
+        self.assertIn('<details class="fold"><summary><h3>Not changed, deliberately</h3><span class="toggle" aria-hidden="true"></span></summary>'
+                      '<div class="fold-body"><ul><li>The store.</li></ul></div></details>\n<h2>How it was built</h2>', page)
+
+    def test_page_opens_with_a_way_to_skip_to_the_code(self):
+        page, out, err = self.assemble('<h1>T</h1>\n<h2>The problem</h2>\n<p>Why.</p>',
+                                       '<h2>A</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
+        self.assertIn('<p class="skip"><a href="#topic-1">Skip to the code</a></p>', page)
+        self.assertLess(page.index('<p class="meta">'), page.index('<p class="skip">'))
+        self.assertNotIn('standfirst', page)
+        # The legend opens unfolded, the example inside it; report.js folds it once the
+        # reader has seen it twice. Its levels carry no buttons: bulk marks are in the sidebar.
+        self.assertIn('<details class="fold guide" open><summary><h2 class="legend-title">How to read this tour</h2>', page)
+        self.assertNotIn('class="seen level"', page)
+        for bulk in ('skip', 'read', 'tests'):
+            self.assertIn('data-bulk="%s"' % bulk, page)
+        self.assertLess(page.index('<details class="fold guide"'), page.index('<h3 class="marks-title">Inside a hunk</h3>'))
 
     def test_cross_reference_links_survive_into_the_page(self):
         page, out, err = self.assemble(
@@ -602,6 +627,17 @@ console.log('ok');
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertEqual(r.stdout.strip(), 'ok')
 
+    def test_hunks_carry_their_copy_target_and_line_starts(self):
+        page, out, err = self.assemble('<h2>A</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
+        h1 = re.search(r'<figure[^>]* id="h1"[^>]*>', page).group(0)
+        self.assertIn('data-loc="a.py:1"', h1)
+        self.assertIn('data-old="1" data-new="1"', h1)
+        self.assertNotIn('data-test', ''.join(re.findall(r'<figure[^>]*>', page)))
+        # A file with no text hunk has no line to name: the path alone is copied.
+        h4 = re.search(r'<figure[^>]* id="h4"[^>]*>', page).group(0)
+        self.assertIn('data-loc="bin.dat"', h4)
+        self.assertNotIn('data-new', h4)
+
     def test_fishy_without_reason_gets_a_default(self):
         page, out, err = self.assemble('<h2>A</h2><!-- hunk h1 fishy --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
         self.assertIn('<p class="flag fishy"><b>Weird:</b> please check this change</p>', page)
@@ -893,16 +929,15 @@ class Setup(RepoCase):
         sh(d, 'git', 'remote', 'set-head', 'origin', 'main')
         sh(origin, 'git', 'tag', 'v1', 'refs/heads/main')
         try:
-            # In sync: a plain confirmation with two options.
+            # In sync: nothing is off, so nothing is asked; the commit list is still printed.
             code, facts, out, err = setup(d, 'feature/x')
             self.assertEqual(code, 0, err)
             self.assertTrue(facts['BASE'].startswith('origin/main  (fetched now; local main is in sync)'), facts['BASE'])
             self.assertEqual(facts['TIP'], 'feature/x  (local; in sync with origin/feature/x)')
-            self.assertIn('ASK: Tour this commit on feature/x against origin/main?', out)
-            options = [l for l in out.splitlines() if l.startswith('OPTION: ')]
-            self.assertEqual([o.split(' | ')[0] for o in options], ['OPTION: Tour this commit', 'OPTION: Stop'])
+            self.assertIn('feature work', out)
+            self.assertNotIn('ASK:', out)
+            self.assertNotIn('OPTION:', out)
             works = [facts['WORK']]
-            self.assertNotIn('=>', out)
 
             # Someone else pushes to the branch and to main: local is behind both. Setup
             # fetches, compares against origin's main, reports the gap and offers the pushed
@@ -929,7 +964,7 @@ class Setup(RepoCase):
             self.assertIn('local main is 1 behind', facts['BASE'])
             self.assertFalse(os.path.exists(os.path.join(d, '.git', 'refs', 'tags', 'v1')))   # --no-tags
             self.assertEqual(facts['TIP'], 'feature/x  (local; 0 ahead of and 1 behind origin/feature/x)')
-            self.assertIn('Your branch is 1 behind origin/feature/x.', out)
+            self.assertIn('ASK: Tour this commit on feature/x against origin/main? Your branch is 1 behind origin/feature/x.', out)
             self.assertIn('OPTION: Tour origin/feature/x instead | the pushed state, 1 commit you do not have locally => --setup origin/feature/x', out)
             self.assertIn('OPTION: Stop | pull or rebase first', out)
             self.assertNotIn('colleague work', out)          # the local branch does not have it
@@ -965,8 +1000,7 @@ class Setup(RepoCase):
             works.append(facts['WORK'])
             self.assertEqual(code, 0, err)
             self.assertIn('tracks the local branch feature/x, 1 ahead and 0 behind it', facts['TIP'])
-            self.assertNotIn('=>', out)
-            self.assertNotIn('Your branch is', out)
+            self.assertNotIn('ASK:', out)
             sh(d, 'git', 'checkout', '-q', 'feature/x')
 
             # origin unreachable: the fetch fails, setup still works and says the base may be stale.
@@ -975,6 +1009,7 @@ class Setup(RepoCase):
             works.append(facts['WORK'])
             self.assertEqual(code, 0, err)
             self.assertIn('NOT fetched, may be stale', facts['BASE'])
+            self.assertIn('ASK: ', out)
             self.assertIn('origin could not be reached', out)
             # Working-tree tours ask nothing.
             self.write('f.txt', 'edited\n')
@@ -987,6 +1022,20 @@ class Setup(RepoCase):
             shutil.rmtree(other)
             for w in works:
                 shutil.rmtree(w, ignore_errors=True)
+
+
+class TestFiles(unittest.TestCase):
+    """Test files are told by path alone, so scripts and the page agree without an agent."""
+    def test_is_test(self):
+        sys.path.insert(0, os.path.join(SKILL, 'bin'))
+        import difftour_html
+        for path in ['spec/models/user_spec.rb', 'specs/a.js', 'test/unit/a.rb', 'pkg/tests/x.py',
+                     'src/__tests__/a.js', 'features/login.feature', 'spec/factories/users.rb',
+                     'lib/foo_test.go', 'src/foo.test.ts', 'src/foo.spec.js', 'test_foo.py']:
+            self.assertTrue(difftour_html.is_test(path), path)
+        for path in ['app/models/user.rb', 'lib/testing.rb', 'app/models/spec.rb', 'contest/a.rb',
+                     'src/latest.js', 'docs/testimonials.md']:
+            self.assertFalse(difftour_html.is_test(path), path)
 
 
 if __name__ == '__main__':

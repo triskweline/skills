@@ -10,9 +10,11 @@
       BASE= and TIP= (which refs are compared and how the local branches relate to origin),
       SRC= (where to read code outside the diff: a copy of the toured tip inside the working
       directory, or the repository itself for the working-tree targets),
-      the commit list, the stat, TOPICS= (the folder names), DIFF=, and for a commit tour an
-      ASK: line with OPTION: lines under it, the question the human answers before the tour
-      is built; an option may end in `=> --setup <target>`, the command that implements it.
+      the commit list, the stat, TOPICS= (the folder names), DIFF=, and, when a commit tour
+      may not show what the human expects (the local branch is behind its pushed state, or
+      origin could not be reached), an ASK: line with OPTION: lines under it, the question
+      the human answers before the tour is built; an option may end in
+      `=> --setup <target>`, the command that implements it.
       Exit 3 with one line saying what went wrong when the target cannot be resolved.
 
   difftour.py --cleanup <working dir>
@@ -618,13 +620,21 @@ def question(info, base, n, fetch_failed):
     """The ASK: line and its OPTION: lines for a tour of `n` commits. The orchestrator relays
     them to the human and runs whatever the chosen option names after `=>`; it composes
     nothing itself. Only a remote upstream yields the "tour the pushed state" option: a
-    branch tracking a local branch has no pushed state to offer."""
+    branch tracking a local branch has no pushed state to offer.
+
+    No question when nothing is off: most of the time the human knows what they asked
+    for, and a confirmation only costs them time. Unpushed commits alone are normal work
+    in progress, and a repository without an origin remote has nothing to be stale
+    against."""
+    up = info.get('upstream') if info.get('remote_upstream') else None
+    unreachable = fetch_failed and not fetch_failed.startswith('no remote named')
+    if not (info.get('behind', 0) and up) and not unreachable:
+        return []
     commits = 'this commit' if n == 1 else 'these %d commits' % n
     what = {'branch': 'on %s' % info.get('tip'), 'pr': 'of %s' % info.get('tip'),
             'commit': 'at %s' % info.get('tip'), 'range': 'in %s' % info.get('tip')}[info['kind']]
     ask = 'Tour %s %s%s?' % (commits, what, ' against %s' % base if base else '')
     ahead, behind = info.get('ahead', 0), info.get('behind', 0)
-    up = info.get('upstream') if info.get('remote_upstream') else None
     if info['kind'] == 'branch' and info.get('local') and up:
         if ahead and behind:
             ask += ' Your branch is %d ahead of and %d behind %s.' % (ahead, behind, up)
