@@ -111,7 +111,7 @@ Put one item to the human at a time, wait for their decision, then put the next.
 
 **Option order.** Never order options by your preference. If they lie on a natural axis, e.g. size of change, follow it. Otherwise, vary where your lean lands from item to item.
 
-**Off-list options.** After the list of options and before your lean, you may add options that are not in the list, one line each, where they clear the bar below.
+**Off-list options.** After the list of options and before your lean, you may add options that are not in the list, one line each, where they clear the bar below. Start each line with its label in bold, so it stands out from the options, e.g. "**Simpler**, if you can give up SMS for the first version: …" or "**Not an option:** …".
 
 - **Not an option:** an option the human would intuitively reach for, which is blocked by something they would likely not see. Give the blocker.
 - **Simpler, if you can give up …:** a clearly simpler alternative that none of the options covers. It may relax a requirement or instruction, or accept a change in behavior. It must keep the purpose of the work, and there must be a realistic chance the human finds it acceptable because it still delivers most of the intended value. E.g. in software development, when the task is to speed up search: leaving a rare slow query to staff who handle it outside the application is a simpler version of the task, while dropping search altogether is a different task. Name what it gives up and which other items it would make unnecessary. Never suggest again a relaxation the human has rejected.
@@ -132,7 +132,7 @@ Your lean may point to an off-list option. If the human takes it up, it becomes 
 
 Whenever you put a choice to the human, say which option you lean to and why. Holding back your view is not neutral: the human then has to work out alone what you already know. A lean is cheap to reject, so give one even when you are unsure, with a reason the human can argue with.
 
-Lead with the option, then how sure you are, then why, e.g. "Lean: *4B (local cache)*, medium: one request less, but edits can get lost with two tabs open." Some doubt remains in every decision, so judge by the common, realistic case for what you know of the project. Don't weaken a lean over extreme cases that nothing points to, e.g. an option that wouldn't hold for millions of users when nothing says the app needs that scale. Let the strength match your actual confidence, and let the reason fit the strength:
+Start with "**Lean:**" in bold, then the option, how sure you are, and why, e.g. "**Lean:** *4B (local cache)*, medium: one request less, but edits can get lost with two tabs open." Some doubt remains in every decision, so judge by the common, realistic case for what you know of the project. Don't weaken a lean over extreme cases that nothing points to, e.g. an option that wouldn't hold for millions of users when nothing says the app needs that scale. Let the strength match your actual confidence, and let the reason fit the strength:
 
 - **Strong:** say what makes you sure.
 - **Medium:** name the main pros and cons.
@@ -167,7 +167,7 @@ A long series of decisions easily feels endless: the human loses track of where 
 **Formats.**
 
 - **Progress line:** the current chapter's name and its row, then the item you put to the human now, e.g. "**Upload flow** ⬜⬜⬜⬜⬜⬜⬜⬜⬜🟨⬛ — now: **10 (paste from clipboard)**", or inside a cluster "**Upload flow** ⬜⬜  ⬜⬜⬜🟨⬛⬛  ⬛⬛⬛ — now: **8.3.2 (cleanup delay)**". When you pass items the human left to you, say so before the progress line.
-- **Chapter list:** one bullet per chapter, its row first, then its name in bold, and "(now)" after the current chapter's name. At the start, add the titles of every chapter's items, e.g. "🟨⬛⬛⬛⬛ **Foundations** (now): storage backend, attachment model, size limit, file types, virus scanning". Later, add titles only for the chapter that starts now.
+- **Chapter list:** one line per chapter, without bullets: its row first, then its name in bold, and "(now)" after the current chapter's name. End every line with two spaces, a Markdown line break, so the lines stay one paragraph. At the start, add the titles of every chapter's items, e.g. "🟨⬛⬛⬛⬛ **Foundations** (now): storage backend, attachment model, size limit, file types, virus scanning". Later, add titles only for the chapter that starts now.
 - **Record:** per chapter, its name in bold as a paragraph of its own, then one line per item, without bullets or emphasis: its tile, code and title, then `→` and the decision as you recorded it, why the item became obsolete, or what the placeholder waits for. End every item line with two spaces, a Markdown line break, so the lines stay one paragraph. Give the chosen option's code with its title in parentheses, e.g. "⬜ 8.1 attempts → 8.1B (three attempts, then ask)". A decision without an option code is a few words, e.g. "⬜ 3 size limit → 25 MB per file, left to me". Parts take their item's place, in discussion order.
 
 **Progress remark.** In a run of items that each took one exchange, the tiles are enough. Add one sentence when it says something they don't show: a chapter closes, an item that looks long or hard lies ahead or is just done, an item split or you are back out of it, a new item came up, or a discussion has taken several exchanges. E.g. "That one took a while. The next three are quick." Motivate with facts, not praise.
@@ -181,7 +181,7 @@ A long series of decisions easily feels endless: the human loses track of where 
 - **When a placeholder resolves:** one sentence on what it became, e.g. "Since we picked the database for **1 (storage backend)**, **14 (storage details)** turns into three items: migrations, indexes and backups."
 - **When a new item comes up:** say where it went, e.g. "Found **26 (CDN caching)**, added to **Access**."
 - **When the human seems to have lost orientation:** the record of the current chapter, with the other chapters as lines of the chapter list.
-- **When the human asks, and at the end:** the full record and one summary line, e.g. "33 items: 31 decided, 2 obsolete."
+- **When the human asks, and at the end:** the full record and one summary line. During the series, it says how far we are, e.g. "12 of 33 items decided, 1 obsolete." At the end, it starts with a check mark and says that everything is settled, e.g. "✅ All 5 items decided." or "✅ All 33 items settled: 31 decided, 2 obsolete."
 
 <!-- #endregion -->
 

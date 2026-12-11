@@ -10,7 +10,7 @@ Put one item to the human at a time, wait for their decision, then put the next.
 
 **Option order.** Never order options by your preference. If they lie on a natural axis, e.g. size of change, follow it. Otherwise, vary where your lean lands from item to item.
 
-**Off-list options.** After the list of options and before your lean, you may add options that are not in the list, one line each, where they clear the bar below.
+**Off-list options.** After the list of options and before your lean, you may add options that are not in the list, one line each, where they clear the bar below. Start each line with its label in bold, so it stands out from the options, e.g. "**Simpler**, if you can give up SMS for the first version: …" or "**Not an option:** …".
 
 - **Not an option:** an option the human would intuitively reach for, which is blocked by something they would likely not see. Give the blocker.
 - **Simpler, if you can give up …:** a clearly simpler alternative that none of the options covers. It may relax a requirement or instruction, or accept a change in behavior. It must keep the purpose of the work, and there must be a realistic chance the human finds it acceptable because it still delivers most of the intended value. E.g. in software development, when the task is to speed up search: leaving a rare slow query to staff who handle it outside the application is a simpler version of the task, while dropping search altogether is a different task. Name what it gives up and which other items it would make unnecessary. Never suggest again a relaxation the human has rejected.
