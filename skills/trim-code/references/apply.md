@@ -44,6 +44,15 @@ python3 <skill dir>/bin/trim-run.py check <run>                 # still undoable
 python3 <skill dir>/bin/trim-run.py status [<run>]              # ideas and their state
 ```
 
+The script only saves you typing; it decides nothing. Everything it keeps is a plain file in
+the run directory: each snapshot is a tree id in a file like `R7.before`, each patch is
+`R7-<idea-slug>.patch`, and `index` is the temporary index. If a call fails or does
+something you didn't expect, read its message, fix the cause and go on, by hand where you
+need to. Plain git works on these files, e.g. `git diff-tree -p --binary <tree> <tree>` to
+compare two snapshots. Give git commands that touch the index the temporary one
+(`GIT_INDEX_FILE=<run>/index`), so the human's index stays alone. Bring a problem to the
+human only when you can't resolve it.
+
 Run `init` once before the first idea, unless you already did for the brief. If you lose
 track of where the run stands, `status` without a run lists this repository's runs, and with
 one it lists each idea as applied, in progress or undone. Then, for each idea:
@@ -98,5 +107,7 @@ again.
 **To undo or revert an idea,** undo the ideas that build on it first, then run `undo`. If
 later changes touched the same lines, it merges, leaves conflict markers and lists the files
 that have them: resolve the markers by hand, using the idea's patch as the description of
-what to undo. Run the affected tests, and report what you undid and the result. An undone
-duplicate goes back among the decisions.
+what to undo. If it can't undo the idea at all, e.g. because later changes moved the code,
+undo it by hand the same way, make sure the result no longer contains the idea, and create
+an empty `<run>/R7.undone`, so `status` and `check` know. Run the affected tests, and report
+what you undid and the result. An undone duplicate goes back among the decisions.

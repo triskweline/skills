@@ -215,7 +215,8 @@ def cmd_undo(args):
     unmerged = git(root, 'ls-files', '-u', index=index).stdout.splitlines()
     files = sorted(set(line.split('\t', 1)[1] for line in unmerged if '\t' in line))
     if merge.returncode != 0 and not files:
-        die('%s could not be undone, nothing changed:\n%s' % (code, merge.stderr.strip()))
+        die('%s could not be undone mechanically, nothing changed. Undo it by hand, using %s '
+            'as the description of what to undo:\n%s' % (code, patch, merge.stderr.strip()))
     open(os.path.join(run, code + '.undone'), 'w').close()
     if merge.returncode == 0:
         print('%s: undone with a merge, no conflicts' % code)
