@@ -41,6 +41,12 @@ give it what a pass would have reported (see "Rules for all passes" in
 `references/passes.md`), for a duplicate the inputs on which
 the versions differ.
 
+Every trade-off should have been judged by two agents, but no pass has seen your own ideas
+or the seed ideas. So before any of them may be a trade-off, give your own ideas and the seed
+ideas to one fresh sub-agent. Brief it as in step 1, but instead of a pass's section, give it
+each idea with what a pass would have reported, and ask for its proposed outcome. Where it
+doesn't propose a trim or a trade-off, the idea is a decision.
+
 Combine ideas that the passes found more than once, and ideas that are alternatives to each
 other. When alternatives would end in different outcomes, keep both; the report says which
 goes further.
