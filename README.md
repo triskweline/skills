@@ -25,6 +25,25 @@ next, and every skill also works on its own.
 
 </details>
 
+### 🥊 [`/challenge-requirements`](skills/challenge-requirements/SKILL.md)
+
+> Pushes back on the few requirement details that cost far more in code than they give the
+> customer, before anything is built: details that force a second version of something the
+> application already has, a new mechanism or a change to an existing feature, often because
+> they are a wrong memory of how the application works. Puts each to you with what it costs
+> and what giving it up would unlock, and writes the questions for the customer.
+
+<details>
+<summary>Install this skill</summary>
+
+> ```bash
+> npx skills add triskweline/skills --global --skill challenge-requirements
+> ```
+>
+> Drop `--global` to install into the current project instead of your user account.
+
+</details>
+
 ### 🤝 [`/agree-on-everything`](skills/agree-on-everything/SKILL.md)
 
 > Turns a requirement with a settled approach into a plan an agent can execute without further
