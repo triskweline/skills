@@ -122,6 +122,13 @@ it, and say to read it again if the conversation starts with a summary: a summar
 was decided, not the text of the files the agent read. `tests/test_reference_files.py` fails
 when a SKILL.md names a file in `references/` that does not exist.
 
+## Mode words go into the description, not into argument fields
+
+A skill that takes a mode word, like `trim-code`'s level, names its values in its
+`description`. Don't use `argument-hint`, `arguments` or other frontmatter fields outside the
+[Agent Skills spec](https://agentskills.io/specification): uploads to claude.ai and the
+Skills API reject them with an error.
+
 ## Skills that use other skills declare it in a dependency check
 
 A skill whose instructions tell the agent to use another skill from this repo carries a
