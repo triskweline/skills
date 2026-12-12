@@ -83,6 +83,8 @@ A skill embeds a partial between markers:
     …
     <!-- #endregion -->
 
+A region can also sit in a Markdown file in the skill's `references/` folder, for shared text the skill needs only in some runs, e.g. the rules for going through decisions, which `trim-code` needs only when the human asks to discuss. The skill then points to that file at the step that needs it.
+
 `bin/sync-partials` rewrites every region from its source. Never edit inside a region: edit
 the partial, then run the script. `tests/test_partials.py` fails when a region differs
 from its source or names a partial that does not exist. To diverge on purpose, a skill
@@ -110,6 +112,15 @@ Write partials so they fit into any skill:
 - Examples follow the rules of all partials, e.g. a code always comes with its title.
   Agents copy examples more faithfully than they follow rules.
 - No variables or conditionals. Text that differs between skills goes outside the region.
+
+## Move what only one step needs into `references/`
+
+Keep in SKILL.md what the agent needs throughout the run, above all its judgement. Move
+text it needs only at one step, or that only some readers need, such as the instructions for
+sub-agents, into the skill's `references/` folder. Point to the file at the step that needs
+it, and say to read it again if the conversation starts with a summary: a summary keeps what
+was decided, not the text of the files the agent read. `tests/test_reference_files.py` fails
+when a SKILL.md names a file in `references/` that does not exist.
 
 ## Skills that use other skills declare it in a dependency check
 

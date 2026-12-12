@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite every partial region in skills/*/SKILL.md from its source.
+"""Rewrite every partial region in skills/*/SKILL.md and skills/*/references/*.md from its source.
 
     bin/sync-partials           # rewrite regions in place
     bin/sync-partials --check   # report drift and unknown names, change nothing
@@ -41,10 +41,16 @@ def partial_text(name):
 
 
 def skill_files():
+    """Every SKILL.md, and every Markdown file in a skill's references/ folder."""
     for name in sorted(os.listdir(SKILLS_DIR)):
         path = os.path.join(SKILLS_DIR, name, 'SKILL.md')
         if os.path.isfile(path):
             yield path
+        refs = os.path.join(SKILLS_DIR, name, 'references')
+        if os.path.isdir(refs):
+            for ref in sorted(os.listdir(refs)):
+                if ref.endswith('.md'):
+                    yield os.path.join(refs, ref)
 
 
 def synced(text):
