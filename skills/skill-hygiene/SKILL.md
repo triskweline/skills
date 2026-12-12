@@ -3,8 +3,8 @@ name: skill-hygiene
 description: >-
   Keeps skills, AGENTS.md, CLAUDE.md and similar instruction files for agents coherent and
   lean as they grow through many edits. Use before a non-trivial change to such a file or
-  when writing a new one, and when asked to streamline, tidy up, clean up, trim or dedupe
-  one, typically after a larger edit. Not a general guide to designing skills, not for
+  when writing a new one, so its guidelines shape the change, and when asked to streamline,
+  tidy up, clean up, trim or dedupe one, typically after a larger edit. Not a general guide to designing skills, not for
   one-off prompts, and not for code or documentation written for humans.
 ---
 
@@ -20,8 +20,10 @@ purpose, named consistently, and without contradictions.
 reference files and the sub-agent prompts they keep, `AGENTS.md`, `CLAUDE.md` and similar
 files. A **rule** is a single statement in them.
 
-Use the guidelines while you edit instructions. The [streamlining pass](#streamlining-pass)
-at the end looks at whole files, and only runs when the human asks for it.
+Use the guidelines while you plan, discuss and make an edit to instructions: they help you
+avoid mistakes from the start, and advise the human well before anything changes. The
+[streamlining pass](#streamlining-pass) at the end looks at whole files, and only runs when
+the human asks for it.
 
 The guidelines inform your judgement; they don't overrule the human. When the human asks for
 a change that goes against them, make it. Speak up only when it would seriously hurt the
