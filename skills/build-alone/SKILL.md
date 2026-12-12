@@ -20,9 +20,10 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | Skill | Role in this skill |
 | --- | --- |
 | `/agree-on-everything` | Settles every open requirement question with the human before the autonomous run starts. |
+| `/challenge-requirements` | Questions the requirement details that cost far more than they give the customer, while the human is still there. |
 | `/work-in-branch` | Moves the work onto a properly named feature branch. |
 | `/effective-rails-testing` | Picks the kind of test to add for each change when the project is a Rails app. |
-| `/trim-code` | Makes the working change smaller; the L2 refactorings and L3 behavior cuts it leaves for approval are kept for the hand-off. |
+| `/trim-code` | Makes the working change simpler, above all by getting duplicated concepts back to one truth; the trade-offs it applied and the decisions it leaves go into the hand-off. |
 | `/pass-all-checks` | Runs the whole test suite and all linters at the end and fixes failures. |
 | `/self-review` | Has a sub-agent review the finished change; valid findings are folded back in. |
 
@@ -35,16 +36,18 @@ After the preparatory window, the human will be away for a long time. When the h
 The most important preparation is ensuring your requirements are complete. There must be no undecided questions that would block you from implementing the requirements without further user input.
 If you just ran the `/agree-on-everything` skill, you already know everything you will need for an autonomous implementation.
 If you are still unsure about anything, use the `/agree-on-everything` skill to fully align with your human.
+If you don't plan with `/agree-on-everything`, which covers this, use the `/challenge-requirements` skill now, before you ask for permissions; it goes through its items with the human itself. Some details cost far more than they give the customer, and after this window you can no longer ask.
 
 Your harness or instructions might require you to ask permission for certain actions during your work, e.g. for pushing a branch or running commands against a remote system. Ask now for the permissions you expect to need, so your run won't stall on a permission prompt while the human is away. Bundle your asks into a single question that explains what you need and why.
-Include one more question in that bundle, for trimming with `/trim-code`:
+Include one more question in that bundle, for trimming with `/trim-code`. Where your harness has a multiple-choice widget (like `AskUserQuestion`), ask it there, with the options below; otherwise ask in prose:
 
-> After implementing, I can simplify the code. This takes extra time. Should I?
+> After implementing, I'll simplify the code, above all where it duplicates something the code already has, rewriting existing code where that is what it takes. This takes extra time. How far may I go on my own?
 >
-> - (a) Yes (default): simplify the change itself, with small rewrites of existing code where they help. I'll propose larger rewrites and behavior changes to you at the end.
-> - (b) No: skip simplifying.
+> - (a) Balanced (default): I'll make the changes that keep the behavior. Where you'd most likely want a change in behavior, I'll make it too and show it to you first at the end, with a way to undo it. The rest I'll bring to you as a short list of decisions.
+> - (b) Safe: I'll only make changes that keep the behavior. Everything else becomes a decision for you.
+> - (c) No simplifying.
 
-Without a clear answer, use (a). With (b), skip the trimming step below.
+Without a clear answer, use (a). With (c), skip the trimming step below. If the human asks for more liberty than (a), `/trim-code` has a level for that, too.
 
 The full test suite at the end (`/pass-all-checks`) usually runs on CI. Before you ask your bundle, check whether the project has CI and a large suite, as `/pass-all-checks` describes under *Decide the test route first*. If so, include in the bundle whatever starts a pipeline there: pushing the feature branch, and opening a draft merge request with the exact title and description you would use. Don't leave this for the end: by then the human is away, and the run would either stall or fall back to hours of local tests.
 
@@ -59,6 +62,7 @@ Non-trivial requirements should be implemented in a feature branch, using the `/
 Implement your entire requirements autonomously. Avoid stopping for user input if possible.
 You might encounter new questions while implementing, try to answer and decide for yourself first.
 Only ask the user when you encounter true showstoppers, or when choosing wrong on a hard decision would waste a large portion of follow-up work.
+When you notice a way to make the change simpler along the way, e.g. a requirement detail that costs far more than it seems worth, one that is probably a wrong memory of how the application works, or code you would trim, don't stop for it, and still build what the requirements say. Where a detail would make you build a second version of something the code already has, build the unified version from the start: the existing one with the detail as a parameter. Write each such idea down in a notes file outside the repository, with the detail quoted and what it made you build. These notes for trimming go to `/trim-code` as seed ideas.
 
 ## Verify with tests
 
@@ -73,28 +77,31 @@ Also fix existing tests that broke because of behavior changes.
 
 ## Trim the change
 
-Unless the human chose to skip it, make your change smaller once the related tests pass, using the `/trim-code` skill.
+Unless the human chose to skip it, make your change simpler once the related tests pass, using the `/trim-code` skill at the level the human chose, with your notes for trimming as seed ideas. If the human chose to skip trimming, keep the notes for the hand-off.
 The full test suite runs in the next step anyway, so while trimming, run the related tests `/trim-code` asks for, but not the full suite.
-It applies its L1 trims, and returns its L2 refactorings and L3 behavior cuts for approval. Don't apply those yourself: they need the human's approval. Keep them for the hand-off.
-Its report names the existing code that applied trims touched. Point those locations out for a thorough human review in the hand-off.
+It applies its simplifications, including trade-offs in behavior, and returns the decisions it leaves for the human. Don't apply those yourself: they need the human's approval. Keep its report for the self-review and the hand-off.
+Its report names the existing code its simplifications changed. Point those locations out for a thorough human review in the hand-off.
 
 ## Run all checks
 
 Any non-trivial change must *additionally* be verified by running the *full* test suite and linters. Use the `/pass-all-checks` skill.
 The full test suite is slow. Only run the full test suite *after* possibly related tests (fast) already pass, and after trimming, if you trimmed.
+If a failure traces back to something `/trim-code` applied, handle it by `/trim-code`'s rules for a failing test, which may mean reverting that idea, and update its report.
 
 ## Self-review
 
 A review pass will meaningfully improve the quality of your changes, reducing the burden on a human code review to find all faults.
 
 Review your work using a sub-agent, using the `/self-review` skill.
+If you trimmed, include the trim report in the review's brief, so the reviewer knows what was changed on purpose and why. A finding that questions a trade-off `/trim-code` chose is not folded back in: it becomes a note on that trade-off in the hand-off, for the human to decide. The same goes for a finding that matches one of its open decisions, or that would undo one of its simplifications. A bug in how a simplification was implemented is fixed like any other finding.
 
 ## Hand-off to the human
 
 Only when your implementation is complete, verified and reviewed, hand off your work to the human:
 
+- Show the trim report first, as `/trim-code` wrote it. Put your own notes and updates below the items they concern. Before that, check that each trade-off can still be undone on its own, as `/trim-code` describes, since later fixes may have touched the same lines, and update its entry if not. Ask which to apply or undo, then carry out the answers as `/trim-code` describes for executing what the human asked for, and run the related tests again.
+- List the notes for trimming that `/trim-code` didn't get.
 - Recap your work (implementation, trimming, verification, self-review).
-- List the L2 refactorings and L3 behavior cuts from trimming that await approval, as `/trim-code` reports them, with their codes (R1, R2, …) and under the headings it uses for them: each with the lines it saves, its review effort, for L3 the behavior it changes, and the recommendation. Ask which to apply.
 - Point out any decision that you are unsure about.
 - Point out code locations that should get a thorough human review.
 - Flag anything that took you a long time to find out you think is worth adding to AGENTS.md or CLAUDE.md.

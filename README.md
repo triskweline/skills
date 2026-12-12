@@ -78,6 +78,7 @@ next, and every skill also works on its own.
 > ```bash
 > npx skills add triskweline/skills --global --skill build-alone \
 >   agree-on-everything \
+>   challenge-requirements \
 >   work-in-branch \
 >   trim-code \
 >   pass-all-checks \
