@@ -213,7 +213,8 @@ of the install command, which takes any number of skill names.
 
 > Cuts a long list of open questions and decisions down to the few where your input improves
 > the work the most. Lists everything else in one line each with how the agent would handle it
-> on its own, waits for you to confirm that list, then goes through your items one at a time.
+> on its own, and leaves alone what is outside the task you asked for. Waits for you to confirm
+> these lists, then goes through your items one at a time.
 
 <details>
 <summary>Install this skill</summary>

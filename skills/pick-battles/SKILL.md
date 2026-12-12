@@ -2,16 +2,17 @@
 name: pick-battles
 description: >-
   Cuts a long list of open questions, decisions or findings down to the few that most
-  need the user's input, and says how the agent will handle the rest. Use when the user
-  says "let's pick our battles", "I have limited decision time", "what do you really need
-  from me" or "too many questions". May also be used unprompted before handing the user
-  an unusually long list of open decisions, if the user confirms the cut. Not for going
-  through every item one at a time.
+  need the user's input, says how the agent will handle the rest, and leaves alone what is
+  outside the task the user asked for. Use when the user says "let's pick our battles", "I
+  have limited decision time", "what do you really need from me", "too many questions",
+  "stay on the task" or "just what I asked for". May also be used unprompted before
+  handing the user an unusually long list of open decisions, if the user confirms the cut.
+  Not for going through every item one at a time.
 ---
 
 # Pick battles
 
-You have presented the human with a ton of information and decision items. The human wants to direct and improve the quality of the work through their input, but has limited decision capacity and wants that time to matter as much as possible.
+You have presented the human with a ton of information and decision items. The human wants to direct and improve the quality of the work through their input, but has limited decision capacity and wants that time to matter as much as possible. They also want the work to stay on the task they gave you, not grow with everything you found along the way.
 
 ## Dependency check
 
@@ -31,7 +32,9 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 If the items already have numbers, keep them. Otherwise number them in sequence before you sort them. All lists below use these numbers.
 
-Go through all items internally and decide where the quality of the work will benefit the most from the human's input. For this, weigh two things for each item.
+**Outside the task.** First set aside the items that are not part of what the human asked for, e.g. problems you found while investigating. Each one you take up makes the work bigger to review, adds risk, and takes the human's attention for something they didn't ask about. So leave them alone by default; the rule on dropping items below doesn't apply to them. Handle one yourself only when the task's result would not work without it. Select one for the human only when it can't wait for a task of its own, e.g. a security hole or data being lost. The rule on the human's responsibility below applies to them, too. Treat items outside the task that come up later the same way.
+
+Go through the other items internally and decide where the quality of the work will benefit the most from the human's input. For this, weigh two things for each item.
 
 What is at stake?
 
@@ -62,12 +65,14 @@ Sometimes one question to the human would let you drop several items you would o
 
 ## Show the cut
 
-Show the human only the most relevant items with a short reasoning for why they made the cut.
+Show the human only the most relevant items with a short reasoning for why they made the cut. Mark each item outside the task that you show the human or handle anyway "outside your task", with the reason.
 
 Some items are information, not decisions. Show the ones the human must know under the heading "Worth knowing:", one line each. The bar is high: write a morning briefing for a head of state, not a status report. An item belongs there only when not knowing it would lead the human into a wrong decision, a surprise they'd regret, or a problem others will hold them responsible for. Nearly everything you know would change something the human does; that is not enough. These items need no answer and are not discussed further. All other information goes on the next list as "no action needed".
 
-Then list every other item under the heading "I recommend I handle these myself:", one line each, saying how you would handle it.
+Then list every other item you have not set aside under the heading "I recommend I handle these myself:", one line each, saying how you would handle it.
+
+Last, list the items outside the task that you set aside under the heading "Outside your task, I'll leave these alone:", one line each.
 
 ## Confirm and go on
 
-Ask the human to confirm that list or correct it, e.g. by naming items they want to decide themselves. Wait for their answer, and don't act on any of those items before it. Then go on with the remaining decision items. If you were already going through them with the human when the cut came up, go back to that. Otherwise use the `/slow-down` skill to go through them with the human one at a time.
+Ask the human to confirm these lists or correct them, e.g. by naming items they want to decide themselves, or items outside the task they want done after all. Wait for their answer, and don't act on any of those items before it. Then go on with the remaining decision items. If you were already going through them with the human when the cut came up, go back to that. Otherwise use the `/slow-down` skill to go through them with the human one at a time.
