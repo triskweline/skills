@@ -23,6 +23,7 @@ To discover the required decisions, walk through the future implementation in yo
 - Changing frontend screens (often involving view templates that render HTML, or JSON API endpoints)
 - Reusing or changing the frontend component library (e.g. buttons, cards)
 - Resolving tensions with existing functionality that would be affected by this change
+- Reusing what existing code already shows, computes or stores (the same record, value, rule or data). Look hard for it. Prefer one shared version, even when the existing code has to change for it. Copy only when the two would not change together for the same reason, when coupling them would cost more than it saves, or when a technical limit prevents sharing.
 
 Then talk to the human until you agree on every single decision.
 
