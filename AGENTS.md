@@ -186,8 +186,9 @@ you do not know why, ask.
 
 ## Tidy up around a major edit
 
-Before a major edit to a skill, a partial or this file, use the `/skill-hygiene` skill. After
-it, run that skill's streamlining pass on the files you changed.
+Before a major edit to a skill, a partial or this file, load the `/skill-hygiene` skill, so
+its guidelines shape the edit and your advice. After the edit, run its streamlining pass on
+the files you changed, with a sub-agent.
 
 ## Never commit a corpus from a private repository
 
