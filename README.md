@@ -270,6 +270,23 @@ of the install command, which takes any number of skill names.
 
 </details>
 
+### 🏛️ [`/small-council`](skills/small-council/SKILL.md)
+
+> Before you settle a question, type `/small-council`. The agent asks two fresh sub-agents,
+> on two different models where it can, for their independent opinions, checks what they
+> claim, and tells you where they agree, where they differ and what it thinks now.
+
+<details>
+<summary>Install this skill</summary>
+
+> ```bash
+> npx skills add triskweline/skills --global --skill small-council
+> ```
+>
+> Drop `--global` to install into the current project instead of your user account.
+
+</details>
+
 ### 💎 [`/effective-rails-testing`](skills/effective-rails-testing/SKILL.md)
 
 > Decides what kind of test to write for a change in a Ruby on Rails app: unit specs for logic,
