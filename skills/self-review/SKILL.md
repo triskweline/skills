@@ -39,7 +39,7 @@ By default, the sub-agent review focuses on the following quality dimensions:
 - **Correctness:** Does the new code fulfill requirements?
 - **Simplicity:** Is there a simpler or more concise way to implement this functionality?
 - **Modularity:** Was new code placed in the right modules (or classes)? Do changed models still have good cohesion and few responsibilities? If we overly diluted responsibilities, should we extract new modules?
-- **Don't Repeat Yourself (DRY):** Does every new piece of knowledge or business rule have a single, authoritative representation within the system? Are there existing code and components we could re-use for our new functionality?
+- **Don't Repeat Yourself (DRY):** Does every new piece of knowledge or business rule have a single, authoritative representation within the system? Are there existing code and components we could re-use for our new functionality? Imagine the change and the existing code had been written together today: would they share more?
 - **Readability:** Did we use self-descriptive names for new functions, variables, modules, etc.? Is new control flow easy to follow for a human?
 - **Canonicity:** Does the change follow established patterns in this project?
 - **Regressions:** Does the new code conflict or damage behavior that existed before the change?
