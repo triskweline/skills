@@ -56,6 +56,8 @@ twice there is a duplicate too.
 - two entries built from the same source,
 - the same structure built more than once, or in two shapes, e.g. one for reading and one
   for writing,
+- the same state or value shown in two ways, e.g. a status label worded differently in a
+  list and on a detail page, or a date formatted two ways,
 - several consumers each deriving the same facts from the raw input: name the one
   representation they would all use,
 - work that is computed and then thrown away on some path,
