@@ -33,9 +33,7 @@ short decision list matters more than control in advance.
 ## Steps
 
 You, the main agent, run these steps; the passes are sub-agents. Each step's instructions
-are in this skill's `references/` folder: read the step's file in full when you reach it. If
-the conversation starts with a summary, or you can't see the file's text above when you act
-on its step, read it again: a summary keeps what you decided, not the rules and formats.
+are in this skill's `references/` folder: read the step's file in full when you reach it.
 
 1. **Brief the passes:** `references/brief-and-groom.md`.
 2. **The passes gather ideas:** they read this file and `references/passes.md`.

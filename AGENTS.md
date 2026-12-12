@@ -105,10 +105,12 @@ Write partials so they fit into any skill:
 - Paragraphs and flat bullets only. Partials never include each other and never name other
   skills; a call to another skill stays in the skill's own prose and its dependency table.
 - A partial should not know the details of other partials. Where it builds on something
-  another one covers, refer to it in abstract terms, e.g. "items with codes and states".
+  another one covers, refer to it in abstract terms, e.g. "decisions with codes and states".
 - Nothing specific to one skill or one domain: `slow-down` is used for writing and
-  strategy, too. Use the terms the existing partials use; the skill's own prose
-  connects them to its world, e.g. "Each question, blocker or decision you discovered is an item."
+  strategy, too. Use the terms the existing partials use; the glossary in
+  `partials/decisions.md` defines the terms for going through decisions. Don't bring in
+  synonyms for them. The skill's own prose connects them to its world, e.g. "Each question,
+  blocker or choice you discovered becomes a decision."
 - Examples follow the rules of all partials, e.g. a code always comes with its title.
   Agents copy examples more faithfully than they follow rules.
 - No variables or conditionals. Text that differs between skills goes outside the region.
@@ -118,9 +120,9 @@ Write partials so they fit into any skill:
 Keep in SKILL.md what the agent needs throughout the run, above all its judgement. Move
 text it needs only at one step, or that only some readers need, such as the instructions for
 sub-agents, into the skill's `references/` folder. Point to the file at the step that needs
-it, and say to read it again if the conversation starts with a summary: a summary keeps what
-was decided, not the text of the files the agent read. `tests/test_reference_files.py` fails
-when a SKILL.md names a file in `references/` that does not exist.
+it. Don't tell the agent to read it again after a summary: the harness tells it which files
+it read before. `tests/test_reference_files.py` fails when a SKILL.md names a file in
+`references/` that does not exist.
 
 ## Mode words go into the description, not into argument fields
 
@@ -181,6 +183,11 @@ hard requirement and leaves it out; `effective-rails-testing` is left out of `bu
 because it only matters for Rails projects. Do not add such a skill back on your own, and
 do not drop one on your own either: when a table and its install command disagree and
 you do not know why, ask.
+
+## Tidy up around a major edit
+
+Before a major edit to a skill, a partial or this file, use the `/skill-hygiene` skill. After
+it, run that skill's streamlining pass on the files you changed.
 
 ## Never commit a corpus from a private repository
 

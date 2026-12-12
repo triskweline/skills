@@ -233,7 +233,7 @@ of the install command, which takes any number of skill names.
 ### 🐢 [`/slow-down`](skills/slow-down/SKILL.md)
 
 > Slows down a conversation where the agent raised more open questions or findings than you
-> can take in at once. Goes through them one item at a time, each explained in plain language
+> can take in at once. Goes through them one at a time, each explained in plain language
 > with plenty of context, a few clear options and a recommendation, and waits for your choice
 > before moving on.
 
@@ -249,6 +249,23 @@ of the install command, which takes any number of skill names.
 > process. They are optional: leave any of them out and the agent tells you in one line what
 > is missing and what it does instead. Drop `--global` to install into the current project instead
 > of your user account.
+
+</details>
+
+### 😵‍💫 [`/wat`](skills/wat/SKILL.md)
+
+> When the agent's message lost you, type `/wat`. It explains its point again in plain
+> language, with the context you were missing, and keeps every fact, name and condition. It
+> stays plain until the topic changes.
+
+<details>
+<summary>Install this skill</summary>
+
+> ```bash
+> npx skills add triskweline/skills --global --skill wat
+> ```
+>
+> Drop `--global` to install into the current project instead of your user account.
 
 </details>
 

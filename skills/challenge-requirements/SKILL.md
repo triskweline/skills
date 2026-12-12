@@ -60,7 +60,7 @@ The cost of a detail is out of proportion for one of two reasons:
   rule the application already has, and the code has consistently done it differently.
 
 Two signals make it more likely that the customer would give a detail up. Use them to judge
-that, and to say how firmly you doubt the detail, not to order the items:
+that, and to say how firmly you doubt the detail, not to order the decisions:
 
 - It sits far from the core of the change, as a side note or as context.
 - A change that only uses a core concept would have to build its own version of it, e.g. a
@@ -80,9 +80,9 @@ none is fine too: raise only what clearly clears the bar, never pad the list wit
 suggestions. Name any other detail that clears the bar in one line for all of them, without
 options.
 
-## Each detail is an item
+## Each detail is a decision
 
-An item quotes the detail and says:
+A decision quotes the detail and says:
 
 - what it costs: what has to be built, what existing feature changes, what has to be
   maintained from then on, and how large that is next to the rest of the work, e.g. "about a
@@ -104,7 +104,7 @@ Its options, as far as they apply:
   It always names the option to plan and build with until they answer, since a plan or an
   unattended build can't wait: "ask the customer, use the existing break rule until then".
 
-For each item, also draft the question for the customer, in their terms: what the detail
+For each decision, also draft the question for the customer, in their terms: what the detail
 would cost and what the alternative is, without codes or code names.
 
 ## Only once
@@ -114,47 +114,48 @@ through them, whether you were called directly or by another skill, don't do it 
 a calling skill the earlier record, or tell the human in a line that it's done. Run again
 only when the requirements changed substantially, and then only for what changed.
 
-Never start a list of items of your own while another list of items is open in this
+Never start a series of decisions of your own while another one is open in this
 conversation, e.g. while the human is going through decisions in a planning session. Hand
-your items to that list instead, as described below.
+your decisions to that series instead, as described below.
 
 ## When another skill called you
 
-If the calling skill goes through decisions with the human in a list of its own, find the
+If the calling skill goes through decisions with the human in a series of its own, find the
 details as described above. Say nothing to the human yet, and don't stop. Hand the calling
 skill:
 
-- the items, each with its title, what "Each detail is an item" asks for, its options and
-  your lean,
-- each item's draft question for the customer, to show below its record if the human chose to
-  ask,
+- the decisions, each with its title, what "Each detail is a decision" asks for, its options
+  and your lean,
+- each decision's draft question for the customer, to show below its record if the human
+  chose to ask,
 - the line naming the other details,
 - or, if no detail clears the bar, that fact and the costliest detail you considered.
 
-Don't put the items to the human yourself: the calling skill does that in its own list of
-items, so the human goes through one list, not two. Then go on with the calling skill.
+Don't put the decisions to the human yourself: the calling skill does that in its own
+series, so the human goes through one series, not two. Then go on with the calling skill.
 
-If the calling skill has no such list, e.g. one that prepares an autonomous run, go through
-your items with the human yourself, as "Going through the items" describes. Then hand the calling skill the
-record and the questions for the customer, and go on with it.
+If the calling skill has no such series, e.g. one that prepares an autonomous run, go
+through your decisions with the human yourself, as "Going through the decisions" describes.
+Then hand the calling skill the record and the questions for the customer, and go on with
+it.
 
-## Going through the items
+## Going through the decisions
 
-This is for going through your items with the human yourself: when called directly, or by a
-skill without a list of its own.
+This is for going through your decisions with the human yourself: when called directly, or by
+a skill without a series of its own.
 
 If no detail clears the bar, say so in a line or two, naming the costliest detail you
 considered and why it is worth its cost, and stop.
 
-Otherwise, first read `references/going-through-items.md` in this skill's folder, in full. It says how to
-number, present and track the items. Keep following it for every item, and read it again if
-you no longer have its full text, e.g. after the conversation was summarized.
+Otherwise, first read `references/decisions.md` in this skill's folder, in full. It says how
+to number, present and track the decisions. Keep following it for every decision.
 
-Number the items. Open with the overview that the reference prescribes for the start, with
-the line naming the other details below it, and put the first item to the human in the same
-message. If the human wants one of the other details discussed, it becomes the next item.
+Number the decisions. Open with the overview that the reference prescribes for the start,
+with the line naming the other details below it, and put the first decision to the human in
+the same message. If the human wants one of the other details discussed, it becomes the next
+decision.
 
-When every item is decided or obsolete, show the record. If any decision is "ask the
+When every decision is decided or obsolete, show the record. If any decision is "ask the
 customer", write the questions for the customer below it, ready to send: one short paragraph
 each, from the drafts. When the human wrote the requirements themselves, they are the
 customer, and there are no questions to send.

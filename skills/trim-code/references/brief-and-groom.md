@@ -1,6 +1,6 @@
 # Briefing the passes, grooming their ideas
 
-The main agent reads this file at step 1, and again at step 3 if it can no longer see it.
+The main agent reads this file at step 1, and uses it again at step 3.
 
 ## Step 1: brief the passes
 

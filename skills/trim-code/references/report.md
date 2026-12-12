@@ -1,7 +1,6 @@
 # The report, and the human's replies
 
-The main agent reads this file at step 5, and again when the human replies and it can no
-longer see it. The format is strict; don't write it from memory.
+The main agent reads this file at step 5. The format is strict; don't write it from memory.
 
 ## Step 5: report
 
@@ -80,11 +79,10 @@ The human replies with codes: `apply R9` to follow your lean, `apply R9B` for an
 `undo R3`, `discuss`, or none. Nothing more is executed until then.
 
 When the human replies `discuss`, go through the open decisions one at a time, largest
-first. Before the first, read `references/going-through-items.md` in this skill's folder, in
-full. It says how to number, present and track the items. Keep following it for every item,
-and read it again if you no longer have its full text, e.g. after the conversation was
-summarized. Each gets a heading with its kind, like "Unused opportunity: the delay report
-could reuse `Flight#late?`", the situation and what it costs in a short paragraph, its
-options with their codes (a duplicate's ways back: R9A drop the detail, R9B unify, R9C
+first. Before the first, read `references/decisions.md` in this skill's folder, in full. It
+says how to number, present and track the decisions. Keep following it for every decision.
+Each gets a headline with its code and kind, like "**R9 · Unused opportunity:** the delay
+report could reuse `Flight#late?`", the situation and what it costs in a short paragraph,
+its options with their codes (a duplicate's ways back: R9A drop the detail, R9B unify, R9C
 accept the duplicate), and your lean. Where your lean would be weak, say what the decision
 hinges on, and which way you'd go if the human doesn't know either.

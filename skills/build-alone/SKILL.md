@@ -36,7 +36,7 @@ After the preparatory window, the human will be away for a long time. When the h
 The most important preparation is ensuring your requirements are complete. There must be no undecided questions that would block you from implementing the requirements without further user input.
 If you just ran the `/agree-on-everything` skill, you already know everything you will need for an autonomous implementation.
 If you are still unsure about anything, use the `/agree-on-everything` skill to fully align with your human.
-If you don't plan with `/agree-on-everything`, which covers this, use the `/challenge-requirements` skill now, before you ask for permissions; it goes through its items with the human itself. Some details cost far more than they give the customer, and after this window you can no longer ask.
+If you don't plan with `/agree-on-everything`, which covers this, use the `/challenge-requirements` skill now, before you ask for permissions; it goes through its decisions with the human itself. Some details cost far more than they give the customer, and after this window you can no longer ask.
 
 Your harness or instructions might require you to ask permission for certain actions during your work, e.g. for pushing a branch or running commands against a remote system. Ask now for the permissions you expect to need, so your run won't stall on a permission prompt while the human is away. Bundle your asks into a single question that explains what you need and why.
 Include one more question in that bundle, for trimming with `/trim-code`. Where your harness has a multiple-choice widget (like `AskUserQuestion`), ask it there, with the options below; otherwise ask in prose:

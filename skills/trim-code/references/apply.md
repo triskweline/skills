@@ -1,7 +1,7 @@
 # Applying ideas, reverting and undoing
 
-The main agent reads this file at step 4, and again whenever it applies, reverts or undoes
-an idea and can no longer see it: after the report too, when the human replies.
+The main agent reads this file at step 4, and uses it whenever it applies, reverts or undoes
+an idea: after the report too, when the human replies.
 
 ## Step 4: apply the trims and trade-offs
 
