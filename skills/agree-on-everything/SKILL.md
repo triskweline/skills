@@ -38,26 +38,15 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 | Skill | Role in this skill |
 | --- | --- |
+| `/challenge-requirements` | Finds the few requirement details that cost far more than they give the customer; they are discussed first. |
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
 | `/build-alone` | Runs the autonomous implementation if the human asks for one at the end. |
 
 ## Simplifications
 
-While you analyze, also look for requirement details that cost far more than they seem worth, because they force:
+Some requirement details cost far more in code than they give the customer, and giving one up can make several other items unnecessary. Once you have found your own items, find these details with the `/challenge-requirements` skill. Put the items it returns first, since they shape the other items; in a series with chapters, they form the first chapter, named Simplifications. Say in each which of your items it would make unnecessary. Don't raise a detail among your own items that one of them already covers: an item that depends on its outcome is a placeholder. For an "ask the customer" decision, write its question for the customer below the record at the end.
 
-- a second version of something the codebase already has, e.g. a separate check whether a flight is late, because of one detail at the end of the requirement,
-- a new mechanism, e.g. a new model, a new state or a background job,
-- work far beyond the value the detail adds.
-
-Such a detail is a **lever** when giving it up keeps a new concept from being added, or makes at least two other items unnecessary. Each lever is an item. Put up to about three of them into a first chapter named Simplifications, since they shape the other items. If no detail clears that bar, leave the chapter out.
-
-A lever's item quotes the detail, says what it costs, and what giving it up would unlock: existing code to reuse, and the items that would become unnecessary. Its options are:
-
-- drop the detail,
-- where the detail would force a second version of something: reshape the existing version so it covers the detail too,
-- build it as required.
-
-Any decision, a lever's in particular, may change other open items: make them obsolete, rewrite their question, or add new items. A rewritten item keeps its code and gets a new title. Say so in one sentence right after the decision, e.g. "Since *2A (reuse the late check)*, **5 (delay threshold)** and **7 (threshold settings)** are obsolete, and **6 (delay notice)** now asks who gets the notice."
+Any decision, a simplification's in particular, may change other open items: make them obsolete, rewrite their question, or add new items. A rewritten item keeps its code and gets a new title. Say so in one sentence right after the decision, e.g. "Since *2A (reuse the late check)*, **5 (delay threshold)** and **7 (threshold settings)** are obsolete, and **6 (delay notice)** now asks who gets the notice."
 
 ## Starting
 

@@ -55,6 +55,7 @@ next, and every skill also works on its own.
 
 > ```bash
 > npx skills add triskweline/skills --global --skill agree-on-everything \
+>   challenge-requirements \
 >   pick-battles
 > ```
 >
