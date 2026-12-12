@@ -211,6 +211,10 @@ Present your findings in three parts:
   This is especially important when terminology seems to match on the surface, but the
   implemented behavior is incompatible with the new requirements.
 
+  Where a requirement detail describes existing behavior ("as usual", "like everywhere")
+  and the code contradicts it, say that the detail may be a wrong memory, rather than
+  presenting the code as an obstacle.
+
 ### Let the human correct the picture
 
 End your turn here. Ask the human whether this picture matches their understanding, and wait for their answer.
