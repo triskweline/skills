@@ -9,12 +9,6 @@ Refactoring and streamlining existing skills
 Ideas for new skills (later)
 ============================
 
-small-council
--------------
-
-- Ask a pair of sub-agents to weigh in on the current task or item. If available, use two different models (e.g. Opus + Fable for Anthropic).
-- Reconcile the two sub-agents' opinions with your own, then present the result to the human.
-
 code-like-henning
 -----------------
 
