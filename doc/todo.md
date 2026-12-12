@@ -1,8 +1,6 @@
 Refactoring and streamlining existing skills
 ============================================
 
-- trim-code
-  - Check if we want another independent judge of the trade-offs (changes applied although they change behavior), or at least offer one for borderline items
 - Later: fresh sub-agent review as a possible second partial family
   - self-review, trim-code and skill-hygiene each describe the same practice in their own words: a fresh sub-agent rather than a fork, briefed with requirements rather than conclusions, findings judged and invalid ones dismissed by the main agent
 - pick-battles: I used the skill for the wrong purpose intuitively. This is on me, but let's talk about whether this needs to be handled by the skill, or needs a new skill. Basically I asked the agent to handle an issue, and during investigation it brought back 5 more minor findings and immediately wanted to fix them, too. I did not want to decide, review or risk code changes for anything than the issue I asked it about, so I wrote `/pick-battles` under the (wrong) asssumption it would get the agent focused back on our main task. But pick-battles does not work like that: It only reduces MY decisions, and the agent will still process all the other minor tasks autonomously.
