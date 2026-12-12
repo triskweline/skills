@@ -2,11 +2,6 @@ Refactoring and streamlining existing skills
 ============================================
 
 - trim-code
-  - Too much focus on lines of code
-  - We should focus on reducing concepts, terms or states, e.g. similar logic to get similar data
-  - This is not consistent in the skill
-  - Remove safety checks that don't carry their weight, e.g. a function checking the type of every argument, or fallback logic that can never fire in practice (just throw an error instead)
-  - Check if we want to adopt anything from https://github.com/foobear/skills/commit/f2559c819333e095e186669a5d5ab6ea6931ca2a
   - Check if we want another independent judge of the trade-offs (changes applied although they change behavior), or at least offer one for borderline items
 - Later: fresh sub-agent review as a possible second partial family
   - self-review, trim-code and skill-hygiene each describe the same practice in their own words: a fresh sub-agent rather than a fork, briefed with requirements rather than conclusions, findings judged and invalid ones dismissed by the main agent
