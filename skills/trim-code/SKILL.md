@@ -1,474 +1,276 @@
 ---
 name: trim-code
 description: >-
-  Make a working change simpler and smaller, with fewer concepts for a reader to
-  understand. Find missing structure (the same thing built twice, steps repeated with one
-  difference, mechanisms more general than their uses, existing code that could serve the
-  change) and local waste (checks nothing can trigger, wrappers that only forward). Apply
-  what keeps the behavior and leaves fewer concepts and lines in the diff itself; bring
-  larger refactorings of existing code and behavior cuts (unlikely edge cases, extras
-  nobody asked for) to the human for approval. Use after implementing a change that works
-  but is too much code for what it does, when asked to trim, slim down or simplify a
-  change, or to cut bloat from agent-written code.
+  Make a working change simpler, with fewer concepts for a reader to understand. Above
+  all, find concepts the change builds a second time (its own check whether a flight is
+  late, next to the existing one) and get back to one source of truth, changing existing
+  code where that is what it takes. Also find missing structure (steps repeated with one
+  difference, mechanisms more general than their uses) and local waste (checks nothing can
+  trigger, defensive fallbacks where an early error would do). Applies what keeps the
+  behavior, and also what the maintainer would most likely want where behavior changes,
+  reporting each with a clean way to undo it; leaves the rest to the human as a short
+  list of decisions. An optional level (safe, balanced, aggressive) sets how much it
+  changes on its own. Use after implementing a change that works but is more complicated
+  than its job needs, when asked to trim, slim down or simplify a change, or to cut bloat
+  or duplication from agent-written code.
 ---
 
 # Trim code
 
-Agent-written code often works but carries more concepts than its job needs: two
-representations of the same thing, steps repeated with one difference, mechanisms more
-general than their uses, checks nothing can trigger, options nobody asked for. The task
-is to find what the diff can do without.
+Agent-written code often works but carries more concepts than its job needs. The costliest
+is a concept built twice: the codebase already knows whether a flight is late, but one
+detail at the end of a long requirement convinced the agent it couldn't use that, so it
+wrote a second check. From then on every reader has to find out which version is the truth,
+and once the requirement is forgotten, nobody dares to merge them. Getting back to one truth
+is this skill's main job; missing structure and local waste come after.
 
-The measure is concepts a reader must understand first, lines of logic second. A diff can
-lose whole concepts and barely get shorter; that is still the win. Count honestly: count
-the concepts that disappear and the ones that appear, and go by the net. A new object,
-representation or protocol is a concept. So is a **mode**: anything an abstraction
-branches on so it can serve one more use, like a flag, an option or a type check. A mode
-is worth it when it removes more than it adds, and not when it trades a small deletion for
-a unit that is hard to reason about.
+The measure is the concepts a reader must understand, not lines. A change can remove a whole
+concept and barely get shorter; that is still the win.
 
-The large restructurings are the reason this skill exists, and existing code is in scope:
-often the biggest win is existing code that now does the diff's work, or one abstraction
-for the old and the new use instead of a second one next to it. Cleaning up existing code
-the diff doesn't need is out of scope.
+You may apply changes that aren't provably behavior-preserving when the maintainer, the
+human you report to, would most likely want them. The human should get a short list of real
+decisions, not everything that isn't provably safe. In return, every such trade-off is
+reported for review, with what it gave up and a clean way to undo it. This holds whether the
+human called you or another skill did: undoing costs them as much as approving would, and a
+short decision list matters more than control in advance.
+
+## Steps
+
+You, the main agent, run these steps; the passes are sub-agents. Each step's instructions
+are in this skill's `references/` folder: read the step's file in full when you reach it. If
+the conversation starts with a summary, or you can't see the file's text above when you act
+on its step, read it again: a summary keeps what you decided, not the rules and formats.
+
+1. **Brief the passes:** `references/brief-and-groom.md`.
+2. **The passes gather ideas:** they read this file and `references/passes.md`.
+3. **Groom the ideas and decide their outcomes:** `references/brief-and-groom.md`.
+4. **Apply the trims and trade-offs:** `references/apply.md`, with the snapshots, the rules
+   for a failing test, reverting an idea, and checking that each trade-off can still be
+   undone. Never discard the diff's own uncommitted work, and don't commit unless the human
+   or the calling skill's workflow asks for it.
+5. **Report:** `references/report.md`.
+6. **The human replies** `apply R9` to follow your lean, `apply R9B` for another way,
+   `undo R3`, `discuss`, or nothing: `references/report.md`. Nothing more is executed until
+   then.
+7. **Execute what the human asked for:** `references/apply.md`, under "Step 7".
 
 ## Terms
 
 - **The diff** is the code change you are trimming: a commit range or uncommitted work, as
   it was before trimming began.
-- **Existing code** is code that existed before the diff: every line the diff neither adds
-  nor modifies.
-- **Intended behavior** is what the requirements, specifications or docs ask for, what
-  tests pin down, and what code in this codebase uses. Anything else a piece of code does
-  is free to change, including behavior that is clearly wrong. A detail nobody could
-  sensibly rely on doesn't count either, even where a test happens to pin it down: the
-  order of keys in a JSON object, whitespace, a typo in a message. A changed error type, a
-  different error winning, or new keys in a response are not such details.
-- **The obstruction sentence** ties an idea that touches existing code to the diff: "The
-  diff needed X because existing code does, lacks or is shaped as Y; this idea makes one
-  of them unnecessary by Z." X is concrete code in the diff: files and lines. The idea may
-  delete either side, X or its counterpart in existing code, whichever fits the result
-  worse. An idea without such an X is cleanup.
+- **Existing code** is every line the diff neither adds nor modifies.
+- **Specified behavior** is what the requirements, specifications or docs ask for, what
+  tests pin down, and what code in this codebase uses. Not a detail nobody could sensibly
+  rely on, even where a test pins it down: the order of keys in a JSON object, whitespace,
+  a typo in a message. A changed error type, a different error winning, or new keys in a
+  response do count. **Extras** the diff added that nobody asked for and nothing outside the
+  diff uses, like another export format, an option or a friendlier message, aren't
+  specified yet, not even by the diff's tests for them; call something an extra only when
+  you know the requirements well enough. How a requested feature handles a special case is
+  specified, even where nobody wrote it down. Pin-down tests written while trimming don't
+  make anything specified.
+- **Scope.** Change existing code only to serve the diff: to let it use existing code, or to
+  get back to one truth. When the diff uses or rebuilds an existing concept, in scope are
+  that concept, other existing versions of the same knowledge, and the callers that must
+  change for them to merge: this is the cheapest moment, and otherwise the diff cements an
+  arbitrary choice between them. Merging versions that both existed before the diff has a
+  higher bar, though (see "Duplicates"). Other duplicates in those callers or versions, and
+  duplicates found elsewhere by chance, are left alone. Anything else is cleanup and out of
+  scope.
+- **Level:** how much you change on your own, set by the human or a calling skill:
+  - **safe:** apply only trims. A would-be trade-off becomes a decision if it is worth one,
+    otherwise "not pursued".
+  - **balanced** (the default): also apply trade-offs. This skill describes this level.
+  - **aggressive**, only on explicit request: also take decisions where a reasoned
+    assumption, like "no old records without an airline are left", gives you a strong lean;
+    report them as trade-offs that name the assumption. These stay decisions: deleting data,
+    weakening protective checks, questioning what the human explicitly agreed to, and
+    applying a requirement detail to every caller.
 
-Five numbers describe what an idea costs and saves, as rough estimates in round numbers:
+## Concepts
 
-- **Diff savings:** the lines of logic the idea deletes from the diff.
-- **Existing savings:** the lines of logic it deletes in existing code.
-- **Total savings:** diff savings plus existing savings.
-- **Existing churn:** the lines of existing code it modifies or adds to. Every line counts,
-  including renames and updated call sites. Code the idea writes inside the diff doesn't
-  count: the human reviews the result anyway.
-- **Concept gain:** the concepts it removes, minus the ones it adds (see the intro).
+A **concept** is something a reader has to understand: a domain notion (a late flight, a
+working day), a representation of data, a protocol, or a mode an abstraction branches on. A
+duplicated domain notion weighs the most.
 
-**The ratio** limits how much existing code an idea pulls into the diff: its existing churn
-may be at most about twice its diff savings. An idea earns its place among the trims by
-shrinking the diff, so existing savings don't count toward the ratio; everywhere else they
-count as part of total savings. Clearly more is over the ratio; close is within it.
+**Judge by the knowledge, not by the number of units.** What matters is whether a piece of
+knowledge (how a delay is calculated, when someone counts as working) exists once or twice,
+not how many functions or parameters there are. A shared helper with two thin callers holds
+the knowledge once. A parameter that lets a new use reuse most of an existing function beats
+a copy.
 
-## Three lists
+**Unify knowledge, not shapes.** Two pieces of code are the same knowledge when they would
+have to change together, for the same reason. Code that only looks alike, like two similar
+queries answering different questions, stays separate even when a helper could serve both:
+the next change to one would have to fight the other. So do two checks that agree today but
+could change for different reasons: a delay report may one day count flights as late from
+fifteen minutes, while passengers should still hear about every delay. A parameter whose
+values pick between bodies that share little is two functions in one shape. Two concerns
+also stay separate when one could be needed without the other: booking a desk and booking
+lunch stay apart even if every caller does both; a third function that calls both is fine. A
+requirement detail on top of a concept, like "late by more than five minutes", is the same
+concept with a parameter.
 
-Every idea ends up on one of three lists, or is killed.
+### Duplicates
 
-- **L1 trims** keep the intended behavior, verifiably. They either touch no existing code,
-  or touch it within the ratio and with an obstruction sentence. A bug fix is a trim when
-  it is certain: a concrete input violates a requirement you can quote, and the fix is
-  local in the diff. Trims are always applied, without asking.
-- **L2 refactorings** keep the intended behavior, verifiably, but touch existing code
-  beyond the ratio. They cost the human more review than they spare. They need the
-  human's approval, given after the report.
-- **L3 behavior cuts** need a decision beyond review. They change intended behavior, or
-  can't be shown to keep it, or add a dependency, or change a data schema. Uncertain bug
-  fixes belong here too. They need the human's approval, given after the report.
+First ask whether a candidate is the same knowledge, by "Unify knowledge, not shapes". If
+clearly not, it goes to "not pursued". If you are still unsure after reading both versions'
+callers and history, it is a decision: why code exists is often something only the human
+knows. Only when it clearly is the same knowledge is it a duplicate.
 
-## Steps
+Every duplicate names its **cause of divergence**: "The diff built its own X instead of
+using Y because Z", where Z is a requirement detail (quoted), an obstacle in Y's shape, or
+nothing visible: the author didn't find Y. Its ways back to one truth:
 
-1. Brief the sub-agents (main agent).
-2. Gather ideas (sub-agents).
-3. Groom and sort the ideas (main agent).
-4. Execute the L1 trims (main agent).
-5. Report (main agent).
-6. Approve (human).
-7. Execute the approved ideas (main agent).
+- **drop the detail** Z and use Y,
+- **unify** X and Y into one implementation that covers Z, usually Y with Z as a parameter,
+- **accept the duplicate**, and name its cost: two truths from now on.
 
-## 1. Brief the sub-agents (main agent)
+For each input on which the versions differ, say whether the difference comes from Z or is
+an accident. A difference with a reason you can point to in the code counts like Z, e.g.
+cancelled flights left out because they get a notice of their own. Only Z may become a
+parameter. Where the difference is an accident, the new code takes Y's behavior. A merge
+that changes any caller's answer is never a trim; a unify that keeps every caller's answers
+can be one.
 
-Use two fresh sub-agents, a structure pass and a local pass, not forks of your context:
-they should see the code, not your justifications for it. Run them in parallel. Give both
-the same brief:
+When both versions are existing code, the human reviewing the diff may know neither. Merge
+them on your own only when that is straightforward, low-risk and easy to review: both give
+the same answers, and few callers change. Otherwise it is a decision, an unused opportunity;
+so is which one is right where they differ, unless the difference would show up as an error
+and is plainly unintended. If Z
+might be the right rule for every caller of Y, offer that as a decision; never apply it on
+your own.
 
-- **Requirements:** what you know about them, without your reasoning about how you built
-  the diff. Quote the ticket or the human's own words where you can: one paraphrased word
-  can steer the findings.
-- **Decisions already made:** what the human decided, stated as what, not why. Design
-  principles count if the human asked for them, or if they are stated in code or project
-  docs that existed before the diff. Your own design choices don't count, even where you
-  wrote them into the code.
-- **Questions the human asked** about the structure, quoted.
-- **The diff:** a commit range, or a diff against the base branch that includes
-  uncommitted work. Tell them to search the whole codebase, not just the diff; reuse
-  findings depend on it.
+**When in doubt, unify:** it keeps the requirement and ends with one truth. Drop a
+requirement detail on your own only when it is probably a wrong memory, which takes all of
+these:
 
-Then pass the **structure pass** the intro, the terms, the three lists and sections 2.1,
-2.2 and 2.4 of this skill, verbatim. Pass the **local pass** the same with 2.3 instead of
-2.2.
+- It is a side note or context, far from the core of the requirement: a description of
+  existing behavior ("as usual", "like everywhere") or a remark in passing. A detail close
+  to what the requirement is about is a new wish, even when the code contradicts it.
+- The code clearly contradicts it: the existing behavior is consistent across the codebase.
+- Following it would change or duplicate an existing feature beyond what the requirement
+  asks for.
+- The human didn't explicitly agree to it, and nothing in your brief explains it.
 
-## 2. Gather ideas (sub-agents)
+Then use Y, as a trade-off that quotes the detail and says what the code does instead. If
+any of these is in doubt, unify, and offer dropping the detail as a decision.
 
-### 2.1 Rules for both passes
+Only a decision about the code structure itself ("keep these two separate") protects a
+duplicate; a requirement detail doesn't. A detail the human explicitly agreed to, by
+choosing or raising it (approving a plan as a whole doesn't count), is kept: unify both
+implementations into one that covers it. Question it only when building revealed a
+substantial refactoring opportunity or cost nobody saw then, and always as a decision that
+names the agreement and the new information.
 
-You report; you don't edit any file.
+**One rule in two forms.** Sometimes one rule seems to need two forms: a database scope and
+a method on one record, or the same wording for the browser and a background job. First
+check whether one form could serve every consumer: move the logic to the layer they all
+share, give it an output that assumes no format (a small value, not markup), and let each
+consumer only format it. That is worth it when the logic is too large, or changes too often,
+to trust two copies, like a switch over every kind of history event. Where the second form
+is small, or there is a strong reason it must exist on its own, accept the pair and make
+drift less likely: a comment in each naming the other, the forms side by side, or a test
+that they agree. Such a pair is no decision; it is reported as a simplification with
+unchanged behavior.
 
-Keep your analysis shallow: enough to describe each idea, name its intent and estimate its
-size. Don't research evidence or write detailed plans. The main agent does that later, and
-only for the ideas it executes.
+A duplicate is never dropped silently. It ends merged, accepted as two forms of one rule, or
+among the decisions, also when a merge was tried and undone.
 
-Report every idea you find, small or large: small trims add up, and large ones are the
-biggest lever. Don't leave out an idea because it is small, because it would change
-behavior, or because it reshapes a lot of existing code. Leave out only ideas that
-contradict a decision in your brief. Work from the largest structures and the most-used
-paths down.
+### What doesn't count as simpler
 
-Each pass has its own list of ideas that cut behavior, under "Cut behavior". For each such
-idea, say whether a requirement asks for that behavior, and quote it if one does.
-
-#### What doesn't count as simpler
-
-- Shorter but denser doesn't count. If a reader has to take an expression apart to
-  understand it, it isn't simpler, whatever its form: several statements packed into one
-  line, a long call chain, a nested ternary, a clever trick. No deleting blank lines, no
-  metaprogramming or generic mechanisms where two explicit cases would do.
-- After the idea, each abstraction must still be describable in one sentence without "and"
-  or "unless". A mode it needs to serve both uses counts as a concept (see the intro).
-- Don't lose intent or move knowledge. A function whose name says what the code means
-  stays, even with one caller. So does a variable or constant, even one used once: it
-  names an expression, saves reading it twice, or keeps a call out of a nested expression,
-  like `shipping_address = order.current_invoice&.address`. Inlining it saves a line, but
-  no review effort. A rule stays where the project keeps that kind of rule: an
-  authorization rule used by a single controller still belongs with the other
-  authorization rules, not in the controller.
-- A check against hostile input (authorization, tampering, injection, limits on what a
-  client may send) is not an edge case. Leave it, even when it can't fail today: defense
-  in depth is deliberate. Don't report dropping it.
-- Don't merge two things that mean different things just because they're handled the same
-  or used together today. Two concerns are different when one could be needed without the
-  other, or when they change for different reasons: booking a desk and booking lunch stay
-  separate, even if every caller does both. If callers repeat the pair, a third
-  abstraction that calls both is fine.
+- Shorter but denser: several statements packed into one line, a long call chain, a nested
+  ternary, a clever trick, metaprogramming or a generic mechanism where two explicit cases
+  would do. If a reader has to take it apart to understand it, it isn't simpler.
+- Don't lose intent or move knowledge. A function whose name says what the code means stays,
+  even with one caller, and so does a variable used once that names an expression, like
+  `shipping_address = order.current_invoice&.address`. A rule stays where the project keeps
+  that kind of rule: an authorization rule used by a single controller still belongs with
+  the other authorization rules.
 - Don't add types or structure that only add boilerplate.
-- Don't trim tests for their own sake. Repetition in tests is often deliberate:
-  overlapping coverage across layers, or independent setup instead of shared hooks. When
-  code is deleted or inlined, its tests are deleted or moved with it. Code that only a
-  test reaches, a single branch included, is dead code and goes with its test.
-- Stay on concepts and size. Naming and style are for other reviews.
+- Don't trim tests for their own sake: repetition in tests is often deliberate: overlapping
+  coverage across layers, or independent setup instead of shared hooks. When code is deleted
+  or merged, its tests go or move with it. Code that only a test reaches, a single branch
+  included, is dead code and goes with its test.
+- Naming and style are for other reviews.
+- The result must be easier to understand, not just different: a reader shouldn't have to
+  jump back and forth between two places to follow one call.
 
-### 2.2 The structure pass
+## Outcomes
 
-You look for missing structure. The local pass covers local waste like dead checks; if
-local waste is part of a structural idea, include it in that idea.
+Each idea ends in one of three outcomes:
 
-#### Map first
+- **Trim:** it keeps the specified behavior for every input that no type, database
+  constraint or code on every path rules out. Show that with tests or evidence in the plan.
+  Applied.
+- **Trade-off:** it changes specified behavior, or can't be shown to keep it, and the
+  balance below says the maintainer would want it. Applied, and reported for review.
+- **Decision:** the balance says the maintainer should choose. Left for the human.
 
-Write down, as a short table:
+Ideas worth none of these are **not pursued** and stay out of the report.
 
-- the structures and derived values the diff builds or touches: records, hashes, trees,
-  query results, view models, parsed forms, values computed per item. Facts a consumer
-  derives for itself from the raw input count too, with the consumer as their builder,
-- existing structures that hold the same or similar information,
-- for each of them: who builds it, from what, and who consumes it.
+A bug fix is a trim when it is certain: a concrete input violates a requirement you can
+quote, and the fix is local to the diff. Otherwise weigh it like any behavior change.
 
-A consumer is an endpoint, job, command, tool, operation or output format. If the diff
-builds no such structures, say so in one line and go on to "Then look at the diff as a
-whole".
+Weigh five questions:
 
-#### Look for these in the map
+1. How much simpler does it make the code? A concept gone, one truth restored, much code
+   removed.
+2. How sure am I that the maintainer wants it?
+3. How bad is it if I'm wrong: who is hurt, how much, and would it show up soon as an error
+   or go unnoticed?
+4. How hard is it to undo once deployed?
+5. How hard is it to review? Count what a reviewer has to think through, not lines: a
+   mechanical rename across hundreds of files is easy, three changed lines in a domain rule
+   are not.
 
-- Two entries built from the same source. They are the first thing to look at.
-- The same structure built more than once, or in two shapes, e.g. one for reading and one
-  for writing, or a new one next to an existing one. Find the one representation both
-  could use, and make the others views of it.
-- Several consumers each deriving the same facts from the raw input. Name the one
-  representation they would all consume. Each consumer must use it whole: if consumers
-  need different parts, that is two representations, not one with optional fields.
-- Work that is computed and then thrown away on some path.
-- Two paths running the same steps, differing in one. Make it one sequence that takes the
-  differing step as input: as a callback or an object, not a flag it branches on. The shared
-  sequence takes only that one step from its callers. Everything else it needs comes in as
-  arguments, and what it produces goes out as its return value; it never calls back into
-  its caller for anything else.
-- An argument threaded through a recursion or a chain of calls. It often means a missing
-  object: a view, a context.
-- A side channel: state one method sets so another can read it. It usually means a missing
-  argument or object.
-- Two copies of the same code. Before extracting a helper, ask why the copies exist. If a
-  missing representation would make both unnecessary, that is the idea.
+Count test code far below app code in questions 1 and 5; adding tests that pin down
+behavior, or prove a change harmless, is cheap.
 
-#### Then look at the diff as a whole
+**Balance.** The answers rarely agree. Choose the outcome the maintainer would choose if
+they knew everything you know: start from this project's conventions, how the code is used
+and the reasons given in the requirements; where those say nothing, your own engineering
+judgement decides. Serve three aims together: clearly simpler code, a risk the maintainer
+would accept, and little left for them to decide or review. Each may give way a little for
+the others, none recklessly. When one would have to give way a lot, look for a smaller
+version of the idea before you fall back to asking. Judge by the common, realistic case, not
+by extreme cases that nothing points to.
 
-- A mechanism more general than its uses: a base class with one subclass, a registry or
-  lookup with two entries, a strategy with one strategy, a layer that only forwards.
-  Replace it with the concrete cases.
-- Do conditionals on the same question show up in several places, or in code unrelated to
-  the feature? A long if/case chain in one place? Both usually mean a missing model.
-- Can special cases become the normal case? E.g. lists handle one, many and none the same
-  way.
-- Do several booleans or optional fields together describe one state? Make it one value,
-  e.g. an enum, so invalid combinations can't exist and the checks for them go away.
-- Do casts, optional values or loose hashes hide a rule that always holds? Make it hold
-  where the value is created, and the checks further down go away.
-- Is a value stored that could be computed from another one? Compute it, unless a comment
-  or measurement justifies the copy. Every copy can disagree with its source.
-- Was a class, module or file introduced for a single use, and is it not where that kind
-  of rule belongs in this project? Check whether its body reads better at the call site.
-- Is there code in the project, or in a library it already depends on (the framework
-  included), that does this, or would after a refactoring, however large?
-- Would a small new dependency replace a lot of custom code?
+- **Giving way a lot** looks like: harm that goes unnoticed for long (quietly deleted
+  archived records, slightly wrong numbers), data or mail that can't be taken back, existing
+  code changed in ways hard to review far beyond what the idea saves, a second truth kept
+  just to avoid a question.
+- **Spend decisions** on what only the maintainer can tell: why a detail was asked for,
+  whether a risk is acceptable. Your own unease is a poor reason to ask.
 
-#### Cut behavior
+Typical cases:
 
-- Extras nobody asked for: more options, filters, sorting, formats or friendlier messages
-  than the requirements need.
-- A requirement that costs far more code than it seems worth. Say how much of the diff it
-  accounts for.
-
-### 2.3 The local pass
-
-You look for local waste, one place at a time. The structure pass covers missing
-structure.
-
-- For every guard, nil check, rescue and fallback, name the input that would trigger it:
-  - The input can't occur, because a type, a database constraint or the code on every
-    path to it rules it out: delete the check.
-  - It is outside input (params, files, API responses) and not yet checked: check it once
-    where it enters, not everywhere it is used.
-  - The input can occur, but it is unlikely and the requirements don't ask to handle it:
-    that's an edge case, see "Cut behavior" below.
-  - Nobody knows: say so in the idea.
-- A rescue around code that can't raise goes.
-- A wrapper whose name says nothing its body doesn't already say, and that owns no rule,
-  gets inlined.
-- Parameters, options, hooks or configuration that nothing uses yet go.
-- Compatibility code for old callers goes when the diff already updated every caller.
-- Hand-written loops and lookups where the language or standard library has the
-  operation: list operations, a set for membership checks.
-- Logging that only restates what the code does goes.
-- Comments that restate or re-explain what the code does go, however long. So do comments
-  that tell how the code came to be: earlier versions, or the discussion that led to it
-  ("as discussed", "the user asked for", "we tried X first"). Put that history in your
-  idea so it can go into a commit message. Comments that say why the code is the way it
-  is stay, cut down to the reason, including a measurement behind a value.
-
-#### Cut behavior
-
-- Handling for edge cases that are unlikely and not in the requirements.
-- Fallbacks, retries or degraded modes where failing loudly would do.
-- A silent fallback like `|| default` that papers over an unclear rule.
-- A rescue that turns every error into a default value. Catch the one error that actually
-  happens, or none.
-
-### 2.4 What to return
-
-The structure pass starts with its map. Then both passes list their ideas, and group small
-ones of one kind into one idea: the pattern, and the files it occurs in. For each idea:
-
-- **where** it is: files, rough location,
-- **the idea** in a few sentences: what goes, and what replaces it,
-- **its intent:** to keep the intended behavior, or to change it. If it changes it: what
-  changes, and whether a requirement asks for that behavior, quoted if one does. If it only
-  changes a detail like key order or a typo, say which,
-- **whether it touches existing code.** If it does: its obstruction sentence,
-- **which concepts** disappear, and which appear,
-- **its diff savings** and, if it touches existing code, **its existing savings and
-  existing churn** (see the terms),
-- the structure pass only: **the map entries** it merges or removes.
-
-Then list the bugs you noticed: the concrete input, the requirement it violates (quoted),
-and where. If you found nothing, say so.
-
-## 3. Groom and sort the ideas (main agent)
-
-Wait for both passes. Merge duplicates, and ideas that are alternatives to each other:
-keep the stronger one per list. When alternatives land on different lists, keep both; the
-report says that the later one would go further.
-
-Number every idea that is left, bugs included: R1, R2, R3, … An idea keeps its code
-whatever list it ends up on and whether it is killed later, so the human can refer to it
-quickly. Use the codes whenever you talk about an idea, for the rest of the conversation.
-
-Kill an idea only for what its description shows:
-
-- **Not worth it:** it has neither concept gain nor total savings, its concept gain is
-  negative, or its existing churn, risk and review time clearly outweigh its total savings
-  and concept gain, e.g. rewriting a thousand lines of existing code to save ten lines.
-- It touches existing code without an obstruction sentence whose X is concrete code in the
-  diff. That is cleanup.
-- It contradicts a decision in the brief.
-- It is an L2 or L3 idea too small to be worth the human's decision: a concept gain of
-  less than one whole concept, and total savings of less than roughly a few dozen lines of
-  logic once similar ideas are grouped.
-- It is obviously wrong.
-
-Doubt is never a reason to kill in this step; the execution steps judge the real plan.
-"The current version is fine", size and effort are never reasons at all.
-
-Sort the rest by their properties. An idea that only changes a detail nobody could
-sensibly rely on (see the terms) counts as keeping the behavior; note it for the report.
-
-- Intent to change behavior, a new dependency, or a data schema change: **L3**. If a
-  requirement asks for the behavior, kill the idea, unless the requirement costs far more
-  code than it seems worth; then keep it on L3 and state the cost.
-- A bug: **L1** if it is certain (see the three lists), otherwise **L3**.
-- Intent to keep behavior: **L1** if it touches no existing code, or touches it within the
-  ratio. **L2** if it is over the ratio.
-
-Order L1 and L2 by concept gain, largest first.
-
-## 4. Execute the L1 trims (main agent)
-
-Execute every L1 trim, largest first. For each, make a detailed plan against the code as
-it is now. If an earlier trim already removed or changed its target, skip it as done, or
-plan it anew. The plan says:
-
-- what replaces what,
-- for a bug fix: the test that would have caught it,
-- for everything else: evidence that the intended behavior is kept. For a deleted check,
-  what makes it unreachable on every path to it. For reuse, the reused code. For a new
-  representation, its shape and what each consumer stops doing itself; a consumer that
-  needs something the representation lacks is where the idea fails, or where a mode would
-  sneak in,
-- if the code it reshapes has no tests: the pin-down tests you will write first, to capture
-  its current behavior. Code counts as tested when a test would fail if its behavior
-  changed, whichever layer the test sits in,
-- if it touches existing code: its obstruction sentence, and its diff savings and existing
-  churn, updated from the plan.
-
-Then check the plan:
-
-- It must not break a rule of "What doesn't count as simpler" (section 2.1), and must not
-  make control flow harder to follow, e.g. make a reader jump back and forth between the
-  same two classes more than once to follow one call. If it does, kill it.
-- It must still meet the L1 conditions. Over the ratio: move it to L2. The intended
-  behavior can't be shown to hold, e.g. untested existing code where no pin-down tests are
-  possible: move it to L3. Not worth it once planned (see step 3): kill it.
-
-Then apply it, and run the tests for the files it touched, including files of existing
-code. A trim that only edits comments, or deletes code nothing calls, needs no test run.
-
-Once all trims are in, run the related tests once: the tests for every file the trims
-changed, the tests that exercise the code calling those files, and the end-to-end tests of
-the feature the diff builds. Use the project's fastest way to run them, e.g. a parallel
-test runner if available. If this run fails, find the trim that broke it and revert only
-that one.
-
-When a test fails, find out why:
-
-- It tested code the trim deleted: delete it with that code. It tested internals the trim
-  reshaped: move or rewrite it along with them. It pinned a detail nobody could sensibly
-  rely on (see the terms): update it, and name it in the report. A test of intended
-  behavior is never changed to make it pass.
-- Your implementation is wrong: fix it.
-- The idea itself changes intended behavior: revert it and move it to L3.
-
-While you implement:
-
-- If implementing takes more than its plan (a mode, another special case), count again,
-  and revert it if it no longer removes more than it adds.
-- Check that the old representation or path is gone. If old and new now coexist, the code
-  has more concepts than before: finish the migration, or revert.
-- Stop and revert when you are going in circles, or when the fix grows far beyond what the
-  idea promised.
-
-When you revert, undo only that idea. Never discard the diff's own uncommitted work.
-Don't commit, unless the human asks for it.
-
-## 5. Report (main agent)
-
-If another skill called you, hand this report back to it. Otherwise give it to the human.
-
-Write the report for the human, in their words, not this skill's. Don't use L1, L2, L3,
-"killed", "the ratio" or "the obstruction sentence". Name every idea by its code from
-step 3. The sections split the ideas by whether the human has to decide on them.
-
-Start with a heading that names the diff, like `## Trim report: invoice mailing
-(097aeb17)`. Below it, the result as a table with a single row: lines of logic saved in
-the code, lines saved in the tests, and the concepts that disappeared. Fewer concepts is a
-simplification in its own right, even where it barely shows in the line counts.
-
-| Logic | Tests | Concepts |
-|:-----:|:-----:|:--------:|
-| −21 lines | ±0 lines | −5 |
-
-Then these sections, in this order. Leave out empty ones.
-
-- `### ✅ Applied changes` for L1 trims, certain bug fixes included,
-- `### 🛠️ Further improvements (decision required)` for L2 refactorings,
-- `### 🤔 Ideas that change behavior (decision required)` for L3 ideas, uncertain bug
-  fixes included,
-- `### 🚫 Ideas not pursued` for the ones you killed,
-- `### 🛡️ Tests` last.
-
-All but the last are tables with one row per idea, bugs at the top:
-
-| Num | Description | Main file | Win |
-|-----|-------------|-----------|----:|
-| R1 | 🐞 Bug: a custom PDF was attached under the generated filename, not its upload name. *Test: `mailing_spec.rb:197`.* | `mailing.rb` | ±0 |
-| R4 | Mailer builds the attachments directly | `invoice_mailer.rb` | −6 |
-| R5 | No `ParameterMissing` rescue. *Changed detail: a hand-made request gets a 400.* | `invoice_mailings_controller.rb` | −2 |
-
-- **Num** is the code. A row that groups ideas of one kind takes a range, like R17–R26.
-- **Description** is a short sentence or two. When the idea removes a concept, it names
-  it, like "one view of the tree instead of two": that shows a win the line count may
-  not. A bug's description starts with `🐞 Bug:`.
-  Notes go into the same cell, in italics. Apart from that prefix, emojis go in the
-  headings only.
-- **Main file** is the basename of the file the idea changes most, or `various`.
-- **Win** is its total savings in lines of logic, like −4, ±0 or ~−45.
-
-What the sections say:
-
-- **Applied changes:** each trim, naming the existing code it touched. A bug names the
-  input that triggers it and the requirement it violates, and gets an italic note naming
-  the test that now catches it. A detail nobody could sensibly rely on that a trim changed
-  gets an italic note, naming the test you updated for it. Below the table, what you did
-  outside the code, like migrating a local database.
-- **Further improvements** opens with: "These keep the behavior but reach deeper into
-  existing code, so they need more review. To apply one, reply with its number, e.g.
-  `apply R9`."
-- **Ideas that change behavior** opens with: "These change what the feature does, so I
-  didn't apply them. To apply one, bug fixes included, reply with its number, e.g.
-  `apply R10`."
-- In both of these, each row says:
-  - the idea; for a bug, the input that triggers it, the requirement it violates and the
-    fix,
-  - the concept it removes, named, where it removes one,
-  - its review effort: which existing code it touches, and its existing churn,
-  - for a behavior change: which intended behavior changes and who would notice, or which
-    dependency or schema change it needs,
-  - your recommendation, as an italic note, weighing taste (does it fit how this codebase
-    does things?), churn, risk, review effort and savings. It annotates the idea; it
-    doesn't move it to another list.
-
-  When two ideas are alternatives on different lists, say which one goes further. When an
-  idea rests on the structure pass's map, give the map briefly below the table.
-- **Ideas not pursued:** the idea, then after a colon why not. Small ones of one kind
-  share a row.
-- **Tests:** which tests ran, only the related ones or the full suite, with their result,
-  linters and flaky failures included.
-
-End with the history taken out of comments, as a paragraph starting with **For the commit
-message:**, if there is any.
-
-## 6. Approve (human)
-
-The human approves some, all or none of the waiting L2 and L3 ideas, unfixed bugs
-included, by their codes, e.g. `apply R10`. Nothing is executed until then.
-
-## 7. Execute the approved ideas (main agent)
-
-Execute each approved idea with a detailed plan as in step 4. For an L3 behavior cut, the
-plan also says what exactly changes, and which tests assert the old behavior: update
-those, and delete the ones that only covered it.
-
-Check the plan for readability as in step 4, and whether it is still worth it. An idea
-that turns out weak here is killed and reported; don't ask about it again, and don't move
-it to another list.
-Apply it as in step 4, with the same rules for tests and reverting.
+- **Loud or silent.** If being wrong would show up as an error that a code change repairs,
+  and the case is rare, a medium lean is enough to apply. A case is rare when you can't name
+  a realistic way it happens, or code and common knowledge say it seldom does (users older
+  than 100): a fallback for a chat message the API might reject, when formatting and length
+  are clean, can go: let it raise. Where the code shows a realistic way, like a column a
+  later migration added and never filled for old records, the error would hit real users:
+  keep the fallback; if that costs a lot of code, make it a decision that says what would
+  settle it (do such old records still exist?). If being wrong is silent (other numbers,
+  other recipients) or outlasts an undo (data written, mail sent), apply only with a strong
+  lean.
+- **Defensive code.** A guard against the code's own mistakes goes: a method that checks
+  every argument of its own callers for type and value, a fallback for a case nothing can
+  produce, a rescue around code that can't raise: an early error is enough, and if the case
+  ever happens, the developers get an error report. A fallback for a case the schema or the
+  outside world allows is not a trim: weigh it by "Loud or silent".
+- **Data and protective checks.** Removing data, and weakening a protective check, is
+  almost always a decision; apply it only in plainly harmless cases, like a column the diff
+  itself just added. Protective checks guard what gets stored or sent: authorization,
+  validations, database constraints, locks, protection against double processing, limits on
+  what a client may send. They are neither checks nothing can trigger nor extras.
+- **Dependencies.** A small library that replaces custom code is a normal judgement call; a
+  dependency the project commits to, like an ORM, a framework or a build tool, is almost
+  always a decision.
+- **Worth a decision.** A decision should usually remove at least one concept or restore one
+  truth. Smaller ideas you wouldn't apply, and ideas whose gain lies mainly in tests, go to
+  "not pursued".
+- **Unused options, formats or parameters** of existing code may go, as a trade-off.
+- Schema changes, public APIs nobody relies on, and changes users notice are all fine when
+  the balance holds.

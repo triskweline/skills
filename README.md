@@ -101,11 +101,13 @@ of the install command, which takes any number of skill names.
 
 ### ✂️ [`/trim-code`](skills/trim-code/SKILL.md)
 
-> Makes a working change simpler, with fewer concepts for a reader to understand. Two
-> sub-agents look for missing structure and for local waste. Applies what keeps the
-> behavior and leaves fewer concepts and lines in the diff itself. Brings larger refactorings of existing
-> code, and behavior cuts like unlikely edge cases or extras nobody asked for, to you for
-> approval.
+> Makes a working change simpler, with fewer concepts for a reader to understand. Above
+> all, it finds what the change builds a second time next to existing code, and gets back
+> to one source of truth. Three sub-agents look for duplicated concepts, missing structure
+> and local waste. Applies what keeps the behavior, and also what you would most likely
+> want where behavior changes, showing those for review with a clean way to undo each.
+> Brings the rest to you as a short list of decisions. Say `safe` to keep all behavior, or
+> `aggressive` to also settle decisions on reasoned assumptions.
 
 <details>
 <summary>Install this skill</summary>
