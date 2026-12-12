@@ -1,18 +1,14 @@
 ---
 name: trim-code
 description: >-
-  Make a working change simpler, with fewer concepts for a reader to understand. Above
-  all, find concepts the change builds a second time (its own check whether a flight is
-  late, next to the existing one) and get back to one source of truth, changing existing
-  code where that is what it takes. Also find missing structure (steps repeated with one
-  difference, mechanisms more general than their uses) and local waste (checks nothing can
-  trigger, defensive fallbacks where an early error would do). Applies what keeps the
-  behavior, and also what the maintainer would most likely want where behavior changes,
-  reporting each with a clean way to undo it; leaves the rest to the human as a short
-  list of decisions. An optional level (safe, balanced, aggressive) sets how much it
-  changes on its own. Use after implementing a change that works but is more complicated
-  than its job needs, when asked to trim, slim down or simplify a change, or to cut bloat
-  or duplication from agent-written code.
+  Make a working change simpler, with fewer concepts for a reader to understand: above all,
+  get concepts the change built a second time back to one source of truth, then fix missing
+  structure and local waste. Applies what keeps behavior and what the maintainer would most
+  likely want, each with a clean undo, and leaves the rest as a short list of decisions. An
+  optional level (safe, balanced, aggressive) sets how much it changes on its own. Use
+  after implementing a change that works but is more complicated than its job needs, when
+  asked to trim, slim down or simplify a change, or to cut bloat or duplication from
+  agent-written code.
 ---
 
 # Trim code
@@ -44,10 +40,10 @@ on its step, read it again: a summary keeps what you decided, not the rules and 
 1. **Brief the passes:** `references/brief-and-groom.md`.
 2. **The passes gather ideas:** they read this file and `references/passes.md`.
 3. **Groom the ideas and decide their outcomes:** `references/brief-and-groom.md`.
-4. **Apply the trims and trade-offs:** `references/apply.md`, with the snapshots, the rules
-   for a failing test, reverting an idea, and checking that each trade-off can still be
-   undone. Never discard the diff's own uncommitted work, and don't commit unless the human
-   or the calling skill's workflow asks for it.
+4. **Apply the trims and trade-offs:** `references/apply.md`, with the snapshot script, the
+   rules for a failing test, reverting an idea, and checking that each trade-off can still
+   be undone. Never discard the diff's own uncommitted work, and don't commit unless the
+   human or the calling skill's workflow asks for it.
 5. **Report:** `references/report.md`.
 6. **The human replies** `apply R9` to follow your lean, `apply R9B` for another way,
    `undo R3`, `discuss`, or nothing: `references/report.md`. Nothing more is executed until

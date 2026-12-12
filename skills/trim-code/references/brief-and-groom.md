@@ -22,9 +22,9 @@ same brief:
   docs that existed before the diff. Your own design choices and reasons don't count, even
   where you wrote them into the code.
 - **Questions the human asked** about the structure, quoted.
-- **The diff:** a commit range. For uncommitted work, take the `start` snapshot now (see
-  `references/apply.md`), and give the passes a patch file from the base branch's tree to
-  it, made with `git diff-tree` as described there: a plain `git diff` leaves out new files
+- **The diff:** a commit range. For uncommitted work, run the script's `init` with `--base`
+  and the base branch now (see `references/apply.md`), and give the passes the
+  `diff.patch` it writes into the run directory: a plain `git diff` leaves out new files
   nobody added yet.
 - **What to read:** the paths of this skill's `SKILL.md` and `references/passes.md`, with
   the instruction to read the intro of `SKILL.md` and its sections "Terms", "Concepts" and

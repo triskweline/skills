@@ -29,35 +29,29 @@ Check the plan against "What doesn't count as simpler" and the balance in `SKILL
 no longer holds up, decide again: a smaller version, another outcome, or not pursued.
 
 **Snapshot every idea you apply,** so it can be reverted or undone on its own later. The
-snapshots go into a run directory: `tmp/trim-code/<date>-<diff-slug>/` in the repository
-when `git check-ignore -q tmp/trim-code/x` confirms it is ignored, otherwise
-`/tmp/trim-code/<repository name>-<date>-<diff-slug>/`; never `.git`. If the directory
-exists from an earlier run, add a suffix like `-2`. A snapshot is a tree id written to a
-file. It uses a temporary index, so the human's index and branches stay alone and new files
-are included. Shell variables don't survive between tool calls, so keep everything in files.
-Run every git command here from the repository's root, and write `<run>` as an absolute
-path: from a subdirectory, an undo silently skips the files outside it.
+script `bin/trim-run.py` in this skill's folder (called `<skill dir>` below) does all of it
+with git: it keeps a tree id per snapshot in a run directory, uses a temporary index there
+so the human's index and branches stay alone, and includes new files. It runs git from the
+repository root wherever you call it from. Call it with `python3`, and keep the run
+directory's path it prints at `init`: you need it for every later call.
 
 ```
-GIT_INDEX_FILE=<run>/index git add -A && GIT_INDEX_FILE=<run>/index git write-tree > <run>/R7.before
+python3 <skill dir>/bin/trim-run.py init <diff-slug> [--base <rev>]  # run dir, `start`
+python3 <skill dir>/bin/trim-run.py before <run> R7             # before applying R7
+python3 <skill dir>/bin/trim-run.py after <run> R7 <idea-slug>  # after; writes R7's patch
+python3 <skill dir>/bin/trim-run.py undo <run> R7               # applied or in progress
+python3 <skill dir>/bin/trim-run.py check <run>                 # still undoable alone?
+python3 <skill dir>/bin/trim-run.py status [<run>]              # ideas and their state
 ```
 
-Take one snapshot named `start` before the first idea, unless you already took it for the
-brief. Then, for each idea:
+Run `init` once before the first idea, unless you already did for the brief. If you lose
+track of where the run stands, `status` without a run lists this repository's runs, and with
+one it lists each idea as applied, in progress or undone. Then, for each idea:
 
-- Take `R7.before`.
+- Run `before`.
 - Apply the change, and run the tests for the files it touched, including files of existing
   code. A trim that only edits comments, or deletes code nothing calls, needs no test run.
-- Once it is done and its tests pass, including the tests you updated for it, take
-  `R7.after` and write its patch:
-
-  ```
-  git diff-tree -p --binary "$(cat <run>/R7.before)" "$(cat <run>/R7.after)" > <run>/R7-<idea-slug>.patch
-  ```
-
-  `git diff-tree` ignores personal settings that would make `git diff` write an unusable
-  patch, like colors or an external diff tool.
-
+- Once it is done and its tests pass, including the tests you updated for it, run `after`.
 - Note which earlier ideas it builds on: undoing those would undo it too.
 
 When a test fails, find out why:
@@ -85,14 +79,13 @@ the tests that exercise the code calling those files, and the end-to-end tests o
 feature the diff builds. Use the project's fastest way to run them. If this run fails, find
 the idea that broke it and handle it by the rules above for a failing test.
 
-When you revert, undo only that idea. An idea still in progress has no patch yet: take a
-snapshot and reverse its difference from `R7.before` the same way. Never discard the diff's
-own uncommitted work. Don't commit, unless the human or the calling skill's workflow asks
-for it.
+When you revert, undo only that idea, with `undo`; it also reverses an idea still in
+progress. Never discard the diff's own uncommitted work. Don't commit, unless the human or
+the calling skill's workflow asks for it.
 
-Before you report, check that each trade-off can still be undone on its own:
-`git apply -R --check <patch>`. Where that fails, the report says which later ideas the undo
-would have to be merged with.
+Before you report, run `check`: it says for each applied idea whether it can still be undone
+on its own. Where it can't, the report says which later ideas the undo would have to be
+merged with.
 
 ## Step 7: execute what the human asked for
 
@@ -102,14 +95,8 @@ and which tests assert the old behavior: update those, and delete the ones that 
 it. An idea that turns out weak here is dropped; say so in a line, and don't ask about it
 again.
 
-**To undo or revert an idea,** undo the ideas that build on it first, then reverse its
-patch: `git apply -R <patch>`. If later changes touched the same lines, merge instead, again
-with the temporary index, so the human's index stays alone:
-
-```
-GIT_INDEX_FILE=<run>/index git add -A && GIT_INDEX_FILE=<run>/index git apply -R --3way <patch>
-```
-
-Resolve the conflict markers by hand, using the patch as the description of what to undo.
-Run the affected tests, and report what you undid and the result. An undone duplicate goes
-back among the decisions.
+**To undo or revert an idea,** undo the ideas that build on it first, then run `undo`. If
+later changes touched the same lines, it merges, leaves conflict markers and lists the files
+that have them: resolve the markers by hand, using the idea's patch as the description of
+what to undo. Run the affected tests, and report what you undid and the result. An undone
+duplicate goes back among the decisions.
