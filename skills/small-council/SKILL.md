@@ -16,10 +16,11 @@ Fable. Their opinions are worth something only when independent, so brief both t
 way: the question, the material to read themselves, and the options, without your lean or
 the human's. Name the decisions the human already made, each with the concerns already
 weighed: a sub-agent may reopen one for a major concern that is not among them, not for a
-minor one. Settle your own view before you read theirs.
+minor one. You are the third voice and the one who reconciles them, so settle your own view
+before you read theirs.
 
 Check their claims against the material before you pass them on. Where they disagree on a
 point that decides the question, with each other or with you, send each the other side's
-argument on that point and ask for a reply. Then tell the human briefly where they agree,
-where they differ and who you think is right, and your view now. Say so if both ran on the
-same model.
+argument on that point and ask for a reply. Then tell the human briefly where the three of
+you agree, where you differ and who you think is right, and your view now, with what changed
+it. Say so if both ran on the same model.
