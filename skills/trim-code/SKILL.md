@@ -44,7 +44,7 @@ are in this skill's `references/` folder: read the step's file in full when you 
    human or the calling skill's workflow asks for it.
 5. **Report:** `references/report.md`.
 6. **The human replies** `apply R9` to follow your lean, `apply R9B` for another way,
-   `undo R3`, `discuss`, or nothing: `references/report.md`. Nothing more is executed until
+   `undo R3`, `discuss R9`, `discuss`, or nothing: `references/report.md`. Nothing more is executed until
    then.
 7. **Execute what the human asked for:** `references/apply.md`, under "Step 7".
 

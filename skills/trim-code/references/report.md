@@ -20,9 +20,9 @@ more. It looks like this:
 ### Open decisions
 
 🟨🟨🟨🟨  **R12 · Expensive requirement:** "undo send" is 40% of the diff. *Lean: drop it, medium.*  
-🟨🟨⬛⬛  **R9 · Unused opportunity:** the delay report could reuse `Flight#late?`. *Lean: yes, the report stops counting cancelled flights as late, medium.*
+🟨🟨⬛⬛  **R9 · Unused opportunity:** the delay report has its own check for late flights instead of using `Flight#late?`, and the two disagree on a delay of exactly 5 minutes. *Lean: leave it, strong: one rule would change the numbers in reports already sent to the airport authority.*
 
-*Reply `apply R9` to follow a lean, or `discuss` to go through the decisions one at a time.*
+*Reply `apply R9` to follow a lean, `discuss R9` to talk one through, or `discuss` to go through all decisions one at a time.*
 
 ### Simplified, with trade-offs
 
@@ -56,7 +56,10 @@ more. It looks like this:
 - **Open decisions:** the title starts with the kind: *Unused opportunity* (a duplicate, or
   existing code the diff could reuse), *Expensive requirement*, *Questioned agreement*, or
   *Risky simplification* (like a fallback old data may need, or a protective check). Then
-  what it is about, and your lean in italics with the consequence the human most needs to
+  what it is about. For an *Unused opportunity*, say in a few words what stands in the way
+  of one version: a requirement detail, an obstacle in the existing code, or nothing. The
+  details come when the human asks; this only tells them whether the idea is worth a closer
+  look. Then your lean in italics with the consequence the human most needs to
   know and its strength, strong or medium. If no short lean would be honest, write
   *Lean: see `discuss`*.
 - **Simplified, with trade-offs:** the title says what behaves differently now, the sentence
@@ -76,13 +79,17 @@ message:**, if there is any.
 ## Step 6: the human replies
 
 The human replies with codes: `apply R9` to follow your lean, `apply R9B` for another way,
-`undo R3`, `discuss`, or none. Nothing more is executed until then.
+`undo R3`, `discuss R9`, `discuss`, or none. Nothing more is executed until then.
 
 When the human replies `discuss`, go through the open decisions one at a time, largest
 first. Before the first, read `references/decisions.md` in this skill's folder, in full. It
 says how to number, present and track the decisions. Keep following it for every decision.
-Each gets a headline with its code and kind, like "**R9 · Unused opportunity:** the delay
-report could reuse `Flight#late?`", the situation and what it costs in a short paragraph,
+Each gets a headline with its code and kind, like "**R9 · Unused opportunity:** two checks
+for late flights", the situation and what it costs in a short paragraph,
 its options with their codes (a duplicate's ways back: R9A drop the detail, R9B unify, R9C
 accept the duplicate), and your lean. Where your lean would be weak, say what the decision
 hinges on, and which way you'd go if the human doesn't know either.
+
+When the human replies `discuss R9`, do the same for that one item, without showing
+progress, then wait for the next reply. This works for any item, also one you applied: its
+options are then to keep it or to undo it.
