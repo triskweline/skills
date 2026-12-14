@@ -1,7 +1,6 @@
 Refactoring and streamlining existing skills
 ============================================
 
-- Once the revised skill set is in good shape overall and we're only polishing details: merge this branch back to `main`
 - Later: fresh sub-agent review as a possible second partial family
   - self-review, trim-code and skill-hygiene each describe the same practice in their own words: a fresh sub-agent rather than a fork, briefed with requirements rather than conclusions, findings judged and invalid ones dismissed by the main agent
   
