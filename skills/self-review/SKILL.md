@@ -9,6 +9,20 @@ Your task is to review a code change you just wrote, and improve your work with 
 The goal is to meaningfully improve the quality of code that was generated autonomously, reducing the burden on a human code review to find all faults.
 Ideally, your review-improved change can be merged by a human with only a cursory manual review and little to no additional changes.
 
+## Dependency check
+
+<!-- #region dependency-check -->
+
+This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
+
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
+
+<!-- #endregion -->
+
+| Skill | Role in this skill |
+| --- | --- |
+| `/code-like-me` | Supplies the human's principles for code design, for judging the design. Without it, use what you know of how the current human likes code, or your own judgement. |
+
 ## Project-specific review rules
 
 Some projects keep their own review guidance; many have none. Look for `REVIEW.md` and
@@ -29,6 +43,11 @@ the sub-agent, so it receives one checklist without contradictions:
 
 Shorten the defaults if the list gets long, never the project's rules. Tell the human in
 one line which files you merged.
+
+Merge the core tenets and preferences of the `/code-like-me` skill the same way, ranked below
+the project's rules: where they contradict each other, the project wins. Keep each
+principle's level. Its guidance on how to weigh them is for you, when you process the
+results.
 
 ## Tasking a sub-agent
 
@@ -58,7 +77,7 @@ This is done by you (the main agent) after the sub-agent terminates, in the next
 ## Processing the review results
 
 Understand, verify and judge all findings the sub-agent reports.
-Reconcile findings with your own knowledge and opinions.
+Reconcile findings with your own knowledge and opinions, weighed by the `/code-like-me` principles.
 
 Sometimes quality dimensions are in tension with each other. For example:
 

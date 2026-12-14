@@ -152,7 +152,8 @@ rows differ between skills:
 
 The table lists exactly the repo skills the body refers to as `/name` in backticks, one row
 each. The role column says what the dependency does in *this* skill's process, in this
-skill's own words. Do not paste the other skill's description; it would drift.
+skill's own words. Do not paste the other skill's description; it would drift. Where the
+substitute for a missing skill isn't obvious from its role, the role may name it.
 
 A mention of a skill that is not in this repo, as a contrast or example like
 `/code-review`, gets no row. Add its name to `ALLOWLIST` in the test instead.
@@ -176,13 +177,12 @@ when you add a skill; remove the entry when you remove one; update the paragraph
 skill's purpose changes. The lifecycle section lists the skills in the order they are
 used, the utility section holds everything else.
 
-The install command names the skill first and then, one per line, the skills it depends
-on, so that installing them together is one paste. As a rule every skill in the
-dependency table goes there. The human sometimes decides that a listed skill is not a
-hard requirement and leaves it out; `effective-rails-testing` is left out of `build-alone`
-because it only matters for Rails projects. Do not add such a skill back on your own, and
-do not drop one on your own either: when a table and its install command disagree and
-you do not know why, ask.
+The install command names the skill first and then, one per line, the skills it depends on,
+so that installing them together is one paste. As a rule every skill in the dependency table
+goes there. The human sometimes decides that a listed skill is not a hard requirement and
+leaves it out, e.g. a skill that only matters for one framework. Do not add such a skill
+back on your own, and do not drop one on your own either: when a table and its install
+command disagree and you do not know why, ask.
 
 ## Tidy up around a major edit
 

@@ -80,6 +80,7 @@ next, and every skill also works on its own.
 >   agree-on-everything \
 >   challenge-requirements \
 >   work-in-branch \
+>   code-like-me \
 >   trim-code \
 >   pass-all-checks \
 >   self-review
@@ -87,8 +88,9 @@ next, and every skill also works on its own.
 >
 > The first name is the skill itself, the rest are the skills it uses for single steps of its
 > process. They are optional: leave any of them out and the agent tells you in one line what
-> is missing and what it does instead. Drop `--global` to install into the current project instead
-> of your user account.
+> is missing and what it does instead. `code-like-me` holds the maintainer's opinionated taste in
+> code design; you may replace it with your own. Drop `--global` to install into the
+> current project instead of your user account.
 
 </details>
 
@@ -169,10 +171,13 @@ of the install command, which takes any number of skill names.
 <summary>Install this skill</summary>
 
 > ```bash
-> npx skills add triskweline/skills --global --skill self-review
+> npx skills add triskweline/skills --global --skill self-review \
+>   code-like-me
 > ```
 >
-> Drop `--global` to install into the current project instead of your user account.
+> The first name is the skill itself; `code-like-me` holds the maintainer's opinionated taste in
+> code design, which the review judges by. It is optional: leave it out, or replace it with your
+> own. Drop `--global` to install into the current project instead of your user account.
 
 </details>
 
@@ -287,16 +292,19 @@ of the install command, which takes any number of skill names.
 
 </details>
 
-### 💎 [`/effective-rails-testing`](skills/effective-rails-testing/SKILL.md)
+### 🧑‍💻 [`/code-like-me`](skills/code-like-me/SKILL.md)
 
-> Decides what kind of test to write for a change in a Ruby on Rails app: unit specs for logic,
-> a few end-to-end feature specs for frontend behavior, request specs for APIs.
+> The maintainer's principles for designing code: how modules serve their callers, where code
+> lives, when to share or keep apart, how code fails, how it's named and tested. The agent
+> weighs them with judgement before it designs a change, and uses them when it reviews code.
+> These are the maintainer's opinions, mostly mainstream with a few strong stances. Installing
+> it means adopting them; otherwise replace it with your own version, or leave it out.
 
 <details>
 <summary>Install this skill</summary>
 
 > ```bash
-> npx skills add triskweline/skills --global --skill effective-rails-testing
+> npx skills add triskweline/skills --global --skill code-like-me
 > ```
 >
 > Drop `--global` to install into the current project instead of your user account.

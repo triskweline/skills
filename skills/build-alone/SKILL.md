@@ -22,7 +22,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | `/agree-on-everything` | Settles every open requirement question with the human before the autonomous run starts. |
 | `/challenge-requirements` | Questions the requirement details that cost far more than they give the customer, while the human is still there. |
 | `/work-in-branch` | Moves the work onto a properly named feature branch. |
-| `/effective-rails-testing` | Picks the kind of test to add for each change when the project is a Rails app. |
+| `/code-like-me` | Supplies the human's principles for code design, so they shape the design from the start. Without it, use what you know of how the current human likes code, or your own judgement. |
 | `/trim-code` | Makes the working change simpler, above all by getting duplicated concepts back to one truth; the trade-offs it applied and the decisions it leaves go into the hand-off. |
 | `/pass-all-checks` | Runs the whole test suite and all linters at the end and fixes failures. |
 | `/self-review` | Has a sub-agent review the finished change; valid findings are folded back in. |
@@ -39,15 +39,15 @@ If you are still unsure about anything, use the `/agree-on-everything` skill to 
 If you don't plan with `/agree-on-everything`, which covers this, use the `/challenge-requirements` skill now, before you ask for permissions; it goes through its decisions with the human itself. Some details cost far more than they give the customer, and after this window you can no longer ask.
 
 Your harness or instructions might require you to ask permission for certain actions during your work, e.g. for pushing a branch or running commands against a remote system. Ask now for the permissions you expect to need, so your run won't stall on a permission prompt while the human is away. Bundle your asks into a single question that explains what you need and why.
-Include one more question in that bundle, for trimming with `/trim-code`. Where your harness has a multiple-choice widget (like `AskUserQuestion`), ask it there, with the options below; otherwise ask in prose:
+Include one more question in that bundle: how far you may go beyond the task, including trimming with `/trim-code`. Where your harness has a multiple-choice widget (like `AskUserQuestion`), ask it there, with the options below; otherwise ask in prose:
 
-> After implementing, I'll simplify the code, above all where it duplicates something the code already has, rewriting existing code where that is what it takes. This takes extra time. How far may I go on my own?
+> Besides the task itself, I'll improve the code around it: while building, e.g. by fixing a problem at its root or converting old code to a better pattern, and afterwards by simplifying, above all where the change duplicates something the code already has, rewriting existing code where that is what it takes. This takes extra time. How far may I go on my own?
 >
 > - (a) Balanced (default): I'll make the changes that keep the behavior. Where you'd most likely want a change in behavior, I'll make it too and show it to you first at the end, with a way to undo it. The rest I'll bring to you as a short list of decisions.
 > - (b) Safe: I'll only make changes that keep the behavior. Everything else becomes a decision for you.
-> - (c) No simplifying.
+> - (c) Only the task: no simplifying, and nothing beyond the task. I'll list my ideas in the hand-off.
 
-Without a clear answer, use (a). With (c), skip the trimming step below. If the human asks for more liberty than (a), `/trim-code` has a level for that, too.
+Without a clear answer, use (a). The answer also limits the changes beyond the task that `/code-like-me`'s principles call for: with (b), they keep the behavior; with (c), make none and list them as ideas in the hand-off. With (c), skip the trimming step below. If the human asks for more liberty than (a), `/trim-code` has a level for that, too.
 
 The full test suite at the end (`/pass-all-checks`) usually runs on CI. Before you ask your bundle, check whether the project has CI and a large suite, as `/pass-all-checks` describes under *Decide the test route first*. If so, include in the bundle whatever starts a pipeline there: pushing the feature branch, and opening a draft merge request with the exact title and description you would use. Don't leave this for the end: by then the human is away, and the run would either stall or fall back to hours of local tests.
 
@@ -59,6 +59,7 @@ Non-trivial requirements should be implemented in a feature branch, using the `/
 
 ## Implement everything autonomously
 
+Before you design the change, load the `/code-like-me` skill, so its principles shape the code from the start.
 Implement your entire requirements autonomously. Avoid stopping for user input if possible.
 You might encounter new questions while implementing, try to answer and decide for yourself first.
 Only ask the user when you encounter true showstoppers, or when choosing wrong on a hard decision would waste a large portion of follow-up work.
@@ -72,7 +73,7 @@ Assume all checks were passing before you started your changes.
 Verify *any* change by running possibly related tests (e.g. tests that mention the code identifiers, screens or UI elements you worked with). If you're unsure if a test is related, run it.
 Tests can be useful before your implementation is complete. Consider verifying incremental work by getting quick feedback from individual test files, or even individual test cases (test with line number, e.g. `foo_spec:23`).
 
-Add tests for everything you do or change. For Ruby on Rails apps, use the `/effective-rails-testing` skill.
+Add tests for everything you do or change.
 Also fix existing tests that broke because of behavior changes.
 
 ## Trim the change
@@ -101,6 +102,7 @@ Only when your implementation is complete, verified and reviewed, hand off your 
 
 - Show the trim report first, as `/trim-code` wrote it. Put your own notes and updates below the items they concern. Before that, check that each trade-off can still be undone on its own, as `/trim-code` describes, since later fixes may have touched the same lines, and update its entry if not. Ask which to apply or undo, then carry out the answers as `/trim-code` describes for executing what the human asked for, and run the related tests again.
 - List the notes for trimming that `/trim-code` didn't get.
+- List the changes you made beyond the task, e.g. a fix at the root or converted old code, with their places and, for one that changes behavior, how to undo it (e.g. its commit). Then list those you only propose.
 - Recap your work (implementation, trimming, verification, self-review).
 - Point out any decision that you are unsure about.
 - Point out code locations that should get a thorough human review.
