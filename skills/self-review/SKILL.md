@@ -51,7 +51,7 @@ results.
 
 ## Tasking a sub-agent
 
-Ask a **sub-agent** to review your work, briefing it with our requirements and the quality dimensions below (merged with project-specific rules, if there were any) only. Leave out technical details that you discovered during the implementation, to ensure that the sub-agent's review represents a true secondary opinion.
+Ask a **sub-agent** to review your work, briefing it with our requirements and the quality dimensions below (merged with project-specific rules, if there were any) only. Leave out technical details that you discovered during the implementation, to ensure that the sub-agent's review represents a true secondary opinion. Name the decisions the human already made: they are strongly held, so the reviewer reopens one only for a major new finding or issue.
 
 By default, the sub-agent review focuses on the following quality dimensions:
 
