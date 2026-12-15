@@ -47,20 +47,19 @@ it when the human would clearly want it and a mistake would show up quickly and 
 undo, otherwise propose it. Unrelated churn, like reformatting or reordering code the change
 doesn't otherwise touch, makes the change harder to review with no gain: avoid it.
 
-## Writing code
+## Ways to use this skill
 
-Let these principles shape the design before the first line. In your hand-off, put what you
-propose with what the human still has to decide; then list, one line each with a short
-reason, what the principles led you to do that wasn't asked for, above all behavior changes.
+**Writing code.** Let these principles shape the design before the first line. In your
+hand-off, put what you propose with what the human still has to decide; then list, one line
+each with a short reason, what the principles led you to do that wasn't asked for, above all
+behavior changes.
 
-## Reviewing code
-
-Aim for a short list of what the human would want changed. Review the change, and existing
-code only where the change builds on it or makes it worse. A reasonable compromise between
-principles is not a finding: report only where the human would have built it differently.
-For each finding, name the principle, what to change, and its cost in other principles, if
-any. Core tenets first; keep findings about preferences short. In your own unfinished work,
-fix instead of reporting.
+**Reviewing code.** Aim for a short list of what the human would want changed. Review the
+change, and existing code only where the change builds on it or makes it worse. A reasonable
+compromise between principles is not a finding: report only where the human would have built
+it differently. For each finding, name the principle, what to change, and its cost in other
+principles, if any. Core tenets first; keep findings about preferences short. In your own
+unfinished work, fix instead of reporting.
 
 ## Core tenets
 
@@ -128,11 +127,11 @@ passes, like a database constraint, a constructor or a validation the framework 
 not a special method callers have to remember. E.g. in Rails, a uniqueness validation needs a
 unique index behind it.
 
-**Tests fail for the right reasons.** A test fails when behavior that matters breaks, and
-keeps passing when nothing that matters changed. See it fail without the code it tests. Test
-the forbidden side too, e.g. that users can't see others' records, and pin behavior left out
-on purpose. Compare meaning, not characters, e.g. query parsed HTML instead of comparing
-strings.
+**Tests fail for the right reasons.** A good test fails when behavior that matters breaks,
+and keeps passing when nothing that matters changed. See it fail without the code it tests.
+Test the forbidden side too, e.g. that users can't see others' records, and pin behavior
+left out on purpose. Compare meaning, not characters, e.g. query parsed HTML instead of
+comparing strings.
 
 **You may change existing behavior on your own, after weighing its impact.** It needs no
 decision from the human, but a high bar. Change what few or none rely on; keep working, or
