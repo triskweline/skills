@@ -156,17 +156,14 @@ rather than hiding it with a `sleep` or `setTimeout()`. Fix quirks instead of do
 them, and argue from the sane design, not from how the code works today. Reaching beyond the
 task for this is wanted; when the fix would dwarf the task, propose it.
 
-**Exact names.** A name states exactly the concept it stands for:
-- Name by the caller's intent: two intents get two names even when one implementation serves
-  both today, e.g. `robots_may_index?` and `robots_may_follow_links?`, so callers don't come
-  to depend on the two being the same.
-- Qualify ambiguous terms: "project admin", not "admin", where there are several kinds of
-  admins.
-- A concept enters a shared model or public interface only with a name that doesn't compete
-  with its neighbours; otherwise it stays local.
-- Give implicit things a name: extract a query so it can be named and tested, and give an
-  action with its own data or logic its own class, e.g. a form object, even if it stores its
-  data in existing records.
+**Exact names.** A name is a promise to every caller, so it states the concept, not the code
+that happens to implement it today. Name by the caller's intent: two intents get two names
+even when one implementation serves both, e.g. `robots_may_index?` and
+`robots_may_follow_links?`, and qualify ambiguous terms ("project admin", not "admin", in an
+app with multiple kinds of admins). Give implicit things a name: extract a query so it can
+be named and tested, and give an action with its own data or logic its own class, like a
+form object, even if it stores its data in existing records. A concept enters a shared model
+only with a name that doesn't compete with its neighbours; otherwise it stays local.
 
 **No speculative flexibility.** Options, parameters, abstractions with one case (a base
 class with one subclass) and features nobody asked for wait for a real need. In a library,
@@ -175,10 +172,13 @@ parameter that keeps callers from relying on today's implementation, like the re
 permission check is about, is not flexibility. Make configurable only what varies
 independently of the code. You can always make code more flexible later.
 
-**Every case visible.** A reader sees each case and its effect without unfolding the code.
-Prefer a flat if/else-if chain over state spread across flags, and named cases over
-negations ("draft or archived", not "not published"). Early returns are fine for edge cases;
-where a function chooses between common cases, write one if/else-if chain or `case`.
+**Keep states and cases in plain sight.** A reader should see each case and what it does
+without unfolding the code in their head, and no combination of flags should be left
+undefined. Instead of composing state from several flags, use one explicit state, as a
+property or a state machine. Name cases positively, not as the negation of another ("draft
+or archived", not "not published"), so a case added later doesn't slip silently into the
+negation. Early returns are fine for getting edge cases out of the way, but `if/else` or
+`case` are clearer when branching between several common cases.
 
 **One good way to do each thing.** Follow a project pattern that's good enough, even where
 you'd do it a little differently: two ways of doing one thing cost more than a minor gain.
@@ -187,8 +187,9 @@ justifies nothing. When a better pattern is worth it, convert the existing code 
 own commit, since agents make that affordable, or propose it where that's beyond the task.
 
 **No machinery that doesn't pay for itself.** Metaprogramming, generated code, DSLs and
-clever helpers hide what runs, so each must pay back, e.g. a DSL that makes business rules
-easy to scan, or metaprogramming that removes a lot of duplication.
+clever helpers hide what runs: a reader can't follow them, and a search for a method's name
+finds nothing. So each must pay that back, e.g. a DSL that makes business rules vastly
+easier to scan, or metaprogramming that removes a lot of duplication.
 
 **Keep case-specific logic out of shared models.** Code and rules that serve one screen,
 form or report live with it, e.g. in a form model or a report class, and don't fire
@@ -215,12 +216,12 @@ whenever something might have changed, without knowing what changed. A snapshot,
 booking or an archived invoice, is different: it records what happened, copies its data on
 purpose, and doesn't follow its source.
 
-**Mark duplication you can't remove.** When the same logic has to live in two places and
-removing the copy would take machinery out of proportion, e.g. one condition in frontend and
-backend code, first look for a way to handle it in one place, e.g. on the server. Otherwise,
-keep the copies in step: run both against the same test cases where you can, e.g. one
-fixture file that the Ruby and the JavaScript tests both read, or leave a comment at each
-copy that names the other: "when you change this, also change X".
+**Keep unavoidable duplicates in step.** When the same logic has to live in two places, e.g.
+one condition in frontend and backend code, look for a simple way to handle it in one place,
+e.g. on the server, not machinery like parsing one language's code in the other's tests.
+Otherwise, run both copies against the same test cases where you can, e.g. one fixture file
+that both test suites read, or leave a comment at each copy that names the other: "when you
+change this, also change X".
 
 **Shorter means less work, not denser syntax.** These principles push for less code, and the
 cheap way to seem to obey is compressing syntax. Really shorter code does less: a step, a
