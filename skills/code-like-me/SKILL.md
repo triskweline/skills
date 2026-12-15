@@ -180,22 +180,21 @@ Prefer a flat if/else-if chain over state spread across flags, and named cases o
 negations ("draft or archived", not "not published"). Early returns are fine for edge cases;
 where a function chooses between common cases, write one if/else-if chain or `case`.
 
-**Consistency.** Follow the project's current convention, not the nearest neighbour, which
-may be outdated, and give parallel things parallel shapes. When a better pattern comes in,
-avoid a patchwork: convert the existing code too, as a separate commit. When that goes
-beyond what "Beyond the task" allows, use it in new and touched code, propose the
-conversion, and propose naming the pattern in the project's instructions.
+**One good way to do each thing.** Follow a project pattern that's good enough, even where
+you'd do it a little differently: two ways of doing one thing cost more than a minor gain.
+But a substantial flaw doesn't get better by being copied; "it's done that way elsewhere"
+justifies nothing. When a better pattern is worth it, convert the existing code too, in its
+own commit, since agents make that affordable, or propose it where that's beyond the task.
 
 **No machinery that doesn't pay for itself.** Metaprogramming, generated code, DSLs and
 clever helpers hide what runs, so each must pay back, e.g. a DSL that makes business rules
 easy to scan, or metaprogramming that removes a lot of duplication.
 
-**Case-specific code gets its own home; shared code stays universally useful.** Code that
-serves one screen or case lives in a form model, a helper or a report class; shared code
-holds what's useful everywhere. Ask whether a piece is useful enough, to enough cases, to
-offer it globally. Rules for one flow live with that flow and don't fire elsewhere, e.g. in
-a background job; "always, or only in this flow?" tells such a rule from one that must
-always hold.
+**Keep case-specific logic out of shared models.** Code and rules that serve one screen,
+form or report live with it, e.g. in a form model or a report class, and don't fire
+elsewhere, like in a background job or when other code saves the record. A shared model
+offers only what's useful to many cases; "always, or only in this flow?" decides where a
+rule goes.
 
 **Keep tests plain.** Prefer isolated setup per test, so each one reads on its own, even at
 the cost of more duplication than app code would accept; repeated steps go into a plain
@@ -204,15 +203,11 @@ app code: e.g. RSpec shared examples on `subject` are fine, a shared group with 
 parameters and metaprogramming is too much. Share setup only where isolated setup gets too
 complicated or expensive, in the narrowest scope.
 
-**Test effort follows risk.** Test most deeply where a bug would hurt most, and where a
-future change could most easily cause one: put stress on cases a refactoring could break,
-even when the current code is safe. Don't test every combination where neither is high.
-
-**Pass domain objects, not their IDs.** Where a function is about a domain object, pass the
-object, not its ID or a value pulled out of it, e.g. `draft?(step)`, not `draft?(step.key)`.
-General-purpose code that knows nothing of the domain keeps taking plain values. IDs belong
-at boundaries, like request parameters, stored data and background jobs, or where loading
-the objects would be wasteful.
+**Test what a future change could break.** Beyond the cases the change itself needs, put
+stress on the ones a later refactoring could easily break, even when today's code is safe,
+e.g. that a search can't find records the user may not see. Test most deeply where a bug
+would hurt most, like invoices more than reports, and leave out combinations where neither
+risk is high.
 
 **Copies of data stay recomputable.** Store a value derived from other data only for a good
 reason, like a result to sort or filter by, and make it easy to recompute from its source
