@@ -119,16 +119,6 @@ together live together: in one class per topic, or a folder of closely related m
 boundaries can't be crossed, e.g. frontend and backend can't easily share code; where a
 framework organizes by file type, keep names similar and mirror the folders.
 
-**Fail loudly on our own mistakes.** Trust our own code: don't check arguments, add
-fallbacks or rescue cases that only a bug of ours could cause. Check what comes from outside
-(user input, files, other systems, foreign callers of a library's public interface), and
-give its failures a message that says what went wrong and how to fix it, not a silent
-repair. An optional parameter with a default is a design choice, not a fallback, e.g. an
-index with optional `?query` and `?page`, and so is ignoring parameters the code doesn't
-use. Input that's wrong gets an error, not a guess. Where code branches over a closed set of
-variants, one added later and forgotten must fail loudly: through the compiler's
-exhaustiveness check where there is one, otherwise through a final branch that raises.
-
 **You may change existing behavior on your own, after weighing its impact.** It needs no
 decision from the human, but a high bar. Change what few or none rely on; keep working, or
 give a migration path to, what many rely on, like public URLs out for years, stored data, or
