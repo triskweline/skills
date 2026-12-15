@@ -167,18 +167,30 @@ else. The one-line role in the table is all the agent needs to substitute, and a
 the call site invites it to skip the installed skill.
 
 When you add, remove or rename a reference to another skill, update the table, and the
-install command in the README entry of the skill you changed (see below).
+install command in the `README.md` of the skill you changed (see below).
 `tests/test_skill_references.py` fails when a referenced skill does not exist or when a
 table and its body disagree. The README is not checked; keep it in step by hand.
 
-## The README has one entry per skill
+## Each skill has a README, and three places list it
 
-Every skill under `skills/` has an entry in the README: a heading with an emoji and the
-skill name linked to its `SKILL.md`, a blockquoted paragraph saying what it does, and a
-collapsed `<details>` block with the `npx skills add` command. Copy an existing entry
-when you add a skill; remove the entry when you remove one; update the paragraph when a
-skill's purpose changes. The lifecycle section lists the skills in the order they are
-used, the utility section holds everything else.
+Every skill under `skills/` has a `README.md` in its folder: a heading with its emoji and
+name, a short overview of what it does, "How to use" (when to call it, what to say, what you
+get back), and "Install" with the `npx skills add` command. Keep it short and abstract: it
+says what the skill is for, it doesn't retell the skill's steps or rules. Copy an existing
+README when you add a skill.
+
+The skill is also listed in two places:
+
+- **This repo's README:** one line with its emoji, its name linked to its `README.md`, and a
+  short description. The lifecycle section lists the skills in the order they are used, the
+  utility section holds everything else.
+- **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as
+  `../makandra-skills`): one row in its skills table, owner `@henning.koch`, the name linked
+  to the skill's `README.md` on GitHub. The skill's files stay in this repo only. The rows
+  are the maintainer's own, so changes go straight to `main` there.
+
+After you add, remove or rename a skill, or make a major edit to it, check all three and
+update what no longer fits: its `README.md`, its line here, and its row in the shared repo.
 
 The install command names the skill first and then, one per line, the skills it depends on,
 so that installing them together is one paste. As a rule every skill in the dependency table

@@ -1,0 +1,20 @@
+# 🧭 explore-solutions
+
+Explores the solution space for a requirement before any planning: it looks at what the
+codebase already has, generates genuinely different approaches, and compares their
+trade-offs from a bird's-eye view. It ends with a primary candidate and its fallbacks, not a
+plan.
+
+## How to use
+
+Ask for it explicitly, e.g. "explore solutions for this ticket", when the approach is still
+open. It's a heavy, multi-turn session: you keep or reject approaches until a candidate
+remains, which you can then plan with `/agree-on-everything`.
+
+## Install
+
+```bash
+npx skills add triskweline/skills --global --skill explore-solutions
+```
+
+Drop `--global` to install into the current project instead of your user account.
