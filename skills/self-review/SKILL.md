@@ -44,10 +44,9 @@ the sub-agent, so it receives one checklist without contradictions:
 Shorten the defaults if the list gets long, never the project's rules. Tell the human in
 one line which files you merged.
 
-Merge the core tenets and preferences of the `/code-like-me` skill the same way, ranked below
-the project's rules: where they contradict each other, the project wins. Keep each
-principle's level. Its guidance on how to weigh them is for you, when you process the
-results.
+Merge the principles of the `/code-like-me` skill the same way, ranked below the project's
+rules: where they contradict each other, the project wins. Its guidance on how to weigh them
+is for you, when you process the results.
 
 ## Tasking a sub-agent
 
