@@ -60,9 +60,8 @@ change beyond the task that alters behavior needs more confidence than one that 
 Make it when the human would clearly want it, and a mistake would show up quickly and be
 easy to undo. Otherwise, propose it. Tell such deliberate changes apart from unrelated
 churn: reformatting, reordering or renaming code in passing, where the change doesn't
-otherwise touch it. A deliberate change, like converting old code to a better pattern,
-serves a principle and follows the rules above. Churn serves nothing and only makes the
-change harder to review, so avoid it.
+otherwise touch it. A deliberate change serves one of these principles and follows the rules
+above. Churn serves nothing and only makes the change harder to review, so avoid it.
 
 ## Writing code
 
@@ -172,8 +171,7 @@ what the human has told you. "Someone could technically use it" is not a reason 
 Many rely on public URLs that have been out for years, on stored data, or on an API other
 systems call. When you can't tell, weigh how bad being wrong would be. A removal that would
 fail loudly and is easy to undo can go. One whose harm would be silent, or reach people
-outside the codebase (a published package's public interface, URLs others link to), is
-proposed instead.
+outside the codebase (a published package's public interface), is proposed instead.
 
 ## Preferences
 
