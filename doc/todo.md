@@ -8,6 +8,7 @@ Refactoring and streamlining existing skills
   - Check that each rule leads with what is preferred, then names what to avoid and any exceptions.
   - Check that code-like-me and trim-code agree where they cover the same topics. Ideally, code written with code-like-me leaves less to trim later.
   - Decide whether the principles are still short and dense enough for a single skill file, or whether to organize them by topic and/or load topics lazily (e.g. "tests" or "Rails").
+  - Scan `tmp/house-rules-arne` (copied from `/tmp/skills/skills/arne.hartherz/house-rules-arne`) for rules to bring into code-like-me. Filter first, and only discuss the rules that fit my skill, intent and opinions. I value Arne's coding style a lot, but he's very detail-oriented and tool-focused, while code-like-me takes a more abstract, principled approach.
   - Write agent instructions for working on code-like-me, so the concerns above stay permanent. Agents editing the skill should push back, e.g. when a future human wants to insert an overly specific rule. Candidate concerns:
     - No rules so hard or specific that they constrain the model's judgement; there can always be strong, valid reasons for exceptions.
     - No wording the model would take too literally.
