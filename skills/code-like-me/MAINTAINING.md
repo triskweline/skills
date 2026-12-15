@@ -17,8 +17,6 @@ what it would cost, then do what they decide.
   doesn't fit.
 - **Any stack.** Domain specifics (a framework, a language, a programming style) only as
   labelled examples.
-- **Spend words where the human's taste differs from what a strong model does anyway.** Leave
-  out what it does by default. The whole file is loaded every time, so watch its length.
 - **Keep the terms apart:** "taste" for the human, "judgement" for the model, "core tenets"
   and "preferences" for the two levels.
 - **Agree with trim-code** where the two skills cover the same ground, so code written with
@@ -26,3 +24,18 @@ what it would cost, then do what they decide.
 - **Nothing from private or client code:** the repository is public.
 - **Change principles from evidence:** a trial, such as a review of real merge requests,
   beats a paper review alone.
+
+## Size
+
+The whole skill is loaded every time, so every sentence costs in every run. It was cut from
+about 4,000 to about 2,750 words without losing what mattered; stay around that. When you add
+something, look for something it makes unnecessary.
+
+- **Cut** what a strong model does by default, a second example that shows the same kind of
+  situation, restated sentences, and pointers between principles.
+- **Keep** the human's decided points, and the exceptions, purposes and boundaries that stop
+  a literal reading: they are what the skill is for, even when they cost words.
+- **Merge principles only when one headline fits everything under it.** Merging just to save
+  a headline is code golf.
+- **Check a larger cut against the version before it,** unit by unit, with a second opinion.
+  The human decides what to restore.
