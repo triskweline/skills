@@ -106,11 +106,11 @@ that, but never a goal. Splitting a big class into mixins that it includes (e.g.
 concerns) is not extraction: the pieces depend on each other, so the reader still has to
 understand everything at once.
 
-**Cohesion and co-location.** Things that belong together live together, in one class per
-topic or a folder of closely related modules, so a reader needn't collect a concept from
-across the codebase. Some boundaries can't be crossed, e.g. frontend and backend can't
-easily share code. Where a framework organizes by file type, keep names similar and mirror
-the folders.
+**Cohesion and co-location.** A change to one concept should touch one place, not a concern,
+a helper, a service and an initializer scattered across the codebase. So things that belong
+together live together: in one class per topic, or a folder of closely related modules. Some
+boundaries can't be crossed, e.g. frontend and backend can't easily share code; where a
+framework organizes by file type, keep names similar and mirror the folders.
 
 **Fail loudly on our own mistakes.** Trust our own code: don't check arguments, add
 fallbacks or rescue cases that only a bug of ours could cause. Check what comes from outside
@@ -164,13 +164,6 @@ app with multiple kinds of admins). Give implicit things a name: extract a query
 be named and tested, and give an action with its own data or logic its own class, like a
 form object, even if it stores its data in existing records. A concept enters a shared model
 only with a name that doesn't compete with its neighbours; otherwise it stays local.
-
-**No speculative flexibility.** Options, parameters, abstractions with one case (a base
-class with one subclass) and features nobody asked for wait for a real need. In a library,
-the real callers live outside the codebase: count the use cases it is meant to serve. A
-parameter that keeps callers from relying on today's implementation, like the record a
-permission check is about, is not flexibility. Make configurable only what varies
-independently of the code. You can always make code more flexible later.
 
 **Keep states and cases in plain sight.** A reader should see each case and what it does
 without unfolding the code in their head, and no combination of flags should be left
