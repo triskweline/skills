@@ -160,7 +160,7 @@ purpose, so a later change can't quietly turn it on. And compare meaning, not ch
 e.g. query parsed HTML or JSON instead of comparing strings that break on whitespace or
 attribute order.
 
-### Change over time
+### Changing existing code
 
 **You may change existing behavior on your own, after weighing its impact.** It needs no
 decision from the human, but a high bar and a deliberate judgement of who would be affected.
@@ -326,7 +326,7 @@ future change could most easily cause one: put stress on cases that a refactorin
 break, even when the current code is safe. Don't test every combination where neither is
 high.
 
-### Change over time
+### Changing existing code
 
 **Fix at the source.** When something is wrong, fix the concept underneath, where the
 problem starts, instead of compensating further down or switching a global mechanism off for
