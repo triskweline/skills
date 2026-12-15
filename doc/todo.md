@@ -26,6 +26,13 @@ Refactoring and streamlining existing skills
   
 
 
+Publishing
+==========
+
+- Sync this repo into the shared makandra skills repo (`../makandra-skills`, on GitLab). My colleagues post their skills there, and I'm the only one missing. Main work stays here on GitHub, where I want to stay published. Find a simple way to carry this repo's changes over. The shared repo has a different structure to support several authors, and my skills sometimes name the `triskweline/skills` identifier, e.g. in the dependency check.
+
+
+
 Ideas for new skills (later)
 ============================
 
