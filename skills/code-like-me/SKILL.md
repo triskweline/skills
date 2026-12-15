@@ -119,9 +119,11 @@ unique index behind it.
 fallbacks or rescue cases that only a bug of ours could cause. Check what comes from outside
 (user input, files, other systems, foreign callers of a library's public interface), and
 give its failures a message that says what went wrong and how to fix it, not a silent
-repair. Where code branches over a closed set of variants, one added later and forgotten
-must fail loudly: through the compiler's exhaustiveness check where there is one, otherwise
-through a final branch that raises.
+repair. An optional parameter with a default is a design choice, not a fallback, e.g. an
+index with optional `?query` and `?page`, and so is ignoring parameters the code doesn't
+use. Input that's wrong gets an error, not a guess. Where code branches over a closed set of
+variants, one added later and forgotten must fail loudly: through the compiler's
+exhaustiveness check where there is one, otherwise through a final branch that raises.
 
 ### Tests
 
@@ -226,16 +228,18 @@ easy to scan, or metaprogramming that removes a lot of duplication.
 **Mark duplication you can't remove.** When the same logic has to live in two places and
 removing the copy would take machinery out of proportion, e.g. one condition in frontend and
 backend code, first look for a way to handle it in one place, e.g. on the server. Otherwise,
-leave a comment at both copies: "when you change this, also change X".
+keep the copies in step: run both against the same test cases where you can, e.g. one
+fixture file that the Ruby and the JavaScript tests both read, or leave a comment at each
+copy that names the other: "when you change this, also change X".
 
 **The why lives next to the code.** Comment why non-obvious code is the way it is, not what it
 does; a requirement that sounds wrong gets its reason in the test's description.
 
 ### Tests
 
-**Shape code for cheap tests.** Move logic where fast tests reach it: a condition in a view
-needs an end-to-end test, the same condition in a helper a unit test. Test each behavior
-once, at the cheapest level, with a few end-to-end tests that touch every screen.
+**Shape code for cheap tests.** Move logic where fast tests reach it, e.g. a view's
+condition into a helper, and test its cases there. Test each behavior once, at the cheapest
+level, with a few end-to-end tests for the main flows that touch every screen.
 
 **Keep tests plain.** Prefer isolated setup per test, so each one reads on its own, even at
 the cost of more duplication than app code would accept; repeated steps go into a plain
