@@ -81,9 +81,17 @@ of comparing its state in a view.
 
 **Easy to call.** The common case is one short call, with side concerns handled inside, even
 when that makes the module harder to write; a caller shouldn't need three calls for a basic
-use case when one would do. Lower-level calls exist only for real callers. If using a module
-needs a manual longer than a sticky note, simplify its interface. The opposite is a model
-without named queries, where every caller writes its own query for essentials.
+use case when one would do. Expose lower-level calls only for callers that exist today. If
+using a module needs a manual longer than a sticky note, simplify its interface. The
+opposite is a model without named queries, where every caller writes its own query for
+essentials.
+
+**Don't rely on callers' discipline.** Callers will use your code in every way it allows, so
+put what must always hold where they can't skip it. Rules and normalization go where every
+ordinary write passes, like a database constraint, a constructor or a validation the
+framework always runs, not in a special method callers have to remember, since they'll set
+attributes directly. An object is fully usable once it exists, never half-initialized, and
+needs no sequence of calls you don't enforce (like `setup` before `run`).
 
 **Reshape existing code so new behavior fits in compactly.** Code grows in proportion to the
 behavior it adds, and even an ambitious requirement gets its most compact build. Often that
@@ -120,13 +128,6 @@ index with optional `?query` and `?page`, and so is ignoring parameters the code
 use. Input that's wrong gets an error, not a guess. Where code branches over a closed set of
 variants, one added later and forgotten must fail loudly: through the compiler's
 exhaustiveness check where there is one, otherwise through a final branch that raises.
-
-**Don't rely on callers' discipline.** Callers will use your code in every way it allows, so
-put what must always hold where they can't skip it. Rules and normalization go where every
-ordinary write passes, like a database constraint, a constructor or a validation the
-framework always runs, not in a special method callers have to remember, since they'll set
-attributes directly. An object is fully usable once it exists, never half-initialized, and
-needs no sequence of calls you don't enforce (like `setup` before `run`).
 
 **You may change existing behavior on your own, after weighing its impact.** It needs no
 decision from the human, but a high bar. Change what few or none rely on; keep working, or
