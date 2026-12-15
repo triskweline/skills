@@ -90,8 +90,7 @@ duplicates against the rest of the codebase.
 - A mechanism more general than its uses: a base class with one subclass, a registry with
   two entries, a strategy with one strategy, a layer that only forwards. Replace it with the
   concrete cases.
-- Conditionals on the same question in several places, or a long if/case chain in one
-  place. Both usually mean a missing model.
+- Conditionals on the same question in several places usually mean a missing model.
 - Special cases that could become the normal case, e.g. one, many and none handled the same
   way.
 - Several booleans or optional fields that together describe one state. Make it one value,
@@ -112,7 +111,8 @@ You look for local waste, one place at a time.
 
 - For every guard, nil check, rescue and fallback, name the input that would trigger it:
   - Nothing can produce it, because a type, a database constraint or the code on every path
-    rules it out: it goes.
+    rules it out: it goes. Except a branch that fails loudly at the end of a branch over a
+    closed set of variants: it guards against a variant added later, and stays.
   - It guards against the code's own callers getting it wrong, like a type or value check on
     every argument of an internal method: it goes; an error further down is enough.
   - It is outside input (params, files, API responses) and not yet checked: check it once
@@ -128,7 +128,9 @@ You look for local waste, one place at a time.
   none.
 - Retries or degraded modes where failing loudly would do.
 - A wrapper whose name says nothing its body doesn't already say, and that owns no rule.
-- Parameters, options, hooks or configuration that nothing uses yet.
+- Parameters, options, hooks or configuration that nothing uses yet, except a parameter that
+  keeps callers from relying on today's implementation, like the record a permission check is
+  about.
 - Compatibility code for old callers, when the diff already updated every caller.
 - Hand-written loops and lookups where the language or standard library has the operation.
 - Logging that only restates what the code does.
