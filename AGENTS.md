@@ -29,6 +29,9 @@ Anything about how a skill works — its procedure, its file layout, how its tes
 belongs in that skill's own documentation, and that documentation is the authority. This
 file only covers what is true across the repository.
 
+Before editing a skill, read the `MAINTAINING.md` in its folder, if there is one: it holds
+the notes for agents that edit that skill.
+
 Where a skill has tests, run them before committing a change to it. `diff-tour`, for
 instance, has `skills/diff-tour/tests/test_difftour.py`.
 
