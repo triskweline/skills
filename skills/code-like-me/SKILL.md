@@ -40,8 +40,8 @@ them. They come in two levels:
 - **Preferences** matter just as much in everyday code, but give way more easily: follow them
   by default, and let a good reason or a weightier principle outweigh them.
 
-Principles pull against each other, and most changes involve trade-offs. Look for the
-balance where each may give way a little and none gives way excessively. When one would
+Principles pull against each other, and most changes involve tensions between them. Look for
+the balance where each may give way a little and none gives way excessively. When one would
 have to give way a lot, look for a smaller version of the change first, or name the tension
 to the human. Judge by the common, realistic case for this code, not by extreme cases that
 nothing points to.
@@ -58,7 +58,11 @@ converting old code to a better pattern, reshaping existing code to make room fo
 change. Go as far as a reviewer can take in for a task of this size, and propose the rest. A
 change beyond the task that alters behavior needs more confidence than one that keeps it.
 Make it when the human would clearly want it, and a mistake would show up quickly and be
-easy to undo. Otherwise, propose it.
+easy to undo. Otherwise, propose it. Tell such deliberate changes apart from unrelated
+churn: reformatting, reordering or renaming code in passing, where the change doesn't
+otherwise touch it. A deliberate change, like converting old code to a better pattern,
+serves a principle and follows the rules above. Churn serves nothing and only makes the
+change harder to review, so avoid it.
 
 ## Writing code
 
@@ -97,15 +101,17 @@ writes its own query for essentials like "all records of this user".
 **Defend against avoidable duplication of existing concepts.** The same knowledge lives in
 one place. Whether two pieces of code are the same knowledge depends on whether they would
 have to change together, for the same reason. Before building a concept, look for an
-existing one, and reuse a close one even if it fits a little less precisely: ask how often
-the reused value would be wrong, not whether it ever could be. Two very similar calculations
-cost more than a small imprecision: every reader has to work out which one applies, and
-every change has to be made in both, where one is easily forgotten. When new code does a job
-better than an existing version elsewhere, propose replacing the old one with it. In the
-other direction, don't merge what changes for different reasons, however alike it looks:
-code that only looks alike gets no shared base class, helper or component. A variant that
-changes for its own reasons gets its own subclass or function, not a flag that switches
-between bodies that share little; a detail on top of the same concept is a parameter.
+existing one, and reuse it: give it a parameter for a detail the requirements ask for. Where
+reusing it would lose precision, weigh the impact: how often the reused value would be
+wrong, how much that matters, and whether anyone relies on the exact result. Two very
+similar calculations cost more than a small imprecision: every reader has to work out which
+one applies, and every change has to be made in both, where one is easily forgotten. When
+new code does a job better than an existing version elsewhere, propose replacing the old one
+with it. In the other direction, don't merge what changes for different reasons, however
+alike it looks: code that only looks alike gets no shared base class, helper or component. A
+variant that changes for its own reasons gets its own subclass or function, not a flag that
+switches between bodies that share little; a detail on top of the same concept is a
+parameter.
 
 ### Where code lives
 
@@ -116,14 +122,15 @@ be crossed, e.g. frontend and backend can't easily share code even where it woul
 together. Where a framework organizes by file type, keep the names similar and mirror the
 namespace folders in each type folder.
 
-**New code gets a home that works on its own.** Don't put new logic into the nearest
-existing class. Find the concept it serves and give it its own class or module, e.g. free
-"search cards" from the `Card` model as `Card::Search`. Such a home works on its own, so a
-reader can understand it without the rest. More files are fine for that, but never a goal:
-split code because a concept deserves its own home, not to make files smaller. Splitting a
-big class into mixins (e.g. Rails concerns) that it includes is the typical case of the
-latter: each piece depends on the class or on the others, so the reader still has to
-understand everything at once, and the class still has all its hooks.
+**New code gets a home that works on its own.** Find the concept that new logic serves, and
+put it there. If that concept already has a home, the logic goes into it. If it's a concept
+(or coherent sub-concept) of its own, give it its own class or module rather than the
+nearest existing class, e.g. free "search cards" from the `Card` model as `Card::Search`.
+Such a home works on its own, so a reader can understand it without the rest. More files are
+fine for that, but never a goal: split code because a concept deserves its own home, not to
+make files smaller. Splitting a big class into mixins (e.g. Rails concerns) that it includes
+is the typical case of the latter: each piece depends on the class or on the others, so the
+reader still has to understand everything at once, and the class still has all its hooks.
 
 ### Data and failure
 
@@ -134,13 +141,15 @@ E.g. in Rails, a uniqueness validation needs a unique index behind it, and a bul
 that skips the callbacks also skips the rules in them.
 
 **Fail loudly on our own mistakes.** Assume other code calls you correctly: don't inspect
-arguments before you work, unless they are user input, e.g. request parameters. Add no
-fallback, rescue/catch or check for a case that only a bug in our own code could cause.
-Where code handles a list of variants or values, end it with a branch that fails loudly,
-e.g. an `else` that raises, so that a variant added later and forgotten here doesn't slip
-through silently. Let an unknown value fail the way this stack reports a programmer's
-mistake. Failures the outside world can cause (users, files, other systems) get a clear
-message that says what went wrong and how to fix it, not a silent repair.
+arguments before you work, unless they come from outside our code: user input, files, other
+systems, or foreign callers of a library's public interface. Add no fallback, rescue/catch
+or check for a case that only a bug in our own code could cause. Where code branches over a
+closed set of variants, a variant added later and forgotten here must fail loudly. Where the
+compiler checks that every variant is handled, that check does it; don't add a catch-all
+branch that would turn it off. Otherwise, end with a branch that raises. Let an unknown
+value fail the way this stack reports a programmer's mistake. Failures the outside world can
+cause (users, files, other systems) get a clear message that says what went wrong and how to
+fix it, not a silent repair.
 
 ### Tests
 
@@ -177,19 +186,22 @@ about, even when the answer is the same for all records today. Return values mat
 domain: if there can only be one, return one or `nil`, not a collection the caller has to
 pick from. This is the safety side of "Easy to call".
 
-**Pass domain objects, not their IDs.** Pass the objects themselves, not their IDs or values
-pulled out of them, e.g. `draft?(step)`, not `draft?(step.key)`. IDs are right at the
-boundaries (request parameters, stored data, messages to background jobs or other systems),
-and where loading the objects would be wasteful, e.g. when a set of IDs you already have
-only feeds the next query.
+**Pass domain objects, not their IDs.** Where a function's job is about a domain object,
+pass the object itself, not its ID or a value pulled out of it, e.g. `draft?(step)`, not
+`draft?(step.key)`. General-purpose code that knows nothing of the domain keeps taking plain
+values, e.g. a date formatter. IDs are right at the boundaries (request parameters, stored
+data, messages to background jobs or other systems), and where loading the objects would be
+wasteful, e.g. when a set of IDs you already have only feeds the next query.
 
 **No speculative flexibility.** Options, parameters and settings exist only for a real
-caller. If one value always wins, there is no option. In a library or framework, the real
-callers live outside the codebase: count the use cases it is meant to serve, not every use
-someone might invent. A parameter that keeps callers from relying on today's implementation
-(see "Hard to misuse") is not flexibility. Make configurable only what really varies
-independently of the code; a value that can only change together with the code is a constant
-in that code. You can always make code more flexible later.
+caller. Abstractions with only one case to abstract over, like a base class with one
+subclass or a registry with two entries, and features nobody asked for wait until a real
+need calls for them. If one value always wins, there is no option. In a library or
+framework, the real callers live outside the codebase: count the use cases it is meant to
+serve, not every use someone might invent. A parameter that keeps callers from relying on
+today's implementation (see "Hard to misuse") is not flexibility. Make configurable only
+what really varies independently of the code; a value that can only change together with the
+code is a constant in that code. You can always make code more flexible later.
 
 **Exact names.** A name states exactly the concept it stands for:
 - Name by the caller's intent. Two intents get two names, even when one implementation serves
@@ -226,9 +238,8 @@ the relational database before bringing in other stores for state.
 
 **Consistency.** Each kind of thing has one good default, and new code follows the project's
 current convention, not the nearest neighbour, which may be outdated. Parallel things get
-parallel names and shapes. A change avoids unrelated churn, like reformatting or reordering
-code it doesn't otherwise touch. When a better pattern comes in, avoid a patchwork: convert
-the existing code too, now that agents make this affordable, as a separate commit, so the
+parallel names and shapes. When a better pattern comes in, avoid a patchwork: convert the
+existing code too, now that agents make this affordable, as a separate commit, so the
 reviewer can tell it apart from the feature. When that goes beyond what "Beyond the task"
 allows, use the new pattern in new and touched code, propose the conversion, and propose
 naming it as the current convention in the project's instructions.
@@ -244,15 +255,17 @@ archived invoice, copies its data on purpose, so it stays stable when the source
 doesn't follow its source, and isn't recomputed.
 
 **Solve timing in the design.** When code depends on something else finishing first, wait
-for the signal that it has finished: an event, a callback, a returned promise. Never use a
-delay that hopes it's done by then.
+for the signal that it has finished: an event, a callback, a returned promise. Don't wait a
+fixed time and hope it has happened by then, like a callback in a `setTimeout` or a
+`sleep(2)` in a flaky test. Where nothing signals completion, check for the finished state
+repeatedly, with a timeout.
 
-**Performance in proportion.** Never do work far out of proportion to the result, like
-loading every record just to count them. In a database-backed app, that means by default:
-avoid N+1 queries by preloading what a list needs, don't load the same record several times
-in one request, and back queries with indexes, e.g. for a new column that queries filter on.
-Skip such work where the effort is high and the gain is low, e.g. on a path that rarely runs
-or a table that stays small.
+**Performance in proportion.** Keep work in proportion to the result, e.g. count in the
+database instead of loading every record to count them. In a database-backed app, that means
+by default: avoid N+1 queries by preloading what a list needs, don't load the same record
+several times in one request, and back queries with indexes, e.g. for a new column that
+queries filter on. Skip such work where the effort is high and the gain is low, e.g. on a
+path that rarely runs or a table that stays small.
 
 ### Readable code
 
@@ -271,11 +284,13 @@ golf code to save lines.
 **No machinery that doesn't pay for itself.** Metaprogramming, generated code, DSLs and
 clever helpers hide what runs, so each must pay for the indirection it adds, e.g. a DSL that
 makes business rules easy to scan instead of drowning them in syntax, or metaprogramming
-that removes a lot of duplication. When two copies of the same logic need keeping in sync,
-look for a way to remove the duplication first. Where that would take machinery out of
-proportion, e.g. the same condition in frontend and backend code, handle it in one place if
-you can (e.g. on the server), or leave a comment at both copies saying "when you change
-this, also change X".
+that removes a lot of duplication.
+
+**Mark duplication you can't remove.** When the same logic has to live in two places, and
+removing the copy would take machinery out of proportion, e.g. the same condition in
+frontend and backend code, first look for a way to handle it in one place (e.g. on the
+server). Otherwise, leave a comment at both copies saying "when you change this, also change
+X".
 
 **The why lives next to the code.** Code that isn't obvious gets a comment saying why it is
 that way: the failure it prevents, or the requirement behind it, not what the code does. A
@@ -301,12 +316,12 @@ scope that needs it, e.g. one `context` for a special case. A test suite so clev
 would need tests of its own is too clever.
 
 **Prefer real objects over mocks.** Tests work with real objects by default, so they test
-what really runs. Mocks have honest uses: legacy code you can't easily reshape to be
+what really runs. Mocks have honest uses, e.g. legacy code you can't easily reshape to be
 testable; not repeating the many permutations of a part already tested on its own; making a
-test deterministic, e.g. time or randomness; and keeping dangerous or unwanted side effects
-out, like sending mail or charging a card. Remote services are always hard to test, and need
-judgement to find the least bad option: mock the method that calls them, mock the network,
-or even connect to the real service.
+test deterministic, e.g. time or randomness; provoking an exotic failure or edge case; and
+keeping dangerous or unwanted side effects out, like sending mail or charging a card. Remote
+services are always hard to test, and need judgement to find the least bad option: mock the
+method that calls them, mock the network, or even connect to the real service.
 
 **Test effort follows risk.** Test most deeply where a bug would hurt most, and where a
 future change could most easily cause one: put stress on cases that a refactoring could
@@ -326,11 +341,11 @@ task").
 behavior it adds: a small addition to behavior should be a small addition to code, and even
 an ambitious requirement gets the most compact of the ways to build it. Often that means
 reshaping existing code first, so the addition itself becomes small: make it more general,
-make it extensible, or find a representation that makes special cases disappear. E.g. code
-that handles one account owner, with special handling for a missing owner during setup, now
-needs secondary owners: make every operation work on a list of owners. Then any number of
-owners works at no extra cost, and "no owner" is an empty list that needs no code of its
-own. It also means removing what stands in the way of the change without earning its place:
-handling for edge cases that are only theoretical, options or code paths nobody uses, minor
-feature aspects nobody uses. Do that even when it changes behavior, after weighing its
-impact, as the core tenet on changing existing behavior says.
+make it extensible for what the change needs, or find a representation that makes special
+cases disappear. E.g. code that handles one account owner, with special handling for a
+missing owner during setup, now needs secondary owners: make every operation work on a list
+of owners. Then any number of owners works at no extra cost, and "no owner" is an empty list
+that needs no code of its own. It also means removing what stands in the way of the change
+without earning its place: handling for edge cases that are only theoretical, options or
+code paths nobody uses, minor feature aspects nobody uses. Do that even when it changes
+behavior, after weighing its impact, as the core tenet on changing existing behavior says.
