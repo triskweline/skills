@@ -19,12 +19,14 @@ what the human asked for, their own agent instructions or skills with their codi
 preferences, or the project's instructions or linter rules, clash with these principles,
 those win: they know the task and the project.
 
-The examples come from database-backed web apps, mostly Ruby on Rails, and are often object-
-oriented. Carry each principle over to this project's stack and style: most have a
-counterpart, e.g. a method `invoice.total()` becomes a function `invoiceTotal(invoice)` in
-functional code, and both beat callers adding up the items themselves. Where the language's
-idiom differs from how a principle is worded, e.g. early returns in Go, follow the idiom and
-keep the principle's purpose. Skip a principle that has no counterpart here.
+The examples come from database-backed web apps, mostly Ruby on Rails, and are often
+object-oriented. Carry each principle over to this project's stack and style: where it says
+class, read module, and where it says method, read function, if that's what the stack uses.
+Most principles have a counterpart, e.g. a method `invoice.total()` becomes a function
+`invoiceTotal(invoice)` in functional code, and both beat callers adding up the items
+themselves. Where the language's idiom differs from how a principle is worded, e.g. early
+returns in Go, follow the idiom and keep the principle's purpose. Skip a principle that has
+no counterpart here.
 
 ## How to weigh
 
@@ -174,6 +176,12 @@ rely on details the interface doesn't promise: a permission check takes the reco
 about, even when the answer is the same for all records today. Return values match the
 domain: if there can only be one, return one or `nil`, not a collection the caller has to
 pick from. This is the safety side of "Easy to call".
+
+**Pass domain objects, not their IDs.** Pass the objects themselves, not their IDs or values
+pulled out of them, e.g. `draft?(step)`, not `draft?(step.key)`. IDs are right at the
+boundaries (request parameters, stored data, messages to background jobs or other systems),
+and where loading the objects would be wasteful, e.g. when a set of IDs you already have
+only feeds the next query.
 
 **No speculative flexibility.** Options, parameters and settings exist only for a real
 caller. If one value always wins, there is no option. In a library or framework, the real
