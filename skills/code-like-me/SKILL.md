@@ -122,10 +122,12 @@ use. Input that's wrong gets an error, not a guess. Where code branches over a c
 variants, one added later and forgotten must fail loudly: through the compiler's
 exhaustiveness check where there is one, otherwise through a final branch that raises.
 
-**Rules that must always hold go where they are hard to bypass:** where every ordinary write
-passes, like a database constraint, a constructor or a validation the framework always runs,
-not a special method callers have to remember. E.g. in Rails, a uniqueness validation needs a
-unique index behind it.
+**Don't rely on callers' discipline.** Callers will use your code in every way it allows, so
+put what must always hold where they can't skip it. Rules and normalization go where every
+ordinary write passes, like a database constraint, a constructor or a validation the
+framework always runs, not in a special method callers have to remember, since they'll set
+attributes directly. An object is fully usable once it exists, never half-initialized, and
+needs no sequence of calls you don't enforce (like `setup` before `run`).
 
 **Tests fail for the right reasons.** A good test fails when behavior that matters breaks,
 and keeps passing when nothing that matters changed. See it fail without the code it tests.
@@ -169,19 +171,14 @@ task for this is wanted; when the fix would dwarf the task, propose it.
 **No speculative flexibility.** Options, parameters, abstractions with one case (a base
 class with one subclass) and features nobody asked for wait for a real need. In a library,
 the real callers live outside the codebase: count the use cases it is meant to serve. A
-parameter that keeps callers from relying on today's implementation (see "Hard to misuse")
-is not flexibility. Make configurable only what varies independently of the code. You can
-always make code more flexible later.
+parameter that keeps callers from relying on today's implementation, like the record a
+permission check is about, is not flexibility. Make configurable only what varies
+independently of the code. You can always make code more flexible later.
 
 **Every case visible.** A reader sees each case and its effect without unfolding the code.
 Prefer a flat if/else-if chain over state spread across flags, and named cases over
 negations ("draft or archived", not "not published"). Early returns are fine for edge cases;
 where a function chooses between common cases, write one if/else-if chain or `case`.
-
-**Hard to misuse.** An object is ready to use once it exists, other code never sees an
-incomplete state, and callers can't come to rely on what the interface doesn't promise, e.g.
-a permission check takes its record even when the answer is the same for all records today.
-Return what the domain allows: one or `nil` where there can only be one.
 
 **Consistency.** Follow the project's current convention, not the nearest neighbour, which
 may be outdated, and give parallel things parallel shapes. When a better pattern comes in,
@@ -217,16 +214,11 @@ General-purpose code that knows nothing of the domain keeps taking plain values.
 at boundaries, like request parameters, stored data and background jobs, or where loading
 the objects would be wasteful.
 
-**Derive state from its source,** written in one place only. A copy needs a good reason, like
-a stored result to sort by, and must be easy to recompute without knowing what changed. A
-snapshot, like a booking or an archived invoice, copies its data on purpose and doesn't follow
-its source.
-
-**Prefer real objects over mocks.** Use real objects by default, so tests check what really
-runs. Mocks have honest uses, e.g. legacy code, not repeating permutations already tested
-elsewhere, determinism, provoking an exotic failure, or side effects like sending mail.
-Remote services need judgement: mock the calling method, mock the network, or connect to the
-real thing.
+**Copies of data stay recomputable.** Store a value derived from other data only for a good
+reason, like a result to sort or filter by, and make it easy to recompute from its source
+whenever something might have changed, without knowing what changed. A snapshot, like a
+booking or an archived invoice, is different: it records what happened, copies its data on
+purpose, and doesn't follow its source.
 
 **Mark duplication you can't remove.** When the same logic has to live in two places and
 removing the copy would take machinery out of proportion, e.g. one condition in frontend and
@@ -235,9 +227,12 @@ keep the copies in step: run both against the same test cases where you can, e.g
 fixture file that the Ruby and the JavaScript tests both read, or leave a comment at each
 copy that names the other: "when you change this, also change X".
 
-**Shorter means less work, not denser syntax.** Shorten code by removing work or simplifying
-control flow. A ternary is no smaller than an `if/else`: write the form that reads most
-easily, and don't golf code to save lines.
+**Shorter means less work, not denser syntax.** These principles push for less code, and the
+cheap way to seem to obey is compressing syntax. Really shorter code does less: a step, a
+branch or a concept fewer, or simpler control flow. The same work in fewer characters, like
+a ternary instead of an `if/else` or a chain of one-liners, doesn't count as less, and it's
+actively harmful: the reader still has to unpack all of it, now packed tighter, and its
+cases get harder to see.
 
 **Explain what looks wrong but isn't.** Such code gets a comment saying why, so nobody
 "fixes" it later, e.g. a query that skips the cache because it must see fresh data, or a
