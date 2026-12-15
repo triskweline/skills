@@ -21,7 +21,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 | Skill | Role in this skill |
 | --- | --- |
-| `/code-like-me` | Supplies the human's principles for code design, for judging the design. Without it, use what you know of how the current human likes code, or your own judgement. |
+| `/code-like-me` | Supplies the human's principles for code design, for judging the design. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 
 ## Project-specific review rules
 

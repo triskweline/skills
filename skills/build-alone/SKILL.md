@@ -22,7 +22,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | `/agree-on-everything` | Settles every open requirement question with the human before the autonomous run starts. |
 | `/challenge-requirements` | Questions the requirement details that cost far more than they give the customer, while the human is still there. |
 | `/work-in-branch` | Moves the work onto a properly named feature branch. |
-| `/code-like-me` | Supplies the human's principles for code design, so they shape the design from the start. Without it, use what you know of how the current human likes code, or your own judgement. |
+| `/code-like-me` | Supplies the human's principles for code design, so they shape the design from the start. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 | `/trim-code` | Makes the working change simpler, above all by getting duplicated concepts back to one truth; the trade-offs it applied and the decisions it leaves go into the hand-off. |
 | `/pass-all-checks` | Runs the whole test suite and all linters at the end and fixes failures. |
 | `/self-review` | Has a sub-agent review the finished change; valid findings are folded back in. |

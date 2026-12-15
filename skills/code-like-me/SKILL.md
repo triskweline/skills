@@ -15,8 +15,9 @@ These principles describe the human's taste in how code is built. The aim is cod
 can review easily and accept with few rounds of revision, above all when an agent wrote it.
 Use them so that code you write is built the way the human would build it, and so that you
 review code the way they would. They inform your judgement; they are not a checklist. When
-what the human asked for, or their own or the project's instructions or linter rules, clash
-with these principles, those win: they know the task and the project.
+what the human asked for, their own agent instructions or skills with their coding
+preferences, or the project's instructions or linter rules, clash with these principles,
+those win: they know the task and the project.
 
 The examples come from database-backed web apps, mostly Ruby on Rails, and are often object-
 oriented. Carry each principle over to this project's stack and style: most have a
