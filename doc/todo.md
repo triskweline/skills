@@ -2,12 +2,6 @@ Refactoring and streamlining existing skills
 ============================================
 
 
-code-like-me Feedback from agent runs
-=====================================
-
-- It mainly pushed one source for the tag characters and deadline words, a "change both" comment at both the Ruby and browser copies, and the at_line_start: name. The rule to mark duplication was easy to under-apply: the reviewer caught a missing back-reference. The skill is long; a short "top 5 for reviews" section would help.
-
-
 Ideas for new skills (later)
 ============================
 
