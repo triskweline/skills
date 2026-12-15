@@ -147,10 +147,12 @@ level, with a few end-to-end tests for the main flows that touch every screen.
 
 ## Preferences
 
-**Fix at the source.** Fix the concept underneath where the problem starts, not downstream
-compensation or a global mechanism switched off for one case. Fix quirks instead of
-documenting them, and argue from the sane design, not from how the code works today.
-Reaching beyond the task for this is wanted; when the fix would dwarf the task, propose it.
+**Fix at the source.** Fix the concept underneath where the problem starts, instead of
+compensating downstream or switching a global mechanism off for one case, e.g. normalize or
+reject malformed data when it's written rather than cleaning it on every read, fix a race
+rather than hiding it with a `sleep` or `setTimeout()`. Fix quirks instead of documenting
+them, and argue from the sane design, not from how the code works today. Reaching beyond the
+task for this is wanted; when the fix would dwarf the task, propose it.
 
 **Exact names.** A name states exactly the concept it stands for:
 - Name by the caller's intent: two intents get two names even when one implementation serves
@@ -237,16 +239,13 @@ copy that names the other: "when you change this, also change X".
 control flow. A ternary is no smaller than an `if/else`: write the form that reads most
 easily, and don't golf code to save lines.
 
-**The why lives next to the code.** Comment why non-obvious code is the way it is, not what it
-does; a requirement that sounds wrong gets its reason in the test's description.
+**Explain what looks wrong but isn't.** Such code gets a comment saying why, so nobody
+"fixes" it later, e.g. a query that skips the cache because it must see fresh data, or a
+cancellation form that works without signing in because consumer law requires it. In a test,
+the non-obvious reason goes into its description, e.g. "still anonymizes deleted users
+(because we scrub users for privacy requests)".
 
-**Solve timing in the design.** Wait for the signal that something has finished, not a fixed
-time hoping it's done, like a `setTimeout` or a `sleep(2)` in a test. Where nothing signals,
-poll for the finished state with a timeout.
-
-**Work with the platform.** Use what the platform, framework and project already offer, the
-way they're meant to be used, and the relational database's full power before other stores.
-
-**Performance in proportion.** Keep work in proportion to the result: by default, avoid N+1
-queries, repeated loads and unindexed queries, except where the effort is high and the gain
-low.
+**Max out the tools you already have.** Before writing custom code, check whether the
+language, framework, browser, database or an installed library already does it. E.g. use CSS
+layout constraints instead of computed size formulas, or implement locks and pub/sub using
+the existing relational database instead of integrating Redis.
