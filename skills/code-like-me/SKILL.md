@@ -24,21 +24,19 @@ principle's wording, follow the idiom and keep the purpose.
 
 ## How to weigh
 
-Choose what the human would choose if they knew everything you know. No principle is
-sacrosanct: a strong reason or a better idea can overrule any of them.
+Choose what the human would choose if they knew everything you know. The principles are
+listed roughly in order of importance. Follow each by default; any of them gives way to a
+good reason or a better idea, and when you go against one, say so in your hand-off.
 
-- **Core tenets** are core beliefs. Go against one only with a strong reason, and say so.
-- **Preferences** matter just as much in everyday code, but give way more easily: follow them
-  by default, and let a good reason or a weightier principle outweigh them.
-
-Principles pull against each other. Look for the balance where each may give way a little
-and none excessively, and judge by the common, realistic case. Where one would have to give
-way a lot, try a smaller change first, or name the tension to the human.
+Principles pull against each other, and finding the best trade-off is your judgement: look
+for the balance where each may give way a little and none excessively, and judge by the
+common, realistic case. Where one would have to give way a lot, try a smaller change first,
+or name the tension to the human.
 
 **Existing code** is evidence of what the human wants, but not gospel: it may be imperfect
-or inconsistent. Where a convention differs from a core tenet, follow the convention where
-new code must fit in with its surroundings, and the tenet where it clearly improves the code
-and stays contained. Say which you chose, and why, in your hand-off.
+or inconsistent. Where a convention differs from a principle, follow the convention where
+new code must fit in with its surroundings, and the principle where it clearly improves the
+code and stays contained. Say which you chose, and why, in your hand-off.
 
 **Beyond the task.** Some principles reach past the task: fixing at the source, converting
 old code, reshaping code to make room. Go as far as a reviewer can take in for a task of
@@ -58,10 +56,10 @@ behavior changes.
 change, and existing code only where the change builds on it or makes it worse. A reasonable
 compromise between principles is not a finding: report only where the human would have built
 it differently. For each finding, name the principle, what to change, and its cost in other
-principles, if any. Core tenets first; keep findings about preferences short. In your own
+principles, if any. Order findings by the list, and keep minor ones short. In your own
 unfinished work, fix instead of reporting.
 
-## Core tenets
+## Principles
 
 **Defend against avoidable duplication of existing concepts.** The same knowledge lives in
 one place, and two pieces of code are the same knowledge when they would have to change
@@ -76,9 +74,10 @@ change gets its own subclass or function, not a flag that switches between bodie
 little.
 
 **Modules exist to help other code.** A module exists so its callers can focus on their own
-job without caring about its internals. So callers tell it what they want instead of pulling
-out its data and deciding for it (tell, don't ask), e.g. `order.cancel` instead of setting
-the state, refunding and releasing items in the caller.
+job without knowing its internals. So callers tell it what to do, or ask it what they need
+to know, instead of pulling out its data and deciding for it, e.g. `order.cancel` instead of
+setting the state, refunding and releasing items in the caller, or `order.shipped?` instead
+of comparing its state in a view.
 
 **Easy to call.** The common case is one short call, with side concerns handled inside, even
 when that makes the module harder to write; a caller shouldn't need three calls for a basic
@@ -129,12 +128,6 @@ framework always runs, not in a special method callers have to remember, since t
 attributes directly. An object is fully usable once it exists, never half-initialized, and
 needs no sequence of calls you don't enforce (like `setup` before `run`).
 
-**Tests fail for the right reasons.** A good test fails when behavior that matters breaks,
-and keeps passing when nothing that matters changed. See it fail without the code it tests.
-Test the forbidden side too, e.g. that users can't see others' records, and pin behavior
-left out on purpose. Compare meaning, not characters, e.g. query parsed HTML instead of
-comparing strings.
-
 **You may change existing behavior on your own, after weighing its impact.** It needs no
 decision from the human, but a high bar. Change what few or none rely on; keep working, or
 give a migration path to, what many rely on, like public URLs out for years, stored data, or
@@ -146,8 +139,6 @@ harm would be silent or reach outside the codebase is proposed instead.
 **Shape code for cheap tests.** Move logic where fast tests reach it, e.g. a view's
 condition into a helper, and test its cases there. Test each behavior once, at the cheapest
 level, with a few end-to-end tests for the main flows that touch every screen.
-
-## Preferences
 
 **Fix at the source.** Fix the concept underneath where the problem starts, instead of
 compensating downstream or switching a global mechanism off for one case, e.g. normalize or
@@ -190,12 +181,13 @@ elsewhere, like in a background job or when other code saves the record. A share
 offers only what's useful to many cases; "always, or only in this flow?" decides where a
 rule goes.
 
-**Keep tests plain.** Prefer isolated setup per test, so each one reads on its own, even at
-the cost of more duplication than app code would accept; repeated steps go into a plain
-helper whose arguments show what differs. Reuse in tests is fine, but stays simpler than in
-app code: e.g. RSpec shared examples on `subject` are fine, a shared group with three
-parameters and metaprogramming is too much. Share setup only where isolated setup gets too
-complicated or expensive, in the narrowest scope.
+**Keep tests plain.** A test is read when it fails, often by someone who has never seen it,
+so it should make sense on its own. Prefer isolated setup per test, even at the cost of more
+duplication than app code would accept; repeated steps go into a plain helper whose
+arguments show what differs. Reuse in tests stays simpler than in app code: RSpec shared
+examples on `subject` are fine, a shared group with three parameters and metaprogramming is
+too much. Share setup only where isolated setup gets too complicated or expensive, in the
+narrowest scope.
 
 **Test what a future change could break.** Beyond the cases the change itself needs, put
 stress on the ones a later refactoring could easily break, even when today's code is safe,

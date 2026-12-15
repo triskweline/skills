@@ -17,8 +17,7 @@ what it would cost, then do what they decide.
   doesn't fit.
 - **Any stack.** Domain specifics (a framework, a language, a programming style) only as
   labelled examples.
-- **Keep the terms apart:** "taste" for the human, "judgement" for the model, "core tenets"
-  and "preferences" for the two levels.
+- **Keep the terms apart:** "taste" for the human, "judgement" for the model.
 - **Agree with trim-code** where the two skills cover the same ground, so code written with
   this skill leaves less to trim.
 - **Nothing from private or client code:** the repository is public.
