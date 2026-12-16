@@ -1,4 +1,4 @@
-# 🧑‍💻 code-like-me
+# <img src="../../artwork/plaques/code-like-me/heading.png" alt="/code-like-me" height="244">
 
 The maintainer's taste in how code is built: how modules serve their callers, where code
 lives, when to share or keep apart, how code fails, how it's named and tested. They are

@@ -1,4 +1,4 @@
-# 🤝 agree-on-everything
+# <img src="../../artwork/plaques/agree-on-everything/heading.png" alt="/agree-on-everything" height="244">
 
 Turns a requirement whose approach is settled into a plan an agent can execute without
 further questions. It walks through the future implementation, finds every decision, edge

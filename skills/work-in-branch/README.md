@@ -1,4 +1,4 @@
-# 🌿 work-in-branch
+# <img src="../../artwork/plaques/work-in-branch/heading.png" alt="/work-in-branch" height="244">
 
 Makes sure work lands on a properly named feature branch instead of a protected branch like
 `main`, following the repo's naming convention.

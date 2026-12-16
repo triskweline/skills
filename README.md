@@ -10,16 +10,16 @@ them: each hands off to the next, and every one also works on its own.
 
 | Skill | What it does |
 | --- | --- |
-| 🧭 [`/explore-solutions`](skills/explore-solutions) | Compares genuinely different approaches to a requirement before anything is planned. |
-| 🥊 [`/challenge-requirements`](skills/challenge-requirements) | Pushes back on requirement details that cost far more in code than they give. |
-| 🤝 [`/agree-on-everything`](skills/agree-on-everything) | Settles every decision a plan needs, so an agent can carry it out without further questions. |
-| 🏗️ [`/build-alone`](skills/build-alone) | Carries requirements to a tested, self-reviewed implementation on its own. |
-| 🌿 [`/work-in-branch`](skills/work-in-branch) | Makes sure work lands on a feature branch instead of `main`. |
-| 🧑‍💻 [`/code-like-me`](skills/code-like-me) | The maintainer's taste in how code is built, weighed with judgement. |
-| ✂️ [`/trim-code`](skills/trim-code) | Makes a working change simpler, above all by getting duplicated concepts back to one truth. |
-| ✅ [`/pass-all-checks`](skills/pass-all-checks) | Runs every test and linter the project has, and fixes the failures. |
-| 🔍 [`/self-review`](skills/self-review) | Has a fresh sub-agent review the agent's work, and folds in what's valid. |
-| 🗺️ [`/diff-tour`](skills/diff-tour) | Walks you through a change you must review, as a guided tour with a mark on every hunk. |
+| [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions) | Compares genuinely different approaches to a requirement before anything is planned. |
+| [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements) | Pushes back on requirement details that cost far more in code than they give. |
+| [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything) | Settles every decision a plan needs, so an agent can carry it out without further questions. |
+| [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone) | Carries requirements to a tested, self-reviewed implementation on its own. |
+| [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch) | Makes sure work lands on a feature branch instead of `main`. |
+| [<img src="artwork/plaques/code-like-me/index.png" alt="/code-like-me" height="35">](skills/code-like-me) | The maintainer's taste in how code is built, weighed with judgement. |
+| [<img src="artwork/plaques/trim-code/index.png" alt="/trim-code" height="35">](skills/trim-code) | Makes a working change simpler, above all by getting duplicated concepts back to one truth. |
+| [<img src="artwork/plaques/pass-all-checks/index.png" alt="/pass-all-checks" height="35">](skills/pass-all-checks) | Runs every test and linter the project has, and fixes the failures. |
+| [<img src="artwork/plaques/self-review/index.png" alt="/self-review" height="35">](skills/self-review) | Has a fresh sub-agent review the agent's work, and folds in what's valid. |
+| [<img src="artwork/plaques/diff-tour/index.png" alt="/diff-tour" height="35">](skills/diff-tour) | Walks you through a change you must review, as a guided tour with a mark on every hunk. |
 
 ## Talking with the agent
 
@@ -27,10 +27,10 @@ For when a conversation needs a different pace, a plainer explanation or a secon
 
 | Skill | What it does |
 | --- | --- |
-| 🐢 [`/slow-down`](skills/slow-down) | Goes through many open questions one at a time, each with options and a recommendation. |
-| ⚔️ [`/pick-battles`](skills/pick-battles) | Cuts a long list of open questions down to the few that most need you. |
-| 😵‍💫 [`/wat`](skills/wat) | Explains the agent's last message again, plainly, when it lost you. |
-| 🏛️ [`/small-council`](skills/small-council) | Gets two independent sub-agent opinions on a question, and reconciles them. |
+| [<img src="artwork/plaques/slow-down/index.png" alt="/slow-down" height="35">](skills/slow-down) | Goes through many open questions one at a time, each with options and a recommendation. |
+| [<img src="artwork/plaques/pick-battles/index.png" alt="/pick-battles" height="35">](skills/pick-battles) | Cuts a long list of open questions down to the few that most need you. |
+| [<img src="artwork/plaques/wat/index.png" alt="/wat" height="35">](skills/wat) | Explains the agent's last message again, plainly, when it lost you. |
+| [<img src="artwork/plaques/small-council/index.png" alt="/small-council" height="35">](skills/small-council) | Gets two independent sub-agent opinions on a question, and reconciles them. |
 
 ## Writing agent instructions
 
@@ -38,7 +38,7 @@ For skills, `AGENTS.md` and similar files that steer agents.
 
 | Skill | What it does |
 | --- | --- |
-| 🧹 [`/skill-hygiene`](skills/skill-hygiene) | Keeps skills and agent instructions coherent and lean as they grow. |
+| [<img src="artwork/plaques/skill-hygiene/index.png" alt="/skill-hygiene" height="35">](skills/skill-hygiene) | Keeps skills and agent instructions coherent and lean as they grow. |
 
 Each skill's page says what it does, how to use it and how to install it. You can install a
 skill without the skills it uses. It will then tell you in one line what is missing and what

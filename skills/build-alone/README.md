@@ -1,4 +1,4 @@
-# 🏗️ build-alone
+# <img src="../../artwork/plaques/build-alone/heading.png" alt="/build-alone" height="244">
 
 Carries a set of requirements all the way to a tested, self-reviewed implementation that's
 ready to hand back. It settles open questions with you before it starts, then works on its

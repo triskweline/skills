@@ -1,4 +1,4 @@
-# 🥊 challenge-requirements
+# <img src="../../artwork/plaques/challenge-requirements/heading.png" alt="/challenge-requirements" height="244">
 
 Pushes back on the few requirement details that cost far more in code than they give the
 customer, before anything is built. Often these details are a wrong memory of how the
