@@ -15,7 +15,7 @@ that over time, and this suite catches them:
     the body started using a skill the table does not list, or the table still
     lists a skill the body no longer uses.
   * The skill's README no longer names the same skills as its table, in the install
-    command or in its "Works great with" list. Their texts are written for different
+    command or in its "Optional companion skills" list. Their texts are written for different
     readers (see AGENTS.md), so only the set of names is checked.
 
 Deliberately small. The section's prose is the dependency-check partial, which
@@ -37,8 +37,9 @@ ALLOWLIST = {'code-review'}
 REFERENCE = re.compile(r'`/([a-z][a-z0-9-]*)`')
 SECTION_HEADING = '## Dependency check'
 TABLE_ROW = re.compile(r'^\|\s*`/([a-z][a-z0-9-]*)`\s*\|')
-INSTALL = re.compile(r'npx skills add \S+ (?:--global )?--skill ([a-z0-9-]+)((?: \\\n +[a-z0-9-]+)*)')
-WORKS_HEADING = '## Works great with'
+# The skill and each companion sit on a line of their own, except for a skill without companions.
+INSTALL = re.compile(r'npx skills add \S+ (?:--global )?--skill(?: \\\n +| )([a-z0-9-]+)((?: \\\n +[a-z0-9-]+)*)')
+WORKS_HEADING = '## Optional companion skills'
 WORKS_ITEM = re.compile(r'^- \[`/([a-z][a-z0-9-]*)`\]', re.M)
 
 
@@ -133,7 +134,7 @@ class SkillReferences(unittest.TestCase):
                              '%s: README install command and Dependency check table disagree'
                              % skill)
             self.assertEqual(works_with(text), listed,
-                             '%s: README "Works great with" list and Dependency check table '
+                             '%s: README "Optional companion skills" list and Dependency check table '
                              'disagree' % skill)
 
 

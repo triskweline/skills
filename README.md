@@ -97,8 +97,8 @@ SKILLS_DIR=~/.codex/skills bin/link-all.sh
    ```
 
 3. Write the instructions below the frontmatter.
-4. Add `skills/<name>/README.md` with a short overview, how to use it and how to install it,
-   and an entry for the skill in this README's list.
+4. Add `skills/<name>/README.md`, and an entry for the skill in this README's list, as
+   "Each skill has a README" in [`AGENTS.md`](AGENTS.md) describes.
 5. Give it plaques, as [`artwork/README.md`](artwork/README.md) describes.
 6. Run `bin/link-all.sh` to link it into `~/.claude/skills`.
 

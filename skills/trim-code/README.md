@@ -16,16 +16,17 @@ what's left to decide, and reply with codes like `apply R9` or `undo R3`.
 ## Install
 
 ```bash
-npx skills add triskweline/skills --global --skill trim-code \
+npx skills add triskweline/skills --global --skill \
+  trim-code \
   code-like-me
 ```
 
 Drop `--global` to install into the current project instead of your user account. The
 other skills in the command are optional companions, see below.
 
-## Works great with
+## Optional companion skills
 
 - [`/code-like-me`](../code-like-me): decides which simplifications to apply by the maintainer's taste in code; replace it with your own taste, or leave it out.
 
-Each is optional. Without one, the agent uses a skill of yours that fills the same role,
-your own agent instructions (like an `AGENTS.md`), or its own judgement.
+Without one, the agent uses a skill of yours that fills the same role, your own agent
+instructions (like an `AGENTS.md`), or its own judgement.

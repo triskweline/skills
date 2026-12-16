@@ -14,7 +14,8 @@ anything you still need to decide.
 ## Install
 
 ```bash
-npx skills add triskweline/skills --global --skill build-alone \
+npx skills add triskweline/skills --global --skill \
+  build-alone \
   agree-on-everything \
   challenge-requirements \
   work-in-branch \
@@ -27,7 +28,7 @@ npx skills add triskweline/skills --global --skill build-alone \
 Drop `--global` to install into the current project instead of your user account. The
 other skills in the command are optional companions, see below.
 
-## Works great with
+## Optional companion skills
 
 - [`/agree-on-everything`](../agree-on-everything): settles every open question with you before the autonomous run starts.
 - [`/challenge-requirements`](../challenge-requirements): questions requirement details that cost far more than they give, while you are still there.
@@ -37,5 +38,5 @@ other skills in the command are optional companions, see below.
 - [`/pass-all-checks`](../pass-all-checks): runs every test and linter at the end and fixes the failures.
 - [`/self-review`](../self-review): has a fresh sub-agent review the change, and folds in what's valid.
 
-Each is optional. Without one, the agent uses a skill of yours that fills the same role,
-your own agent instructions (like an `AGENTS.md`), or its own judgement.
+Without one, the agent uses a skill of yours that fills the same role, your own agent
+instructions (like an `AGENTS.md`), or its own judgement.

@@ -13,16 +13,17 @@ remaining decisions one at a time.
 ## Install
 
 ```bash
-npx skills add triskweline/skills --global --skill pick-battles \
+npx skills add triskweline/skills --global --skill \
+  pick-battles \
   slow-down
 ```
 
 Drop `--global` to install into the current project instead of your user account. The
 other skills in the command are optional companions, see below.
 
-## Works great with
+## Optional companion skills
 
 - [`/slow-down`](../slow-down): goes through the items you kept one at a time.
 
-Each is optional. Without one, the agent uses a skill of yours that fills the same role,
-your own agent instructions (like an `AGENTS.md`), or its own judgement.
+Without one, the agent uses a skill of yours that fills the same role, your own agent
+instructions (like an `AGENTS.md`), or its own judgement.

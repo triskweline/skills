@@ -13,7 +13,8 @@ with no open questions, e.g. as input for `/build-alone`.
 ## Install
 
 ```bash
-npx skills add triskweline/skills --global --skill agree-on-everything \
+npx skills add triskweline/skills --global --skill \
+  agree-on-everything \
   challenge-requirements \
   pick-battles \
   code-like-me
@@ -22,11 +23,11 @@ npx skills add triskweline/skills --global --skill agree-on-everything \
 Drop `--global` to install into the current project instead of your user account. The
 other skills in the command are optional companions, see below.
 
-## Works great with
+## Optional companion skills
 
 - [`/challenge-requirements`](../challenge-requirements): finds the requirement details that cost far more than they give, and puts them first.
 - [`/pick-battles`](../pick-battles): cuts a long list of decisions down to the ones that most need you, if you ask.
 - [`/code-like-me`](../code-like-me): makes its recommendations on code design follow the maintainer's taste; replace it with your own taste, or leave it out.
 
-Each is optional. Without one, the agent uses a skill of yours that fills the same role,
-your own agent instructions (like an `AGENTS.md`), or its own judgement.
+Without one, the agent uses a skill of yours that fills the same role, your own agent
+instructions (like an `AGENTS.md`), or its own judgement.
