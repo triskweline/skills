@@ -27,7 +27,6 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 | Skill | Role in this skill |
 | --- | --- |
-| `/agree-on-everything` | Recommended to the human as the alignment pass that follows this exploration. |
 | `/code-like-me` | Supplies the human's principles for code design, for judging candidates and leaning, not for generating them. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 
 ## Your mission
@@ -40,7 +39,7 @@ You will help the human by generating, comparing and discussing different soluti
 
 Solutions are also called "candidates" below.
 
-This is not an alignment for implementation details, which is much better handled by dedicated skills like `/agree-on-everything`.
+This is not an alignment for implementation details, which a separate alignment session handles better.
 Instead you need to get the human oriented, so they can make informed decisions in a later, separate alignment session.
 
 It's accepted (and expected) that an exploration ends while there are still open questions.
@@ -504,12 +503,10 @@ You can recommend this action when you believe the human has decided on one or t
 
 ## Hand-off and good-bye
 
-If no candidate is `kept`, there is no result. Say so in one line and stop. Don't print a result set, don't recommend alignment, don't ask about a hand-off file.
+If no candidate is `kept`, there is no result. Say so in one line and stop. Don't print a result set, don't ask about a hand-off file.
 
 Otherwise, print an overview of the result set: the primary candidate, the fallbacks, and the `killed` candidates, each group clearly labeled.
 `merged` candidates are not part of the result set. Whatever they had to offer has survived in a `kept` candidate.
-Recommend that the human now makes an alignment pass to align on every detail required for an implementation plan.
-Name the alignment skills available to you in your recommendation, e.g. `/agree-on-everything` or `/grill-me`.
 
 Then ask the human explicitly whether they want a hand-off file, and wait for the answer. Never write one unasked.
 Say that the file is useful when they want to attach the exploration to a story or issue, or when they plan to continue alignment in another agent session.

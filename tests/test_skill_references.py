@@ -29,7 +29,7 @@ SKILLS_DIR = os.path.join(ROOT, 'skills')
 
 # Skills that are mentioned as a contrast or an example but do not live in this
 # repo. They get no table row.
-ALLOWLIST = {'code-review', 'grill-me'}
+ALLOWLIST = {'code-review'}
 
 # Only backticked slash names count. A bare /[a-z-]+ would match paths and HTML.
 REFERENCE = re.compile(r'`/([a-z][a-z0-9-]*)`')
