@@ -35,10 +35,10 @@
 ## D td width
 
 <table>
-<tr><th width="260">Skill</th><th>What it does</th></tr>
-<tr><td width="260"><a href="skills/explore-solutions"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35"></a></td><td>Compares genuinely different approaches to a requirement before anything is planned.</td></tr>
-<tr><td width="260"><a href="skills/challenge-requirements"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35"></a></td><td>Pushes back on requirement details that cost far more in code than they give.</td></tr>
-<tr><td width="260"><a href="skills/agree-on-everything"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35"></a></td><td>Settles every decision a plan needs, so an agent can carry it out without further questions.</td></tr>
+<tr><th width="262">Skill</th><th>What it does</th></tr>
+<tr><td width="262"><a href="skills/explore-solutions"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35"></a></td><td>Compares genuinely different approaches to a requirement before anything is planned.</td></tr>
+<tr><td width="262"><a href="skills/challenge-requirements"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35"></a></td><td>Pushes back on requirement details that cost far more in code than they give.</td></tr>
+<tr><td width="262"><a href="skills/agree-on-everything"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35"></a></td><td>Settles every decision a plan needs, so an agent can carry it out without further questions.</td></tr>
 </table>
 
 ## E td nowrap
@@ -53,8 +53,8 @@
 ## G td width plus img width
 
 <table>
-<tr><th width="260">Skill</th><th>What it does</th></tr>
-<tr><td width="260"><a href="skills/explore-solutions"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" width="234" height="35"></a></td><td>Compares genuinely different approaches to a requirement before anything is planned.</td></tr>
-<tr><td width="260"><a href="skills/challenge-requirements"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" width="234" height="35"></a></td><td>Pushes back on requirement details that cost far more in code than they give.</td></tr>
-<tr><td width="260"><a href="skills/agree-on-everything"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" width="234" height="35"></a></td><td>Settles every decision a plan needs, so an agent can carry it out without further questions.</td></tr>
+<tr><th width="262">Skill</th><th>What it does</th></tr>
+<tr><td width="262"><a href="skills/explore-solutions"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" width="234" height="35"></a></td><td>Compares genuinely different approaches to a requirement before anything is planned.</td></tr>
+<tr><td width="262"><a href="skills/challenge-requirements"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" width="234" height="35"></a></td><td>Pushes back on requirement details that cost far more in code than they give.</td></tr>
+<tr><td width="262"><a href="skills/agree-on-everything"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" width="234" height="35"></a></td><td>Settles every decision a plan needs, so an agent can carry it out without further questions.</td></tr>
 </table>
