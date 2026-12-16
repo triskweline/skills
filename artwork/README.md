@@ -52,8 +52,10 @@ plaques at their display size: the small art should read at a glance.
 ## Adding a skill
 
 1. Write its `README.md` with a plain heading, `# /<skill>`, and its entry in the root
-   README, as for any skill (see `AGENTS.md`). The entry starts its line with a plain link,
-   `[/<skill>](skills/<skill>)<br>`, and the description follows on the next line.
+   README, as for any skill (see `AGENTS.md`). The entry is a line with only a plain link,
+   `[/<skill>](skills/<skill>)`, then a line with the description, ending in
+   `<br clear="left">`. On GitHub the plaque floats left with the description beside it,
+   and the `<br>` starts the next entry below the plaque.
 2. Get the art (see [Art](#art)).
 3. Render and integrate the skill. `integrate.py` replaces the heading and the entry's link
    text with the plaques.

@@ -19,9 +19,9 @@ REPO = TOOLKIT.parents[1]
 SIZES = {"index": (468, 70), "heading": (936, 488)}
 
 
-def image_tag(path, skill, variant):
+def image_tag(path, skill, variant, extra=""):
     display_height = SIZES[variant][1] // 2
-    return f'<img src="{path}" alt="/{skill}" height="{display_height}">'
+    return f'<img src="{path}" alt="/{skill}" height="{display_height}"{extra}>'
 
 
 def verify_asset(repo, skill, variant):
@@ -36,14 +36,21 @@ def verify_asset(repo, skill, variant):
 
 def index_row(text, skill):
     slug = re.escape(skill)
-    # A skill's entry starts a line with a link to its folder; its description follows.
-    pattern = re.compile(rf"^\[[^\]\n]*\]\((skills/{slug}(?:/README\.md|/)?)\)", re.MULTILINE)
+    # A skill's entry is a line with only a link to its folder, then its description, which
+    # ends the float with <br clear="left"> so the next plaque starts on its own line.
+    pattern = re.compile(
+        rf"^\[[^\]\n]*\]\((skills/{slug}(?:/README\.md|/)?)\)\n[^\n]+<br clear=\"left\">$",
+        re.MULTILINE,
+    )
     matches = list(pattern.finditer(text))
     if len(matches) != 1:
-        raise ValueError(f"README.md: expected one line starting with a link to skills/{skill}")
-    match = matches[0]
-    asset = image_tag(f"artwork/plaques/{skill}/index.png", skill, "index")
-    return text[:match.start()] + f"[{asset}]({match[1]})" + text[match.end():]
+        raise ValueError(
+            f"README.md: expected one entry for {skill}: a line with only a link to skills/{skill}, "
+            'then a line with its description ending in <br clear="left">'
+        )
+    link_end = text.index(")", text.index(f"]({matches[0][1]}", matches[0].start())) + 1
+    asset = image_tag(f"artwork/plaques/{skill}/index.png", skill, "index", ' align="left"')
+    return text[:matches[0].start()] + f"[{asset}]({matches[0][1]})" + text[link_end:]
 
 
 def heading(text, skill):

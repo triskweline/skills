@@ -182,7 +182,7 @@ README when you add a skill, with a plain `# /<name>` heading until its plaque e
 The skill is also listed in two places:
 
 - **This repo's README:** one entry in a skill list: its small plaque linked to its folder,
-  then a line with a short description. Skills are grouped by purpose: building
+  with a short description beside it. Skills are grouped by purpose: building
   software (in the order they are used), talking with the agent, and writing agent
   instructions.
 - **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as
