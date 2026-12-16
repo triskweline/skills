@@ -182,13 +182,13 @@ README when you add a skill.
 The skill is also listed in two places:
 
 - **This repo's README:** one row in a skill table, with its emoji and its name linked to
-  its `README.md`, then a short description. Skills are grouped by purpose: building
+  its folder, then a short description. Skills are grouped by purpose: building
   software (in the order they are used), talking with the agent, and writing agent
   instructions.
 - **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as
   `../makandra-skills`): one row in its skills table, owner `@henning.koch`, the name linked
-  to the skill's `README.md` on GitHub. The skill's files stay in this repo only. The rows
-  are the maintainer's own, so changes go straight to `main` there.
+  to the skill's folder on GitHub (`…/tree/main/skills/<name>`). The skill's files stay in
+  this repo only. The rows are the maintainer's own, so changes go straight to `main` there.
 
 After you add, remove or rename a skill, or make a major edit to it, check all three and
 update what no longer fits: its `README.md`, its row here, and its row in the shared repo.

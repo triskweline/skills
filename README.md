@@ -10,16 +10,16 @@ them: each hands off to the next, and every one also works on its own.
 
 | Skill | What it does |
 | --- | --- |
-| 🧭 [`/explore-solutions`](skills/explore-solutions/README.md) | Compares genuinely different approaches to a requirement before anything is planned. |
-| 🥊 [`/challenge-requirements`](skills/challenge-requirements/README.md) | Pushes back on requirement details that cost far more in code than they give. |
-| 🤝 [`/agree-on-everything`](skills/agree-on-everything/README.md) | Settles every decision a plan needs, so an agent can carry it out without further questions. |
-| 🏗️ [`/build-alone`](skills/build-alone/README.md) | Carries requirements to a tested, self-reviewed implementation on its own. |
-| 🌿 [`/work-in-branch`](skills/work-in-branch/README.md) | Makes sure work lands on a feature branch instead of `main`. |
-| 🧑‍💻 [`/code-like-me`](skills/code-like-me/README.md) | The maintainer's taste in how code is built, weighed with judgement. |
-| ✂️ [`/trim-code`](skills/trim-code/README.md) | Makes a working change simpler, above all by getting duplicated concepts back to one truth. |
-| ✅ [`/pass-all-checks`](skills/pass-all-checks/README.md) | Runs every test and linter the project has, and fixes the failures. |
-| 🔍 [`/self-review`](skills/self-review/README.md) | Has a fresh sub-agent review the agent's work, and folds in what's valid. |
-| 🗺️ [`/diff-tour`](skills/diff-tour/README.md) | Walks you through a change you must review, as a guided tour with a mark on every hunk. |
+| 🧭 [`/explore-solutions`](skills/explore-solutions) | Compares genuinely different approaches to a requirement before anything is planned. |
+| 🥊 [`/challenge-requirements`](skills/challenge-requirements) | Pushes back on requirement details that cost far more in code than they give. |
+| 🤝 [`/agree-on-everything`](skills/agree-on-everything) | Settles every decision a plan needs, so an agent can carry it out without further questions. |
+| 🏗️ [`/build-alone`](skills/build-alone) | Carries requirements to a tested, self-reviewed implementation on its own. |
+| 🌿 [`/work-in-branch`](skills/work-in-branch) | Makes sure work lands on a feature branch instead of `main`. |
+| 🧑‍💻 [`/code-like-me`](skills/code-like-me) | The maintainer's taste in how code is built, weighed with judgement. |
+| ✂️ [`/trim-code`](skills/trim-code) | Makes a working change simpler, above all by getting duplicated concepts back to one truth. |
+| ✅ [`/pass-all-checks`](skills/pass-all-checks) | Runs every test and linter the project has, and fixes the failures. |
+| 🔍 [`/self-review`](skills/self-review) | Has a fresh sub-agent review the agent's work, and folds in what's valid. |
+| 🗺️ [`/diff-tour`](skills/diff-tour) | Walks you through a change you must review, as a guided tour with a mark on every hunk. |
 
 ## Talking with the agent
 
@@ -27,10 +27,10 @@ For when a conversation needs a different pace, a plainer explanation or a secon
 
 | Skill | What it does |
 | --- | --- |
-| 🐢 [`/slow-down`](skills/slow-down/README.md) | Goes through many open questions one at a time, each with options and a recommendation. |
-| ⚔️ [`/pick-battles`](skills/pick-battles/README.md) | Cuts a long list of open questions down to the few that most need you. |
-| 😵‍💫 [`/wat`](skills/wat/README.md) | Explains the agent's last message again, plainly, when it lost you. |
-| 🏛️ [`/small-council`](skills/small-council/README.md) | Gets two independent sub-agent opinions on a question, and reconciles them. |
+| 🐢 [`/slow-down`](skills/slow-down) | Goes through many open questions one at a time, each with options and a recommendation. |
+| ⚔️ [`/pick-battles`](skills/pick-battles) | Cuts a long list of open questions down to the few that most need you. |
+| 😵‍💫 [`/wat`](skills/wat) | Explains the agent's last message again, plainly, when it lost you. |
+| 🏛️ [`/small-council`](skills/small-council) | Gets two independent sub-agent opinions on a question, and reconciles them. |
 
 ## Writing agent instructions
 
@@ -38,7 +38,7 @@ For skills, `AGENTS.md` and similar files that steer agents.
 
 | Skill | What it does |
 | --- | --- |
-| 🧹 [`/skill-hygiene`](skills/skill-hygiene/README.md) | Keeps skills and agent instructions coherent and lean as they grow. |
+| 🧹 [`/skill-hygiene`](skills/skill-hygiene) | Keeps skills and agent instructions coherent and lean as they grow. |
 
 Each skill's page says what it does, how to use it and how to install it. You can install a
 skill without the skills it uses. It will then tell you in one line what is missing and what
