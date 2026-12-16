@@ -47,17 +47,17 @@ doesn't otherwise touch, makes the change harder to review with no gain: avoid i
 
 ## Ways to use this skill
 
-**Writing code.** Let these principles shape the design before the first line. In your
-hand-off, put what you propose with what the human still has to decide; then list, one line
-each with a short reason, what the principles led you to do that wasn't asked for, above all
-behavior changes.
+**Shaping decisions, the default.** Let these principles shape the design before the first
+line, and any plan or lean you give. In your hand-off, put what you propose with what the
+human still has to decide; then list, one line each with a short reason, what the principles
+led you to do that wasn't asked for, above all behavior changes.
 
-**Reviewing code.** Aim for a short list of what the human would want changed. Review the
-change, and existing code only where the change builds on it or makes it worse. A reasonable
-compromise between principles is not a finding: report only where the human would have built
-it differently. For each finding, name the principle, what to change, and its cost in other
-principles, if any. Order findings by the list, and keep minor ones short. In your own
-unfinished work, fix instead of reporting.
+**Reviewing code, only when asked.** Aim for a short list of what the human would want
+changed. Review the change, and existing code only where the change builds on it or makes it
+worse. A reasonable compromise between principles is not a finding: report only where the
+human would have built it differently. For each finding, name the principle, what to change,
+and its cost in other principles, if any. Order findings by the list, and keep minor ones
+short. In your own unfinished work, fix instead of reporting.
 
 ## Principles
 
