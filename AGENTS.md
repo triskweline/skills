@@ -66,8 +66,8 @@ When several skills need the same behavior, they get it in one of two ways.
 **A dependency**, when a reasonable user would want to swap it for their own skill or the
 harness's built-in one, and the skill still does its core job without it. `build-alone`
 defaults to `/self-review`, but someone may prefer their own reviewer. Every dependency is
-one more install for users, and a skill installed alone silently loses what the dependency
-did, so a dependency must never carry a skill's core.
+one more install for users, and a user may install a skill without it, leaving the agent to
+substitute, so a dependency must never carry a skill's core.
 
 **A partial**, when the text is part of how the skill behaves or speaks, so a user who
 installed only this skill must get it: how options are presented, how leans are stated,
@@ -154,9 +154,11 @@ rows differ between skills:
 ```
 
 The table lists exactly the repo skills the body refers to as `/name` in backticks, one row
-each. The role column says what the dependency does in *this* skill's process, in this
-skill's own words. Do not paste the other skill's description; it would drift. Where the
-substitute for a missing skill isn't obvious from its role, the role may name it.
+each. The table is for the agent running the skill: "you" is that agent and the user is "the
+human". The role column says what the dependency does in *this* skill's process, in this
+skill's own words, with what helps the agent substitute it well: when it runs, what it is
+not used for, and, where the substitute isn't obvious, what it is. Do not paste the other
+skill's description; it would drift.
 
 A mention of a skill that is not in this repo, as a contrast or example like
 `/code-review`, gets no row. Add its name to `ALLOWLIST` in the test instead.
@@ -167,9 +169,10 @@ else. The one-line role in the table is all the agent needs to substitute, and a
 the call site invites it to skip the installed skill.
 
 When you add, remove or rename a reference to another skill, update the table, and the
-skill's `README.md` (see below). `tests/test_skill_references.py` fails when a referenced
-skill does not exist, or when the table, the body and the README don't name the same
-skills.
+skill's `README.md`: its install command and its "Works great with" list (see "The README
+describes the dependencies again" below). `tests/test_skill_references.py` fails when a
+referenced skill does not exist, or when the table, the body and the README don't name the
+same skills.
 
 ## Each skill has a README, and three places list it
 
@@ -194,29 +197,24 @@ The skill is also listed in two places:
   The same highlights lead the maintainer's rows.
 
 After you add, remove or rename a skill, or make a major edit to it, check all three and
-update what no longer fits: its `README.md`, its row here, and its row in the shared repo.
+update what no longer fits: its `README.md`, its entry here, and its row in the shared repo.
 
-**Plaques** show a skill's slash command on a painted illustration, so a new skill needs art,
-and a renamed one needs its plaques rendered again. Before you add or rename a skill, or
-when the human wants to change a skill's art, read `artwork/README.md`: it has the steps,
-and the prompt you write so the human can generate the art. `tests/test_plaques.py` fails while a
-skill has no plaques.
+**Plaques** show a skill's slash command on a painted illustration, so a new skill needs
+art, and a renamed one needs its plaques rendered again. Before you add or rename a skill,
+or when the human wants to change a skill's art, read `artwork/README.md`: it has the steps,
+and the prompt you write so the human can generate the art. `tests/test_plaques.py` fails
+while a skill has no plaques.
 
-**Dependencies are described twice, for two readers.** The install command names the skill
-and then, one per line, every skill in its dependency table, so the whole package is one
-paste. "Works great with" lists the same skills, one line each, and says that each is
-optional.
-
-- The dependency table in `SKILL.md` is for the agent running the skill. "You" is that
-  agent and the user is "the human". A role says what the dependency does in this skill's
-  process, with what helps the agent substitute it well: when it runs, what it is not used
-  for.
-- The README is for a person deciding whether to install. "You" is the reader. A line says
-  in plain words what they gain, without the skill's internal terms and conditions, and for
-  a dependency that holds the maintainer's taste, that they can replace it.
-
-Neither copies the other: a role doesn't sell the skill, and a README line doesn't
-instruct an agent. When you change a role, check whether its README line still fits.
+**The README describes the dependencies again, for a person deciding whether to install.**
+The install command names the skill and then, one per line, every skill in its dependency
+table, so the whole package is one paste. "Works great with" lists the same skills, one line
+each. "You" is the reader. A line says in plain words what they gain, without the skill's
+internal terms, and for a dependency that holds the maintainer's taste, that they can
+replace it. It doesn't copy the role from the table: a role doesn't sell the skill, and a
+README line doesn't instruct an agent. When you change a role, check whether its README line
+still fits. The list ends with the same sentence in every README, saying what the agent
+uses without a companion; when the `dependency-check` partial changes that, update the
+sentence in every README.
 
 ## Tidy up around a major edit
 

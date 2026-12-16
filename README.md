@@ -5,9 +5,9 @@ A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-c
 ## Building software
 
 A comprehensive set of skills to move software requirements from idea to deployment, with
-strong human direction but minimal context switches. Each hands off to the next step, and
-every one also works on its own. The highlights come first, the rest follow in the order
-you'd use them.
+strong human direction but minimal context switches. Each covers one step, and every one
+also works on its own. The highlights come first, the rest follow in the order you'd use
+them.
 
 [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35" align="left">](skills/agree-on-everything)
 Settles every decision a plan needs, so an agent can carry it out without further questions.<br clear="left">
@@ -63,8 +63,8 @@ For skills, `AGENTS.md` and similar files that steer agents.
 Keeps skills and agent instructions coherent and lean as they grow.<br clear="left">
 
 Each skill's page says what it does, how to use it and how to install it. Its install
-command brings along the other skills it works with. Each of them is optional, and the page
-says what it adds.
+command brings along its companions, the other skills it works with. Each is optional, and
+the page says what each adds.
 
 ## Development
 
