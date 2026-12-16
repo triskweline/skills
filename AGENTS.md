@@ -182,13 +182,15 @@ README when you add a skill, with a plain `# /<name>` heading until its plaque e
 The skill is also listed in two places:
 
 - **This repo's README:** one entry in a skill list: its small plaque linked to its folder,
-  with a short description beside it. Skills are grouped by purpose: building
-  software (in the order they are used), talking with the agent, and writing agent
-  instructions.
+  with a short description beside it. Skills are grouped by purpose: building software,
+  talking with the agent, and writing agent instructions. Building software
+  starts with the human's highlights, `agree-on-everything`, `code-like-me`, `build-alone`,
+  `trim-code` and `diff-tour`, and lists the rest in the order they are used.
 - **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as
   `../makandra-skills`): one row in its skills table, owner `@henning.koch`, the name linked
   to the skill's folder on GitHub (`…/tree/main/skills/<name>`). The skill's files stay in
   this repo only. The rows are the maintainer's own, so changes go straight to `main` there.
+  The same highlights lead the maintainer's rows.
 
 After you add, remove or rename a skill, or make a major edit to it, check all three and
 update what no longer fits: its `README.md`, its row here, and its row in the shared repo.
