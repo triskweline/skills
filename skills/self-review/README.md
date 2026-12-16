@@ -1,4 +1,4 @@
-# 🔍 self-review
+# <img src="../../artwork/plaques/self-review/heading.png" alt="/self-review" height="244">
 
 Gets an independent second opinion on code the agent just wrote: a fresh sub-agent reviews
 it against the requirements for correctness, simplicity, regressions and missing tests, and

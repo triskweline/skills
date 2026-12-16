@@ -1,4 +1,4 @@
-# 🧭 explore-solutions
+# <img src="../../artwork/plaques/explore-solutions/heading.png" alt="/explore-solutions" height="244">
 
 Explores the solution space for a requirement before any planning: it looks at what the
 codebase already has, generates genuinely different approaches, and compares their

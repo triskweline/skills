@@ -1,4 +1,4 @@
-# ✅ pass-all-checks
+# <img src="../../artwork/plaques/pass-all-checks/heading.png" alt="/pass-all-checks" height="244">
 
 Confirms a change hasn't broken anything by running every check the project has. It finds
 all test runners and linters from the CI config and docs, so none is forgotten, runs them by

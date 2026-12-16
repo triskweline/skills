@@ -173,16 +173,16 @@ table and its body disagree. The README is not checked; keep it in step by hand.
 
 ## Each skill has a README, and three places list it
 
-Every skill under `skills/` has a `README.md` in its folder: a heading with its emoji and
-name, a short overview of what it does, "How to use" (when to call it, what to say, what you
+Every skill under `skills/` has a `README.md` in its folder: a heading that shows its large
+plaque, a short overview of what it does, "How to use" (when to call it, what to say, what you
 get back), and "Install" with the `npx skills add` command. Keep it short and abstract: it
 says what the skill is for, it doesn't retell the skill's steps or rules. Copy an existing
-README when you add a skill.
+README when you add a skill, with a plain `# /<name>` heading until its plaque exists.
 
 The skill is also listed in two places:
 
-- **This repo's README:** one row in a skill table, with its emoji and its name linked to
-  its folder, then a short description. Skills are grouped by purpose: building
+- **This repo's README:** one entry in a skill list: its small plaque linked to its folder,
+  with a short description beside it. Skills are grouped by purpose: building
   software (in the order they are used), talking with the agent, and writing agent
   instructions.
 - **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as
@@ -192,6 +192,12 @@ The skill is also listed in two places:
 
 After you add, remove or rename a skill, or make a major edit to it, check all three and
 update what no longer fits: its `README.md`, its row here, and its row in the shared repo.
+
+**Plaques** show a skill's slash command on a painted illustration, so a new skill needs art,
+and a renamed one needs its plaques rendered again. Before you add or rename a skill, or
+when the human wants to change a skill's art, read `artwork/README.md`: it has the steps,
+and the prompt you write so the human can generate the art. `tests/test_plaques.py` fails while a
+skill has no plaques.
 
 The install command names the skill first and then, one per line, the skills it depends on,
 so that installing them together is one paste. As a rule every skill in the dependency table

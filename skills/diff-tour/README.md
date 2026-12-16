@@ -1,4 +1,4 @@
-# 🗺️ diff-tour
+# <img src="../../artwork/plaques/diff-tour/heading.png" alt="/diff-tour" height="244">
 
 Walks you through a change you didn't write but must review and take responsibility for. It
 produces an HTML report that narrates the diff as a tour: chapters in a reading order that

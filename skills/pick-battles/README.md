@@ -1,4 +1,4 @@
-# ⚔️ pick-battles
+# <img src="../../artwork/plaques/pick-battles/heading.png" alt="/pick-battles" height="244">
 
 Cuts a long list of open questions and decisions down to the few where your input improves
 the work the most. It says how the agent will handle the rest on its own, and leaves alone

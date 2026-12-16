@@ -1,4 +1,4 @@
-# ✂️ trim-code
+# <img src="../../artwork/plaques/trim-code/heading.png" alt="/trim-code" height="244">
 
 Makes a working change simpler, with fewer concepts for a reader to understand. Above all, it
 finds what the change builds a second time next to existing code, and gets it back to one

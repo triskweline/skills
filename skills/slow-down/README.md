@@ -1,4 +1,4 @@
-# 🐢 slow-down
+# <img src="../../artwork/plaques/slow-down/heading.png" alt="/slow-down" height="244">
 
 Slows down a conversation where the agent raised more questions or findings than you can
 take in at once. It goes through them one at a time, each explained in plain language with

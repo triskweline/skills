@@ -8,37 +8,58 @@ A comprehensive set of skills to move software requirements from idea to deploym
 strong human direction but minimal context switches. They're listed in the order you'd use
 them: each hands off to the next, and every one also works on its own.
 
-| Skill | What it does |
-| --- | --- |
-| 🧭 [`/explore-solutions`](skills/explore-solutions) | Compares genuinely different approaches to a requirement before anything is planned. |
-| 🥊 [`/challenge-requirements`](skills/challenge-requirements) | Pushes back on requirement details that cost far more in code than they give. |
-| 🤝 [`/agree-on-everything`](skills/agree-on-everything) | Settles every decision a plan needs, so an agent can carry it out without further questions. |
-| 🏗️ [`/build-alone`](skills/build-alone) | Carries requirements to a tested, self-reviewed implementation on its own. |
-| 🌿 [`/work-in-branch`](skills/work-in-branch) | Makes sure work lands on a feature branch instead of `main`. |
-| 🧑‍💻 [`/code-like-me`](skills/code-like-me) | The maintainer's taste in how code is built, weighed with judgement. |
-| ✂️ [`/trim-code`](skills/trim-code) | Makes a working change simpler, above all by getting duplicated concepts back to one truth. |
-| ✅ [`/pass-all-checks`](skills/pass-all-checks) | Runs every test and linter the project has, and fixes the failures. |
-| 🔍 [`/self-review`](skills/self-review) | Has a fresh sub-agent review the agent's work, and folds in what's valid. |
-| 🗺️ [`/diff-tour`](skills/diff-tour) | Walks you through a change you must review, as a guided tour with a mark on every hunk. |
+[<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35" align="left">](skills/explore-solutions)
+Compares genuinely different approaches to a requirement before anything is planned.<br clear="left">
+
+[<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left">](skills/challenge-requirements)
+Pushes back on requirement details that cost far more in code than they give.<br clear="left">
+
+[<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35" align="left">](skills/agree-on-everything)
+Settles every decision a plan needs, so an agent can carry it out without further questions.<br clear="left">
+
+[<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35" align="left">](skills/build-alone)
+Carries requirements to a tested, self-reviewed implementation on its own.<br clear="left">
+
+[<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35" align="left">](skills/work-in-branch)
+Makes sure work lands on a feature branch instead of `main`.<br clear="left">
+
+[<img src="artwork/plaques/code-like-me/index.png" alt="/code-like-me" height="35" align="left">](skills/code-like-me)
+The maintainer's taste in how code is built, weighed with judgement.<br clear="left">
+
+[<img src="artwork/plaques/trim-code/index.png" alt="/trim-code" height="35" align="left">](skills/trim-code)
+Makes a working change simpler, above all by getting duplicated concepts back to one truth.<br clear="left">
+
+[<img src="artwork/plaques/pass-all-checks/index.png" alt="/pass-all-checks" height="35" align="left">](skills/pass-all-checks)
+Runs every test and linter the project has, and fixes the failures.<br clear="left">
+
+[<img src="artwork/plaques/self-review/index.png" alt="/self-review" height="35" align="left">](skills/self-review)
+Has a fresh sub-agent review the agent's work, and folds in what's valid.<br clear="left">
+
+[<img src="artwork/plaques/diff-tour/index.png" alt="/diff-tour" height="35" align="left">](skills/diff-tour)
+Walks you through a change you must review, as a guided tour with a mark on every hunk.<br clear="left">
 
 ## Talking with the agent
 
 For when a conversation needs a different pace, a plainer explanation or a second opinion.
 
-| Skill | What it does |
-| --- | --- |
-| 🐢 [`/slow-down`](skills/slow-down) | Goes through many open questions one at a time, each with options and a recommendation. |
-| ⚔️ [`/pick-battles`](skills/pick-battles) | Cuts a long list of open questions down to the few that most need you. |
-| 😵‍💫 [`/wat`](skills/wat) | Explains the agent's last message again, plainly, when it lost you. |
-| 🏛️ [`/small-council`](skills/small-council) | Gets two independent sub-agent opinions on a question, and reconciles them. |
+[<img src="artwork/plaques/slow-down/index.png" alt="/slow-down" height="35" align="left">](skills/slow-down)
+Goes through many open questions one at a time, each with options and a recommendation.<br clear="left">
+
+[<img src="artwork/plaques/pick-battles/index.png" alt="/pick-battles" height="35" align="left">](skills/pick-battles)
+Cuts a long list of open questions down to the few that most need you.<br clear="left">
+
+[<img src="artwork/plaques/wat/index.png" alt="/wat" height="35" align="left">](skills/wat)
+Explains the agent's last message again, plainly, when it lost you.<br clear="left">
+
+[<img src="artwork/plaques/small-council/index.png" alt="/small-council" height="35" align="left">](skills/small-council)
+Gets two independent sub-agent opinions on a question, and reconciles them.<br clear="left">
 
 ## Writing agent instructions
 
 For skills, `AGENTS.md` and similar files that steer agents.
 
-| Skill | What it does |
-| --- | --- |
-| 🧹 [`/skill-hygiene`](skills/skill-hygiene) | Keeps skills and agent instructions coherent and lean as they grow. |
+[<img src="artwork/plaques/skill-hygiene/index.png" alt="/skill-hygiene" height="35" align="left">](skills/skill-hygiene)
+Keeps skills and agent instructions coherent and lean as they grow.<br clear="left">
 
 Each skill's page says what it does, how to use it and how to install it. You can install a
 skill without the skills it uses. It will then tell you in one line what is missing and what
@@ -64,7 +85,6 @@ To link into a different directory:
 SKILLS_DIR=~/.codex/skills bin/link-all.sh
 ```
 
-
 ### Adding a new skill
 
 1. Create `skills/<name>/SKILL.md`.
@@ -79,8 +99,9 @@ SKILLS_DIR=~/.codex/skills bin/link-all.sh
 
 3. Write the instructions below the frontmatter.
 4. Add `skills/<name>/README.md` with a short overview, how to use it and how to install it,
-   and a row for the skill in this README's table.
-5. Run `bin/link-all.sh` to link it into `~/.claude/skills`.
+   and an entry for the skill in this README's list.
+5. Give it plaques, as [`artwork/README.md`](artwork/README.md) describes.
+6. Run `bin/link-all.sh` to link it into `~/.claude/skills`.
 
 ## License
 

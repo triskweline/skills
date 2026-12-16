@@ -1,4 +1,4 @@
-# 😵‍💫 wat
+# <img src="../../artwork/plaques/wat/heading.png" alt="/wat" height="244">
 
 Explains the agent's last point again when it lost you: too dense, too much jargon, or built
 on files and tool output you never saw. You get the same content in plain language, with the

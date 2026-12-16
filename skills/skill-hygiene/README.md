@@ -1,4 +1,4 @@
-# 🧹 skill-hygiene
+# <img src="../../artwork/plaques/skill-hygiene/heading.png" alt="/skill-hygiene" height="244">
 
 Keeps skills, `AGENTS.md` and similar instruction files coherent and lean as they grow
 through many edits: ideas stay in one place, rules state their purpose, terms stay

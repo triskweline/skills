@@ -1,4 +1,4 @@
-# 🏛️ small-council
+# <img src="../../artwork/plaques/small-council/heading.png" alt="/small-council" height="244">
 
 Gets two independent opinions on a question before you settle it: two fresh sub-agents, on
 different models where possible, weigh in, and the agent reconciles their views with its
