@@ -157,3 +157,19 @@ Makes sure work lands on a feature branch instead of `main`.<br clear="left">
 
 [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
 *Makes sure work lands on a feature branch instead of `main`.*
+
+## L8 float, picture swaps to art only on narrow screens (absolute srcset)
+
+<a href="skills/explore-solutions"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/triskweline/skills/readme-plaques/artwork/plaques/explore-solutions/index-art.png"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35" align="left"></picture></a>
+Compares genuinely different approaches to a requirement before anything is planned.<br clear="left">
+
+<a href="skills/challenge-requirements"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/triskweline/skills/readme-plaques/artwork/plaques/challenge-requirements/index-art.png"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left"></picture></a>
+Pushes back on requirement details that cost far more in code than they give.<br clear="left">
+
+## L9 same, relative srcset
+
+<a href="skills/explore-solutions"><picture><source media="(max-width: 600px)" srcset="artwork/plaques/explore-solutions/index-art.png"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35" align="left"></picture></a>
+Compares genuinely different approaches to a requirement before anything is planned.<br clear="left">
+
+<a href="skills/challenge-requirements"><picture><source media="(max-width: 600px)" srcset="artwork/plaques/challenge-requirements/index-art.png"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left"></picture></a>
+Pushes back on requirement details that cost far more in code than they give.<br clear="left">
