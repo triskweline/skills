@@ -19,25 +19,25 @@ more. It looks like this:
 
 ### Open decisions
 
-🟨🟨🟨🟨  **R12 · Expensive requirement:** "undo send" is 40% of the diff. *Lean: drop it, medium.*  
-🟨🟨⬛⬛  **R9 · Unused opportunity:** the delay report has its own check for late flights instead of using `Flight#late?`, and the two disagree on a delay of exactly 5 minutes. *Lean: leave it, strong: one rule would change the numbers in reports already sent to the airport authority.*
+🟡🟡🟡🟡  **R12 · Expensive requirement:** "undo send" is 40% of the diff. *Lean: drop it, medium.*  
+🟡🟡  **R9 · Unused opportunity:** the delay report has its own check for late flights instead of using `Flight#late?`, and the two disagree on a delay of exactly 5 minutes. *Lean: leave it, strong: one rule would change the numbers in reports already sent to the airport authority.*
 
 *Reply `apply R9` to follow a lean, `discuss R9` to talk one through, or `discuss` to go through all decisions one at a time.*
 
 ### Simplified, with trade-offs
 
-🟩⬛⬛⬛  **R3 · Cancelled flights get no delay notice.** They already get the cancellation mail. *Confidence: high.*  
-🟩⬛⬛⬛  **R7 · A flight without an airline raises an error instead of showing "–".** No such flight since 2019. *Confidence: medium.*
+🟢  **R3 · Cancelled flights get no delay notice.** They already get the cancellation mail. *Confidence: high.*  
+🟢  **R7 · A flight without an airline raises an error instead of showing "–".** No such flight since 2019. *Confidence: medium.*
 
 *Reply `undo R3` to revert one.*
 
 ### Simplified, behavior unchanged
 
-🟩🟩🟩⬛  **R2 · One late-flight rule** (changes `flight.rb`, `flight_status_job.rb`)  
-🟩🟩⬛⬛  **R4 · No CSV export**  
-🟩🟩⬛⬛  **R5 · No separate job** (changes `flight_status_job.rb`)  
-🟩⬛⬛⬛  **R10–R14 · Dead guards and comments**  
-🟩⬛⬛⬛  **R1 · Bug fixed:** a delay of exactly 5 minutes sent a notice
+🟢🟢🟢  **R2 · One late-flight rule** (changes `flight.rb`, `flight_status_job.rb`)  
+🟢🟢  **R4 · No CSV export**  
+🟢🟢  **R5 · No separate job** (changes `flight_status_job.rb`)  
+🟢  **R10–R14 · Dead guards and comments**  
+🟢  **R1 · Bug fixed:** a delay of exactly 5 minutes sent a notice
 ```
 
 - **The heading** names the diff. The italic line below it counts what you applied: the
@@ -49,10 +49,10 @@ more. It looks like this:
   in bold with `·` between them, then a sentence, then any comment in italics. Every line
   but the last of a section ends with two spaces, a Markdown line break. Small ideas of one
   kind share a line, with a range like R10–R14.
-- **The size bar** has four squares: 🟨 for what a decision could cut, 🟩 for what was cut,
-  ⬛ for the rest. One: a few lines, no concept. Two: a concept, or a noticeable part of the
-  diff. Three: a duplicate gone, or several concepts. Four: a large share of the diff, or a
-  core concept. Within a section, the largest come first, except for trade-offs.
+- **The size bar** has one to four circles: 🟡 for what a decision could cut, 🟢 for what
+  was cut. Never pad it with empty ones: a padded row reads as progress. One: a few lines,
+  no concept. Two: a concept, or a noticeable part of the diff. Three: a duplicate gone, or
+  several concepts. Four: a large share of the diff, or a core concept. Within a section, the largest come first, except for trade-offs.
 - **Open decisions:** the title starts with the kind: *Unused opportunity* (a duplicate, or
   existing code the diff could reuse), *Expensive requirement*, *Questioned agreement*, or
   *Risky simplification* (like a fallback old data may need, or a protective check). Then
