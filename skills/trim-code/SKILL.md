@@ -30,6 +30,20 @@ reported for review, with what it gave up and a clean way to undo it. This holds
 human called you or another skill did: undoing costs them as much as approving would, and a
 short decision list matters more than control in advance.
 
+## Dependency check
+
+<!-- #region dependency-check -->
+
+This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
+
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
+
+<!-- #endregion -->
+
+| Skill | Role in this skill |
+| --- | --- |
+| `/code-like-me` | Supplies the human's principles for code design, for deciding the ideas' outcomes. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
+
 ## Steps
 
 You, the main agent, run these steps; the passes are sub-agents. Each step's instructions
@@ -37,7 +51,8 @@ are in this skill's `references/` folder: read the step's file in full when you 
 
 1. **Brief the passes:** `references/brief-and-groom.md`.
 2. **The passes gather ideas:** they read this file and `references/passes.md`.
-3. **Groom the ideas and decide their outcomes:** `references/brief-and-groom.md`.
+3. **Groom the ideas and decide their outcomes:** `references/brief-and-groom.md`. Load the
+   `/code-like-me` skill first, so the outcomes follow the human's taste; the passes don't load it.
 4. **Apply the trims and trade-offs:** `references/apply.md`, with the snapshot script, the
    rules for a failing test, reverting an idea, and checking that each trade-off can still
    be undone. Never discard the diff's own uncommitted work, and don't commit unless the
