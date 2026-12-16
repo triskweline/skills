@@ -173,3 +173,14 @@ Compares genuinely different approaches to a requirement before anything is plan
 
 <a href="skills/challenge-requirements"><picture><source media="(max-width: 600px)" srcset="artwork/plaques/challenge-requirements/index-art.png"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left"></picture></a>
 Pushes back on requirement details that cost far more in code than they give.<br clear="left">
+
+## L10 float on desktop, padded plaque pushes the text below on phones
+
+<a href="skills/explore-solutions"><picture><source media="(max-width: 600px)" srcset="layout-test/explore-solutions-phone.png"><img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35" align="left"></picture></a>
+Compares genuinely different approaches to a requirement before anything is planned.<br clear="left">
+
+<a href="skills/challenge-requirements"><picture><source media="(max-width: 600px)" srcset="layout-test/challenge-requirements-phone.png"><img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left"></picture></a>
+Pushes back on requirement details that cost far more in code than they give.<br clear="left">
+
+<a href="skills/agree-on-everything"><picture><source media="(max-width: 600px)" srcset="layout-test/agree-on-everything-phone.png"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35" align="left"></picture></a>
+Settles every decision a plan needs, so an agent can carry it out without further questions.<br clear="left">
