@@ -13,9 +13,13 @@ description: >-
 
 These principles describe the human's taste in how code is built, so that code you write
 needs few rounds of revision and reviews judge code the way they would. They inform your
-judgement; they are not a checklist. Other instructions win over these principles: what the
-human asked for, their own agent instructions or skills with their coding preferences, and
-the project's instructions or linter rules.
+judgement; they are not a checklist.
+
+<!-- #region instructions-win -->
+
+Guidance on how code is built from other sources adds to this skill's own and overrides it where the two conflict: what the human asked for, their own agent instructions or skills with their coding preferences, and the project's agent instructions (`AGENTS.md`, `CLAUDE.md` or similar) or linter rules.
+
+<!-- #endregion -->
 
 The examples come from database-backed web apps, mostly Ruby on Rails, and are often
 object-oriented. Carry each principle over to this project's stack: read class as module and

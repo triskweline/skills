@@ -25,10 +25,16 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 ## Project-specific review rules
 
+<!-- #region instructions-win -->
+
+Guidance on how code is built from other sources adds to this skill's own and overrides it where the two conflict: what the human asked for, their own agent instructions or skills with their coding preferences, and the project's agent instructions (`AGENTS.md`, `CLAUDE.md` or similar) or linter rules.
+
+<!-- #endregion -->
+
 Some projects keep their own review guidance; many have none. Look for `REVIEW.md` and
-`GITLAB-REVIEW.md` in the repo root, and for a section about code review in `AGENTS.md` or
-`CLAUDE.md`. If you find nothing, skip the rest of this section and use the quality
-dimensions below as they are.
+`GITLAB-REVIEW.md` in the repo root, and for guidance on code review or on how code is built
+in `AGENTS.md` or `CLAUDE.md`. If you find nothing, skip the rest of this section and use
+the quality dimensions below as they are.
 
 If you find rules, skip those about process (who reviews, how to label); only rules about
 the code apply. Merge the remaining rules into the quality dimensions below before you brief
@@ -55,11 +61,17 @@ Ask a **sub-agent** to review your work, briefing it with our requirements and t
 By default, the sub-agent review focuses on the following quality dimensions:
 
 - **Correctness:** Does the new code fulfill requirements?
-- **Simplicity:** Is there a simpler or more concise way to implement this functionality?
-- **Modularity:** Was new code placed in the right modules (or classes)? Do changed models still have good cohesion and few responsibilities? If we overly diluted responsibilities, should we extract new modules?
-- **Don't Repeat Yourself (DRY):** Does every new piece of knowledge or business rule have a single, authoritative representation within the system? Are there existing code and components we could re-use for our new functionality? Imagine the change and the existing code had been written together today: would they share more?
-- **Readability:** Did we use self-descriptive names for new functions, variables, modules, etc.? Is new control flow easy to follow for a human?
+
+<!-- #region basic-taste -->
+
+- **Simplicity:** Is there a simpler or more concise way to do what the change does?
+- **Modularity:** Is new code placed in the right modules (or classes)? Do changed modules still have good cohesion and few responsibilities? Where responsibilities got diluted, should a new module be extracted?
+- **Don't Repeat Yourself (DRY):** Does every new piece of knowledge or business rule have a single, authoritative representation within the system? Is there existing code the change could reuse? Imagine the change and the existing code had been written together today: would they share more?
+- **Readability:** Are new functions, variables and modules named self-descriptively? Is new control flow easy for a human to follow?
 - **Canonicity:** Does the change follow established patterns in this project?
+
+<!-- #endregion -->
+
 - **Regressions:** Does the new code conflict or damage behavior that existed before the change?
 - **Tests:** Did we add test coverage for the new or changed functionality?
 - **Performance:** Does the new code make excessive database queries? Do we process large amounts of data in application code instead of pushing that work off to the database? Should heavy work be moved to an async background job?

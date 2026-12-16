@@ -1,0 +1,1 @@
+Guidance on how code is built from other sources adds to this skill's own and overrides it where the two conflict: what the human asked for, their own agent instructions or skills with their coding preferences, and the project's agent instructions (`AGENTS.md`, `CLAUDE.md` or similar) or linter rules.

@@ -1,0 +1,5 @@
+- **Simplicity:** Is there a simpler or more concise way to do what the change does?
+- **Modularity:** Is new code placed in the right modules (or classes)? Do changed modules still have good cohesion and few responsibilities? Where responsibilities got diluted, should a new module be extracted?
+- **Don't Repeat Yourself (DRY):** Does every new piece of knowledge or business rule have a single, authoritative representation within the system? Is there existing code the change could reuse? Imagine the change and the existing code had been written together today: would they share more?
+- **Readability:** Are new functions, variables and modules named self-descriptively? Is new control flow easy for a human to follow?
+- **Canonicity:** Does the change follow established patterns in this project?
