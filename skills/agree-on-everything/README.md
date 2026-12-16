@@ -15,10 +15,12 @@ with no open questions, e.g. as input for `/build-alone`.
 ```bash
 npx skills add triskweline/skills --global --skill agree-on-everything \
   challenge-requirements \
-  pick-battles
+  pick-battles \
+  code-like-me
 ```
 
 The first name is the skill itself, the rest are the skills it uses for single steps. They
 are optional: leave any of them out and the agent tells you in one line what's missing and
-what it does instead. Drop `--global` to install into the current project instead of your
-user account.
+what it does instead. `code-like-me` holds the maintainer's opinionated taste in code
+design; you may replace it with your own. Drop `--global` to install into the current
+project instead of your user account.

@@ -42,6 +42,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | `/challenge-requirements` | Finds the few requirement details that cost far more than they give the customer; they are discussed first. |
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
 | `/build-alone` | Runs the autonomous implementation if the human asks for one at the end. |
+| `/code-like-me` | Supplies the human's principles for code design, so leans on code decisions follow their taste. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 
 ## Simplifications
 
@@ -56,6 +57,8 @@ Each question, blocker or choice you discovered becomes a decision. Where decisi
 When the list is long, add one line between the overview and the first decision: "That's 14 decisions. Say **pick battles** if you want me to cut the list down first." If the human says so, use the `/pick-battles` skill, then go on here with all decisions. Record your choice as the answer for each one the human left to you, adding "left to me", so the plan has no open questions. Findings shown only as information count as decided: "noted, no decision needed". Leave the titles out of the chapter list, since the human has just seen them, and don't offer the cut again.
 
 ## Finding options
+
+Before you look for options, load the `/code-like-me` skill, so your leans on code design follow the human's taste.
 
 Look for options that make the human think about the solution space, e.g. one approach that requires the least change to existing code, and another that is more work, but also more correct, clean, flexible, performant or canonical. The goal is a deliberate decision, not the human accepting the first option.
 
