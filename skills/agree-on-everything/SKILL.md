@@ -41,7 +41,6 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | --- | --- |
 | `/challenge-requirements` | Finds the few requirement details that cost far more than they give the customer; they are discussed first. |
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
-| `/build-alone` | Runs the autonomous implementation if the human asks for one at the end. |
 | `/code-like-me` | Supplies the human's principles for code design, so leans on code decisions follow their taste. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 
 ## Simplifications
@@ -195,8 +194,6 @@ When every decision is decided or obsolete and no open question or edge case rem
 - Show the full record.
 - Ask whether to write a detailed implementation plan.
   If yes, put it where the project keeps plans (e.g. `doc/plans`, or `plans/`).
-- Ask whether the human wants you to fully and autonomously implement the requirements, now that you are in full alignment.
-  If yes, use the `/build-alone` skill.
 
 ## Begin your work
 
