@@ -17,8 +17,12 @@ npx skills add triskweline/skills --global --skill self-review \
   code-like-me
 ```
 
-The first name is the skill itself, the rest are the skills it uses for single steps. They
-are optional: leave any of them out and the agent tells you in one line what's missing and
-what it does instead. `code-like-me` holds the maintainer's opinionated taste in code
-design, which the review judges by; you may replace it with your own. Drop `--global` to
-install into the current project instead of your user account.
+Drop `--global` to install into the current project instead of your user account. The
+other skills in the command are optional companions, see below.
+
+## Works great with
+
+- [`/code-like-me`](../code-like-me): the review judges the design by the maintainer's taste in code; replace it with your own taste, or leave it out.
+
+Each is optional. Without one, the agent uses a skill of yours that fills the same role,
+your own agent instructions (like an `AGENTS.md`), or its own judgement.

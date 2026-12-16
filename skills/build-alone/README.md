@@ -24,8 +24,18 @@ npx skills add triskweline/skills --global --skill build-alone \
   self-review
 ```
 
-The first name is the skill itself, the rest are the skills it uses for single steps. They
-are optional: leave any of them out and the agent tells you in one line what's missing and
-what it does instead. `code-like-me` holds the maintainer's opinionated taste in code design;
-you may replace it with your own. Drop `--global` to install into the current project
-instead of your user account.
+Drop `--global` to install into the current project instead of your user account. The
+other skills in the command are optional companions, see below.
+
+## Works great with
+
+- [`/agree-on-everything`](../agree-on-everything): settles every open question with you before the autonomous run starts.
+- [`/challenge-requirements`](../challenge-requirements): questions requirement details that cost far more than they give, while you are still there.
+- [`/work-in-branch`](../work-in-branch): keeps the work on a properly named feature branch.
+- [`/code-like-me`](../code-like-me): shapes the design by the maintainer's taste in code; replace it with your own taste, or leave it out.
+- [`/trim-code`](../trim-code): simplifies the working change before you review it.
+- [`/pass-all-checks`](../pass-all-checks): runs every test and linter at the end and fixes the failures.
+- [`/self-review`](../self-review): has a fresh sub-agent review the change, and folds in what's valid.
+
+Each is optional. Without one, the agent uses a skill of yours that fills the same role,
+your own agent instructions (like an `AGENTS.md`), or its own judgement.

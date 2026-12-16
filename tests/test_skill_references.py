@@ -6,18 +6,20 @@
 Standard library only, like everything else here, and it must pass on both the
 oldest Python anyone runs locally and the newest one CI happens to have.
 
-A skill names another skill as `/name` in backticks. Two things go wrong with
-that over time, and this suite catches both:
+A skill names another skill as `/name` in backticks. Three things go wrong with
+that over time, and this suite catches them:
 
   * The named skill was renamed or removed. Every rename so far updated every
     referrer by hand; this makes the next one fail loudly instead.
   * The skill's "Dependency check" table (see AGENTS.md) and its body disagree:
     the body started using a skill the table does not list, or the table still
     lists a skill the body no longer uses.
+  * The skill's README no longer names the same skills as its table, in the install
+    command or in its "Works great with" list. Their texts are written for different
+    readers (see AGENTS.md), so only the set of names is checked.
 
 Deliberately small. The section's prose is the dependency-check partial, which
-tests/test_partials.py checks. The README's companion install line is not
-checked; a grep shows drift there in a second.
+tests/test_partials.py checks.
 """
 
 import os
@@ -35,6 +37,9 @@ ALLOWLIST = {'code-review'}
 REFERENCE = re.compile(r'`/([a-z][a-z0-9-]*)`')
 SECTION_HEADING = '## Dependency check'
 TABLE_ROW = re.compile(r'^\|\s*`/([a-z][a-z0-9-]*)`\s*\|')
+INSTALL = re.compile(r'npx skills add \S+ (?:--global )?--skill ([a-z0-9-]+)((?: \\\n +[a-z0-9-]+)*)')
+WORKS_HEADING = '## Works great with'
+WORKS_ITEM = re.compile(r'^- \[`/([a-z][a-z0-9-]*)`\]', re.M)
 
 
 def skills():
@@ -69,6 +74,24 @@ def split_section(text):
     return '\n'.join(section), '\n'.join(rest)
 
 
+def readme(skill):
+    with open(os.path.join(SKILLS_DIR, skill, 'README.md'), encoding='utf-8') as f:
+        return f.read()
+
+
+def installed_companions(text):
+    """Return (skill, companions): what the README's install command installs."""
+    match = INSTALL.search(text)
+    return match.group(1), set(re.findall(r'[a-z0-9-]+', match.group(2)))
+
+
+def works_with(text):
+    if WORKS_HEADING not in text:
+        return set()
+    section = text.split(WORKS_HEADING, 1)[1].split('\n## ', 1)[0]
+    return set(WORKS_ITEM.findall(section))
+
+
 def table_skills(section):
     found = set()
     for line in section.split('\n'):
@@ -99,6 +122,19 @@ class SkillReferences(unittest.TestCase):
                 '%s: Dependency check table disagrees with the body. Missing rows: %s. '
                 'Rows for skills the body does not use: %s.'
                 % (skill, sorted(used - listed) or 'none', sorted(listed - used) or 'none'))
+
+    def test_readme_names_the_tables_skills(self):
+        for skill in skills():
+            listed = table_skills(split_section(body(skill))[0])
+            text = readme(skill)
+            installed_skill, installed = installed_companions(text)
+            self.assertEqual(installed_skill, skill, '%s: README installs another skill' % skill)
+            self.assertEqual(installed, listed,
+                             '%s: README install command and Dependency check table disagree'
+                             % skill)
+            self.assertEqual(works_with(text), listed,
+                             '%s: README "Works great with" list and Dependency check table '
+                             'disagree' % skill)
 
 
 if __name__ == '__main__':

@@ -167,17 +167,18 @@ else. The one-line role in the table is all the agent needs to substitute, and a
 the call site invites it to skip the installed skill.
 
 When you add, remove or rename a reference to another skill, update the table, and the
-install command in the `README.md` of the skill you changed (see below).
-`tests/test_skill_references.py` fails when a referenced skill does not exist or when a
-table and its body disagree. The README is not checked; keep it in step by hand.
+skill's `README.md` (see below). `tests/test_skill_references.py` fails when a referenced
+skill does not exist, or when the table, the body and the README don't name the same
+skills.
 
 ## Each skill has a README, and three places list it
 
 Every skill under `skills/` has a `README.md` in its folder: a heading that shows its large
-plaque, a short overview of what it does, "How to use" (when to call it, what to say, what you
-get back), and "Install" with the `npx skills add` command. Keep it short and abstract: it
-says what the skill is for, it doesn't retell the skill's steps or rules. Copy an existing
-README when you add a skill, with a plain `# /<name>` heading until its plaque exists.
+plaque, a short overview of what it does, "How to use" (when to call it, what to say, what
+you get back), "Install" with the `npx skills add` command, and for a skill with
+dependencies, "Works great with". Keep it short and abstract: it says what the skill is for,
+it doesn't retell the skill's steps or rules. Copy an existing README when you add a skill,
+with a plain `# /<name>` heading until its plaque exists.
 
 The skill is also listed in two places:
 
@@ -201,12 +202,21 @@ when the human wants to change a skill's art, read `artwork/README.md`: it has t
 and the prompt you write so the human can generate the art. `tests/test_plaques.py` fails while a
 skill has no plaques.
 
-The install command names the skill first and then, one per line, the skills it depends on,
-so that installing them together is one paste. As a rule every skill in the dependency table
-goes there. The human sometimes decides that a listed skill is not a hard requirement and
-leaves it out, e.g. a skill that only matters for one framework. Do not add such a skill
-back on your own, and do not drop one on your own either: when a table and its install
-command disagree and you do not know why, ask.
+**Dependencies are described twice, for two readers.** The install command names the skill
+and then, one per line, every skill in its dependency table, so the whole package is one
+paste. "Works great with" lists the same skills, one line each, and says that each is
+optional.
+
+- The dependency table in `SKILL.md` is for the agent running the skill. "You" is that
+  agent and the user is "the human". A role says what the dependency does in this skill's
+  process, with what helps the agent substitute it well: when it runs, what it is not used
+  for.
+- The README is for a person deciding whether to install. "You" is the reader. A line says
+  in plain words what they gain, without the skill's internal terms and conditions, and for
+  a dependency that holds the maintainer's taste, that they can replace it.
+
+Neither copies the other: a role doesn't sell the skill, and a README line doesn't
+instruct an agent. When you change a role, check whether its README line still fits.
 
 ## Tidy up around a major edit
 

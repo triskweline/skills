@@ -62,11 +62,9 @@ For skills, `AGENTS.md` and similar files that steer agents.
 [<img src="artwork/plaques/skill-hygiene/index.png" alt="/skill-hygiene" height="35" align="left">](skills/skill-hygiene)
 Keeps skills and agent instructions coherent and lean as they grow.<br clear="left">
 
-Each skill's page says what it does, how to use it and how to install it. You can install a
-skill without the skills it uses. It will then tell you in one line what is missing and what
-it does instead: either a skill of yours that fills the same role, or the step done by hand.
-If you would rather have the original, add its name to the `--skill` list of the install
-command, which takes any number of skill names.
+Each skill's page says what it does, how to use it and how to install it. Its install
+command brings along the other skills it works with. Each of them is optional, and the page
+says what it adds.
 
 ## Development
 

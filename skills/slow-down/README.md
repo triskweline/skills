@@ -17,7 +17,12 @@ npx skills add triskweline/skills --global --skill slow-down \
   pick-battles
 ```
 
-The first name is the skill itself, the rest are the skills it uses for single steps. They
-are optional: leave any of them out and the agent tells you in one line what's missing and
-what it does instead. Drop `--global` to install into the current project instead of your
-user account.
+Drop `--global` to install into the current project instead of your user account. The
+other skills in the command are optional companions, see below.
+
+## Works great with
+
+- [`/pick-battles`](../pick-battles): cuts a long list down to the items that most need you, if you ask first.
+
+Each is optional. Without one, the agent uses a skill of yours that fills the same role,
+your own agent instructions (like an `AGENTS.md`), or its own judgement.

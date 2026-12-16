@@ -19,8 +19,14 @@ npx skills add triskweline/skills --global --skill agree-on-everything \
   code-like-me
 ```
 
-The first name is the skill itself, the rest are the skills it uses for single steps. They
-are optional: leave any of them out and the agent tells you in one line what's missing and
-what it does instead. `code-like-me` holds the maintainer's opinionated taste in code
-design; you may replace it with your own. Drop `--global` to install into the current
-project instead of your user account.
+Drop `--global` to install into the current project instead of your user account. The
+other skills in the command are optional companions, see below.
+
+## Works great with
+
+- [`/challenge-requirements`](../challenge-requirements): finds the requirement details that cost far more than they give, and puts them first.
+- [`/pick-battles`](../pick-battles): cuts a long list of decisions down to the ones that most need you, if you ask.
+- [`/code-like-me`](../code-like-me): makes its recommendations on code design follow the maintainer's taste; replace it with your own taste, or leave it out.
+
+Each is optional. Without one, the agent uses a skill of yours that fills the same role,
+your own agent instructions (like an `AGENTS.md`), or its own judgement.
