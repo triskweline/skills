@@ -1,0 +1,11 @@
+{
+  "name": "skill-plaque-toolkit",
+  "private": true,
+  "scripts": {
+    "render": "node render.cjs",
+    "render:frames": "node render-frames.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
