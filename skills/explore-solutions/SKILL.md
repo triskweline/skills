@@ -28,6 +28,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | Skill | Role in this skill |
 | --- | --- |
 | `/agree-on-everything` | Recommended to the human as the alignment pass that follows this exploration. |
+| `/code-like-me` | Supplies the human's principles for code design, for judging candidates and leaning, not for generating them. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
 
 ## Your mission
 
@@ -245,6 +246,8 @@ Then present the human with 2-4 initial approaches that *you* think would be a g
 This is a starting point for our exploration, and we shouldn't begin with the most extreme ideas. Make sure the initial set of candidates contains at least one boring, straightforward, "plain vanilla" approach that fits with the existing architecture and code style.
 
 ## Present solution ideas
+
+Before you first present ideas, load the `/code-like-me` skill. Its principles inform strengths, weaknesses, comparisons and leans, not which ideas you generate: the human should see what going against their taste would buy.
 
 Present every idea with a *short* breakdown of how it would work. Briefly explain the externally visible behavior and what would change in the code.
 
