@@ -184,3 +184,80 @@ Pushes back on requirement details that cost far more in code than they give.<br
 
 <a href="skills/agree-on-everything"><picture><source media="(max-width: 600px)" srcset="layout-test/agree-on-everything-phone.png"><img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35" align="left"></picture></a>
 Settles every decision a plan needs, so an agent can carry it out without further questions.<br clear="left">
+
+## M1 bullet list, tight
+
+- [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions)<br>
+  Compares genuinely different approaches to a requirement before anything is planned.
+- [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements)<br>
+  Pushes back on requirement details that cost far more in code than they give.
+- [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything)<br>
+  Settles every decision a plan needs, so an agent can carry it out without further questions.
+- [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone)<br>
+  Carries requirements to a tested, self-reviewed implementation on its own.
+- [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
+  Makes sure work lands on a feature branch instead of `main`.
+
+## M2 numbered list, tight
+
+1. [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions)<br>
+   Compares genuinely different approaches to a requirement before anything is planned.
+2. [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements)<br>
+   Pushes back on requirement details that cost far more in code than they give.
+3. [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything)<br>
+   Settles every decision a plan needs, so an agent can carry it out without further questions.
+4. [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone)<br>
+   Carries requirements to a tested, self-reviewed implementation on its own.
+5. [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
+   Makes sure work lands on a feature branch instead of `main`.
+
+## M3 bullet list, loose
+
+- [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions)<br>
+  Compares genuinely different approaches to a requirement before anything is planned.
+
+- [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements)<br>
+  Pushes back on requirement details that cost far more in code than they give.
+
+- [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything)<br>
+  Settles every decision a plan needs, so an agent can carry it out without further questions.
+
+- [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone)<br>
+  Carries requirements to a tested, self-reviewed implementation on its own.
+
+- [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
+  Makes sure work lands on a feature branch instead of `main`.
+
+## M4 numbered list, loose
+
+1. [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions)<br>
+   Compares genuinely different approaches to a requirement before anything is planned.
+
+2. [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements)<br>
+   Pushes back on requirement details that cost far more in code than they give.
+
+3. [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything)<br>
+   Settles every decision a plan needs, so an agent can carry it out without further questions.
+
+4. [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone)<br>
+   Carries requirements to a tested, self-reviewed implementation on its own.
+
+5. [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
+   Makes sure work lands on a feature branch instead of `main`.
+
+## M5 bullet list, loose, description in italics
+
+- [<img src="artwork/plaques/explore-solutions/index.png" alt="/explore-solutions" height="35">](skills/explore-solutions)<br>
+  *Compares genuinely different approaches to a requirement before anything is planned.*
+
+- [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35">](skills/challenge-requirements)<br>
+  *Pushes back on requirement details that cost far more in code than they give.*
+
+- [<img src="artwork/plaques/agree-on-everything/index.png" alt="/agree-on-everything" height="35">](skills/agree-on-everything)<br>
+  *Settles every decision a plan needs, so an agent can carry it out without further questions.*
+
+- [<img src="artwork/plaques/build-alone/index.png" alt="/build-alone" height="35">](skills/build-alone)<br>
+  *Carries requirements to a tested, self-reviewed implementation on its own.*
+
+- [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35">](skills/work-in-branch)<br>
+  *Makes sure work lands on a feature branch instead of `main`.*
