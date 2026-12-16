@@ -23,6 +23,8 @@ other skills in the command are optional companions, see below.
 
 ## Optional companion skills
 
+This skill works best with the following companions:
+
 - [`/pick-battles`](../pick-battles): cuts a long list down to the items that most need you, if you ask first.
 
 You can leave any of them out of the install command. Without one, the agent uses a skill

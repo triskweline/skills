@@ -25,6 +25,8 @@ other skills in the command are optional companions, see below.
 
 ## Optional companion skills
 
+This skill works best with the following companions:
+
 - [`/challenge-requirements`](../challenge-requirements): finds the requirement details that cost far more than they give, and puts them first.
 - [`/pick-battles`](../pick-battles): cuts a long list of decisions down to the ones that most need you, if you ask.
 - [`/code-like-me`](../code-like-me): makes its recommendations on code design follow the maintainer's taste; replace it with your own taste, or leave it out.

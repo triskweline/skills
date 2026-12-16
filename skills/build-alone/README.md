@@ -30,6 +30,8 @@ other skills in the command are optional companions, see below.
 
 ## Optional companion skills
 
+This skill works best with the following companions:
+
 - [`/agree-on-everything`](../agree-on-everything): settles every open question with you before the autonomous run starts.
 - [`/challenge-requirements`](../challenge-requirements): questions requirement details that cost far more than they give, while you are still there.
 - [`/work-in-branch`](../work-in-branch): keeps the work on a properly named feature branch.

@@ -26,6 +26,8 @@ other skills in the command are optional companions, see below.
 
 ## Optional companion skills
 
+This skill works best with the following companions:
+
 - [`/code-like-me`](../code-like-me): decides which simplifications to apply by the maintainer's taste in code; replace it with your own taste, or leave it out.
 
 You can leave any of them out of the install command. Without one, the agent uses a skill
