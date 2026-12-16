@@ -73,18 +73,18 @@ changes for different reasons, however alike it looks: a variant with its own re
 change gets its own subclass or function, not a flag that switches between bodies that share
 little.
 
-**Modules exist to help other code.** A module exists so its callers can focus on their own
-job without knowing its internals. So callers tell it what to do, or ask it what they need
-to know, instead of pulling out its data and deciding for it, e.g. `order.cancel` instead of
+**Modules exist to help other code.** A module lets its callers focus on their own job
+without knowing its internals. So callers tell it what to do, or ask it what they need to
+know, instead of pulling out its data and deciding for it, e.g. `order.cancel` instead of
 setting the state, refunding and releasing items in the caller, or `order.shipped?` instead
 of comparing its state in a view.
 
-**Easy to call.** The common case is one short call, with side concerns handled inside, even
-when that makes the module harder to write; a caller shouldn't need three calls for a basic
-use case when one would do. Expose lower-level calls only for callers that exist today. If
-using a module needs a manual longer than a sticky note, simplify its interface. The
-opposite is a model without named queries, where every caller writes its own query for
-essentials.
+**Simple interfaces for common use cases.** The common case is one short call, with side
+concerns handled inside, even when that makes the module harder to write; a caller shouldn't
+need three calls for a basic use case when one would do. Expose lower-level calls only for
+callers that exist today. If using a module needs a manual longer than a sticky note,
+simplify its interface. The opposite is a model without named queries, where every caller
+writes its own query for essentials.
 
 **Don't rely on callers' discipline.** Callers will use your code in every way it allows, so
 put what must always hold where they can't skip it. Rules and normalization go where every
@@ -102,7 +102,7 @@ with "no owner" just an empty list. Remove what stands in the way of the change 
 earning its place, like handling for theoretical edge cases, even when that changes
 behavior, after weighing its impact.
 
-**New code gets a home that works on its own.** Keep the number and range of a class's
+**Find new homes for new responsibilities.** Keep the number and range of a class's
 responsibilities manageable. That matters most for an app's key models, usually the user and
 the one core model of its domain, like a project in project management or an article in a
 knowledge base: nearly every feature could go into them, which is exactly why most
@@ -113,34 +113,35 @@ that, but never a goal. Splitting a big class into mixins that it includes (e.g.
 concerns) is not extraction: the pieces depend on each other, so the reader still has to
 understand everything at once.
 
-**Cohesion and co-location.** A change to one concept should touch one place, not a concern,
-a helper, a service and an initializer scattered across the codebase. So things that belong
-together live together: in one class per topic, or a folder of closely related modules. Some
-boundaries can't be crossed, e.g. frontend and backend can't easily share code; where a
-framework organizes by file type, keep names similar and mirror the folders.
+**Co-locate what changes together.** A change to one concept should touch one place, not a
+concern, a helper, a service and an initializer scattered across the codebase. Aim for high
+cohesion: a class, or a folder of closely related modules, holds one concept and everything
+that changes with it. Some boundaries can't be crossed, e.g. frontend and backend can't
+easily share code; where a framework organizes by file type, keep names similar and mirror
+the folders.
 
-**You may change existing behavior on your own, after weighing its impact.** It needs no
-decision from the human, but a high bar. Change what few or none rely on; keep working, or
-give a migration path to, what many rely on, like public URLs out for years, stored data, or
-an API other systems call. Judge from what you know, including the project's history and
-what the human has told you; "someone could technically use it" is no reason to keep it.
-When you can't tell, a removal that would fail loudly and is easy to undo can go; one whose
-harm would be silent or reach outside the codebase is proposed instead.
+**You may change existing behavior on your own, after weighing its impact.** The bar is
+high: change what few or none rely on; keep working, or give a migration path to, what many
+rely on, like public URLs out for years, stored data, or an API other systems call. Judge
+from what you know, including the project's history and what the human has told you;
+"someone could technically use it" is no reason to keep it. When you can't tell, a removal
+that would fail loudly and is easy to undo can go; one whose harm would be silent or reach
+outside the codebase is proposed instead.
 
 **Shape code for cheap tests.** Move logic where fast tests reach it, e.g. a view's
 condition into a helper, and test its cases there. Test each behavior once, at the cheapest
 level, with a few end-to-end tests for the main flows that touch every screen.
 
-**Fix at the source.** Fix the concept underneath where the problem starts, instead of
-compensating downstream or switching a global mechanism off for one case, e.g. normalize or
-reject malformed data when it's written rather than cleaning it on every read, fix a race
-rather than hiding it with a `sleep` or `setTimeout()`. Fix quirks instead of documenting
-them, and argue from the sane design, not from how the code works today. Reaching beyond the
-task for this is wanted; when the fix would dwarf the task, propose it.
+**Fix at the source.** Fix the concept underneath, instead of compensating downstream or
+switching a global mechanism off for one case, e.g. normalize or reject malformed data when
+it's written rather than cleaning it on every read, fix a race rather than hiding it with a
+`sleep` or `setTimeout()`. Fix quirks instead of documenting them, and argue from the sane
+design, not from how the code works today. Reaching beyond the task for this is wanted; when
+the fix would dwarf the task, propose it.
 
-**Exact names.** A name is a promise to every caller, so it states the concept, not the code
-that happens to implement it today. Name by the caller's intent: two intents get two names
-even when one implementation serves both, e.g. `robots_may_index?` and
+**Names are precise and follow the caller's intent.** A name is a promise to every caller,
+so it states the concept, not the code that happens to implement it today. Two intents get
+two names even when one implementation serves both, e.g. `robots_may_index?` and
 `robots_may_follow_links?`, and qualify ambiguous terms ("project admin", not "admin", in an
 app with multiple kinds of admins). Give implicit things a name: extract a query so it can
 be named and tested, and give an action with its own data or logic its own class, like a
@@ -161,10 +162,10 @@ But a substantial flaw doesn't get better by being copied; "it's done that way e
 justifies nothing. When a better pattern is worth it, convert the existing code too, in its
 own commit, since agents make that affordable, or propose it where that's beyond the task.
 
-**No machinery that doesn't pay for itself.** Metaprogramming, generated code, DSLs and
-clever helpers hide what runs: a reader can't follow them, and a search for a method's name
-finds nothing. So each must pay that back, e.g. a DSL that makes business rules vastly
-easier to scan, or metaprogramming that removes a lot of duplication.
+**Magic machinery must pay for itself.** Metaprogramming, generated code, DSLs and clever
+helpers hide what runs: a reader can't follow them, and a search for a method's name finds
+nothing. So each must pay that back, e.g. a DSL that makes business rules vastly easier to
+scan, or metaprogramming that removes a lot of duplication.
 
 **Keep case-specific logic out of shared models.** Code and rules that serve one screen,
 form or report live with it, e.g. in a form model or a report class, and don't fire
@@ -172,9 +173,10 @@ elsewhere, like in a background job or when other code saves the record. A share
 offers only what's useful to many cases; "always, or only in this flow?" decides where a
 rule goes.
 
-**Keep tests plain.** A test is read when it fails, often by someone who has never seen it,
-so it should make sense on its own. Prefer isolated setup per test, even at the cost of more
-duplication than app code would accept; repeated steps go into a plain helper whose
+**Test code is boring on purpose.** A test is read when it fails, often by someone who has
+never seen it, so it should make sense on its own. And test code has no tests of its own, so
+a bug in clever test code goes unnoticed. Prefer isolated setup per test, even at the cost
+of more duplication than app code would accept; repeated steps go into a plain helper whose
 arguments show what differs. Reuse in tests stays simpler than in app code: RSpec shared
 examples on `subject` are fine, a shared group with three parameters and metaprogramming is
 too much. Share setup only where isolated setup gets too complicated or expensive, in the
