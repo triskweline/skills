@@ -7,7 +7,7 @@ and cropped to fill the art window, and writes the skill's slash command on the 
 
 | Frame | PNG size | Art window `x, y, w, h` | Nameplate `x, y, w, h` |
 | --- | --- | --- | --- |
-| [index-frame.png](index-frame.png), the small plaque | 700 × 100 | 9, 9, 108, 82 | 117, 3, 580, 94 |
+| [index-frame.png](index-frame.png), the small plaque | 468 × 70 | 6, 6, 76, 58 | 82, 2, 384, 66 |
 | [heading-frame.png](heading-frame.png), the large plaque | 936 × 488 | 16, 16, 904, 364 | 16, 384, 904, 96 |
 
 Coordinates are in pixels from the top left.

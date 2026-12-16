@@ -16,7 +16,7 @@ import sys
 
 TOOLKIT = Path(__file__).resolve().parent
 REPO = TOOLKIT.parents[1]
-SIZES = {"index": (700, 100), "heading": (936, 488)}
+SIZES = {"index": (468, 70), "heading": (936, 488)}
 
 
 def image_tag(path, skill, variant):

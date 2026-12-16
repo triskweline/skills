@@ -6,18 +6,18 @@ body { margin: 0; background: transparent; }
 .label canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .index {
-  width: 350px;
-  height: 50px;
-  border: 1.5px solid #292720;
-  border-radius: 7px;
+  width: 234px;
+  height: 35px;
+  border: 1px solid #292720;
+  border-radius: 5px;
   background: linear-gradient(180deg, #30363a, #232b31 48%, #192226 49%, #1c2529);
-  box-shadow: inset 0 0 0 1.5px #b6985b, inset 0 0 0 4px #ffffff0a;
+  box-shadow: inset 0 0 0 1px #b6985b, inset 0 0 0 3px #ffffff0a;
 }
 .index .art {
-  flex: 0 0 54px;
-  margin: 3px 0 3px 3px;
-  border-radius: 3px 0 0 3px;
-  box-shadow: inset -1.5px 0 #b6985b, inset 0 0 7px #0008;
+  flex: 0 0 38px;
+  margin: 2px 0 2px 2px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset -1px 0 #b6985b, inset 0 0 5px #0008;
 }
 .heading {
   --inner-frame-trim: 2px;

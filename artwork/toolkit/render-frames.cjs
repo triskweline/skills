@@ -45,20 +45,20 @@ async function renderFrames() {
         ctx.drawImage(await load(base), 0, 0, bounds.width, bounds.height);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.roundRect(slot.x, slot.y, slot.width, slot.height, variant === 'index' ? [3, 0, 0, 3] : [4, 4, 0, 0]);
+        ctx.roundRect(slot.x, slot.y, slot.width, slot.height, variant === 'index' ? [2, 0, 0, 2] : [4, 4, 0, 0]);
         ctx.fill();
         ctx.globalCompositeOperation = 'source-over';
         ctx.drawImage(await load(bevel), 0, 0, bounds.width, bounds.height);
 
         if (variant === 'index') {
-          const x = label.x + label.width - 13;
+          const x = label.x + label.width - 9;
           const y = label.y + label.height / 2;
           ctx.fillStyle = '#b6985b';
           ctx.beginPath();
-          ctx.moveTo(x, y - 3);
-          ctx.lineTo(x + 3, y);
-          ctx.lineTo(x, y + 3);
-          ctx.lineTo(x - 3, y);
+          ctx.moveTo(x, y - 2);
+          ctx.lineTo(x + 2, y);
+          ctx.lineTo(x, y + 2);
+          ctx.lineTo(x - 2, y);
           ctx.closePath();
           ctx.fill();
         }

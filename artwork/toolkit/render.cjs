@@ -62,7 +62,7 @@ async function render() {
         }, { id: sourceID, uri: `data:image/png;base64,${file.toString('base64')}` });
         await page.evaluate(drawPlaque, { skill, variant, sourceID, scale, frame: frames[variant] });
         const png = await page.locator('.plaque').screenshot({ omitBackground: true });
-        const expected = variant === 'index' ? [700, 100] : [936, 488];
+        const expected = variant === 'index' ? [468, 70] : [936, 488];
         if (png.readUInt32BE(16) !== expected[0] || png.readUInt32BE(20) !== expected[1]) {
           throw new Error(`Unexpected PNG size for ${skill}/${variant}`);
         }
@@ -108,13 +108,12 @@ async function drawPlaque({ skill, variant, sourceID, scale, frame }) {
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
   ctx.textBaseline = 'alphabetic';
-  ctx.letterSpacing = small ? '0px' : '-0.44px';
+  ctx.letterSpacing = small ? '-0.22px' : '-0.44px';
   const name = `/${skill}`;
-  // The small label leaves room for its inset on the left and the frame's diamond on the right.
-  const maxWidth = small ? width - 36 : width - 58;
-  let fontSize = small ? 18 : 25;
+  const maxWidth = small ? width - 18 : width - 58;
+  let fontSize = small ? 12.5 : 25;
   ctx.font = `700 ${fontSize}px Plaque`;
-  while (ctx.measureText(name).width > maxWidth && fontSize > (small ? 15 : 20)) {
+  while (ctx.measureText(name).width > maxWidth && fontSize > (small ? 10 : 20)) {
     fontSize -= .25;
     ctx.font = `700 ${fontSize}px Plaque`;
   }
@@ -127,7 +126,7 @@ async function drawPlaque({ skill, variant, sourceID, scale, frame }) {
   const bottomBand = small ? 0 : parseFloat(frameStyle.paddingBottom) - parseFloat(frameStyle.getPropertyValue('--inner-frame-trim'));
   const centerY = (height + bottomBand) / 2;
   const inkWidth = ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight;
-  const textStart = small ? 12 : (width - inkWidth) / 2 + ink.actualBoundingBoxLeft;
+  const textStart = small ? 8 : (width - inkWidth) / 2 + ink.actualBoundingBoxLeft;
   if (!small) {
     // Tall letters and the slash can skew the bounds. Center the painted ink instead.
     ctx.fillText(name, textStart, baseline);
@@ -154,7 +153,7 @@ async function drawPlaque({ skill, variant, sourceID, scale, frame }) {
   }
   ctx.fillStyle = small ? '#f8eccf' : '#fae9c7';
   ctx.shadowColor = '#111a';
-  ctx.shadowBlur = small ? 3 : 4;
+  ctx.shadowBlur = small ? 2 : 4;
   ctx.fillText(name, textStart, baseline);
 
   function diamond(x, y, radius) {

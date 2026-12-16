@@ -6,7 +6,7 @@ says how plaques are made, and what to do when a skill is added or renamed, or i
 
 | Plaque | Where it's shown | PNG size | Shown at |
 | --- | --- | --- | --- |
-| `index.png`, the small plaque: art on the left, name on the right | The skill lists in the root README | 700 × 100 | height 50 |
+| `index.png`, the small plaque: art on the left, name on the right | The skill lists in the root README | 468 × 70 | height 35 |
 | `heading.png`, the large plaque: art above, name below | The heading of the skill's own README | 936 × 488 | height 244 |
 
 Plaques are stored at twice the size they are shown at, so they stay sharp on high-density
@@ -74,7 +74,7 @@ and pick one motif that says what the skill does, readable as a silhouette at th
 > Paint a compact medieval fantasy game illustration for /[skill name], a skill that
 > [what it does in one short sentence]. Use [one recognizable object or action] as the
 > unmistakable focal point. Show [one or two visual details that convey the effect]. Make
-> the subject's silhouette readable at roughly 54 × 41 px. Leave room around the subject
+> the subject's silhouette readable at roughly 38 × 29 px. Leave room around the subject
 > for both a 4:3 thumbnail and a wide 2.5:1 crop. Use saturated blocks of color, dark
 > contours, warm highlights and illuminated manuscript textures, in the style of the
 > attached references. Keep the artwork full bleed. No lettering, borders, badge, logo or
