@@ -33,7 +33,7 @@ Then talk to the human until you agree on every single decision.
 
 This skill uses other skills from triskweline/skills, listed in the table below. Your harness may announce only some of the installed skills to you, so check which of them are installed by looking in its standard skill locations. A skill you do not find there is missing.
 
-If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, or that you do the step yourself. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
+If all are available, say nothing about it and go on. For each missing skill, say in one line that it is missing and what you use instead: another skill you have that fills the role, guidance from the human's own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), or your own judgement. Then continue. Report each missing skill only once per conversation, even if this or another skill checks for it again. Where this skill's instructions name a missing skill, use your substitute for the rest of this run. Do not ask whether to install or what to substitute, and never install anything yourself.
 
 <!-- #endregion -->
 
@@ -41,7 +41,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 | --- | --- |
 | `/challenge-requirements` | Finds the few requirement details that cost far more than they give the customer; they are discussed first. |
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
-| `/code-like-me` | Supplies the human's principles for code design, so leans on code decisions follow their taste. Without it, use the human's coding preferences from another skill or their own agent instructions (e.g. a user-level `CLAUDE.md` or `AGENTS.md`), otherwise your own judgement. |
+| `/code-like-me` | Supplies the human's principles for code design, so leans on code decisions follow their taste. |
 
 ## Simplifications
 
