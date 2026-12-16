@@ -25,5 +25,6 @@ other skills in the command are optional companions, see below.
 
 - [`/slow-down`](../slow-down): goes through the items you kept one at a time.
 
-Without one, the agent uses a skill of yours that fills the same role, your own agent
-instructions (like an `AGENTS.md`), or its own judgement.
+You can leave any of them out of the install command. Without one, the agent uses a skill
+of yours that fills the same role, your own agent instructions (like an `AGENTS.md`), or
+its own judgement.

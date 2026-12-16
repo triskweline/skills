@@ -38,5 +38,6 @@ other skills in the command are optional companions, see below.
 - [`/pass-all-checks`](../pass-all-checks): runs every test and linter at the end and fixes the failures.
 - [`/self-review`](../self-review): has a fresh sub-agent review the change, and folds in what's valid.
 
-Without one, the agent uses a skill of yours that fills the same role, your own agent
-instructions (like an `AGENTS.md`), or its own judgement.
+You can leave any of them out of the install command. Without one, the agent uses a skill
+of yours that fills the same role, your own agent instructions (like an `AGENTS.md`), or
+its own judgement.

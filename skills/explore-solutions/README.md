@@ -26,5 +26,6 @@ other skills in the command are optional companions, see below.
 
 - [`/code-like-me`](../code-like-me): weighs the approaches by the maintainer's taste in code; replace it with your own taste, or leave it out.
 
-Without one, the agent uses a skill of yours that fills the same role, your own agent
-instructions (like an `AGENTS.md`), or its own judgement.
+You can leave any of them out of the install command. Without one, the agent uses a skill
+of yours that fills the same role, your own agent instructions (like an `AGENTS.md`), or
+its own judgement.

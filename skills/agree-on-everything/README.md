@@ -29,5 +29,6 @@ other skills in the command are optional companions, see below.
 - [`/pick-battles`](../pick-battles): cuts a long list of decisions down to the ones that most need you, if you ask.
 - [`/code-like-me`](../code-like-me): makes its recommendations on code design follow the maintainer's taste; replace it with your own taste, or leave it out.
 
-Without one, the agent uses a skill of yours that fills the same role, your own agent
-instructions (like an `AGENTS.md`), or its own judgement.
+You can leave any of them out of the install command. Without one, the agent uses a skill
+of yours that fills the same role, your own agent instructions (like an `AGENTS.md`), or
+its own judgement.
