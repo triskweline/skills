@@ -14,7 +14,20 @@ would hurt. It explains the change; judging it stays with you.
 ## Install
 
 ```bash
-npx skills add triskweline/skills --global --skill diff-tour
+npx skills add triskweline/skills --global --skill \
+  diff-tour \
+  code-like-me
 ```
 
-Drop `--global` to install into the current project instead of your user account.
+Drop `--global` to install into the current project instead of your user account. The
+other skills in the command are optional companions, see below.
+
+## Optional companion skills
+
+This skill works best with the following companions:
+
+- [`/code-like-me`](../code-like-me): the tour flags where code is built against the maintainer's taste; replace it with your own taste, or leave it out.
+
+You can leave any of them out of the install command. Without one, the agent uses a skill
+of yours that fills the same role, your own agent instructions (like an `AGENTS.md`), or
+its own judgement.

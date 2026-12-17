@@ -558,6 +558,7 @@ figure.hunk.lvl-hot .lvl { background: var(--l4); color: #fff; }
    sentence and the code. */
 figure.hunk > p.flag { margin: -.2rem 0 .7rem; font-size: 14.5px; max-width: 900px; }
 figure.hunk > p.flag b { font-weight: 600; }
+figure.hunk > p.flag.read { color: var(--muted); }
 figure.hunk > p.flag.note { color: var(--l2-ink); }
 figure.hunk > p.flag.fishy { color: var(--l3-ink); }
 figure.hunk > p.flag.hot { color: var(--l4-ink); }

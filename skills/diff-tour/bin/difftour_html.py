@@ -118,6 +118,23 @@ PLACEHOLDER = re.compile(
 
 # Attention levels, low to high. The number is what the page sorts and filters by.
 LEVELS = {'skip': 0, None: 1, 'note': 2, 'fishy': 3, 'hot': 4}
+LEVEL_NAME = dict((n, name) for name, n in LEVELS.items())
+
+# A flag: one reason for a hunk's level, written after its placeholder, e.g.
+# `<!-- fishy: … -->` or `<!-- note taste: … -->`. The hunk takes its highest flag's level.
+# Behaviour flags are about what the code does, taste flags about how it is built; the family
+# changes only the label. The placeholder's own inline reason, `<!-- hunk h3 fishy: … -->`,
+# counts as a behaviour flag.
+FLAG = re.compile(r'<!--\s*(read|note|fishy|hot)(\s+taste)?\s*:((?:(?!<!--).)*?)-->', re.S | re.I)
+FLAG_LEVEL = {'read': 1, 'note': 2, 'fishy': 3, 'hot': 4}
+FLAG_LABEL = {
+    ('note', 'behaviour'): 'Decide',
+    ('fishy', 'behaviour'): 'Weird',
+    ('hot', 'behaviour'): 'Costly if wrong',
+    ('read', 'taste'): 'Nit',
+    ('note', 'taste'): 'Debt',
+    ('fishy', 'taste'): 'Tar pit',
+}
 WRAPPERS = re.compile(r'</?(?:section|article|main|body|html|head|div)\b[^>]*>|<!doctype[^>]*>', re.I)
 NUMBERING = re.compile(r'^\s*\d+(?:\.\d+)*[.):]?\s+')
 H1 = re.compile(r'<h1[^>]*>(.*?)</h1>', re.S | re.I)
@@ -187,19 +204,39 @@ def _take_marks(text):
     return SENTINEL.sub('', text), marks
 
 
+def _take_flags(text):
+    """-> (text without flag comments, [(level, family, explanation)], problems)."""
+    flags, problems = [], []
+
+    def take(m):
+        level, family = m.group(1).lower(), 'taste' if m.group(2) else 'behaviour'
+        if (level, family) in FLAG_LABEL:
+            flags.append((level, family, m.group(3).strip()))
+        else:
+            problems.append('a "%s%s" flag does not exist and was ignored' % (level, ' taste' * (family == 'taste')))
+        return ''
+    return FLAG.sub(take, text), flags, problems
+
+
 def _beat(title, raw):
-    """One beat: its own prose, then (hunk id, level, reason, note prose, marks) items."""
+    """One beat: its own prose, then (hunk id, level, flags, note prose, marks) items."""
     parts = PLACEHOLDER.split(raw)
     items = []
     for i in range(1, len(parts), 4):
-        level = parts[i + 1].lower() if parts[i + 1] else None
-        reason = (parts[i + 2] or '').strip() if level else ''
-        rest, marks = _take_marks(parts[i + 3])
-        items.append((parts[i], level, reason, _prose(rest), marks))
+        placed = parts[i + 1].lower() if parts[i + 1] else None
+        rest, flags, problems = _take_flags(parts[i + 3])
+        rest, marks = _take_marks(rest)
+        if placed in FLAG_LEVEL:
+            flags.insert(0, (placed, 'behaviour', (parts[i + 2] or '').strip()))
+        level = LEVEL_NAME[max([0 if placed == 'skip' else 1] + [FLAG_LEVEL[f[0]] for f in flags])]
+        marks += [('invalid', None, problem) for problem in problems]
+        items.append((parts[i], level, flags, _prose(rest), marks))
     say, strays = _take_marks(parts[0])
-    if strays:
-        # A mark before the first placeholder belongs to no hunk: reported, not shown.
-        items.insert(0, (None, None, '', '', [('invalid', None, 'a focus/dim comment stood before any placeholder and was ignored')]))
+    say, loose, _ = _take_flags(say)
+    if strays or loose:
+        # A mark or flag before the first placeholder belongs to no hunk: reported, not shown.
+        items.insert(0, (None, None, [], '', [('invalid', None, 'a %s comment stood before any placeholder and was ignored'
+                                               % ('focus/dim' if strays else 'flag'))]))
     return {'title': _title(title) if title else '', 'say': _prose(say), 'items': items}
 
 
@@ -678,15 +715,8 @@ def _key(h):
     return hashlib.md5(('\n'.join(h.body) or (h.path + '\n'.join(h.header))).encode('utf-8')).hexdigest()[:10]
 
 
-FLAG_LABEL = {
-    'note': 'Decide',
-    'fishy': 'Weird',
-    'hot': 'Costly if wrong',
-}
-
-
-def figure(h, ident, level, reason, note='', ranges=None):
-    """One hunk: its sentence with the level badge in front, the level's reason if any,
+def figure(h, ident, level, flags=(), note='', ranges=None):
+    """One hunk: its sentence with the level badge in front, a line per flag saying why,
     then the diff card. The whole thing is one figure with the level as its left edge, so
     the hunks of a beat form a vertical line striped by attention level."""
     kind = _kind(h)
@@ -711,8 +741,6 @@ def figure(h, ident, level, reason, note='', ranges=None):
     note = note or '<p></p>'
     note = re.sub(r'<p\b[^>]*>', lambda m: m.group(0) + badge, note, count=1)
     attrs = ''
-    if reason:
-        attrs += ' data-reason="%s"' % html.escape(reason, quote=True)
     grow = new_range(h) if h.path in _SOURCES else None
     if grow:
         attrs += ' data-path="%s" data-from="%d" data-to="%d"' % (html.escape(h.path, quote=True), grow[0], grow[1])
@@ -730,11 +758,11 @@ def figure(h, ident, level, reason, note='', ranges=None):
     out = ['<figure class="hunk lvl-%s%s" id="%s" data-key="%s" data-level="%d"%s>'
            % (name, ' file' if not h.body else '', ident, _key(h), LEVELS[level], attrs),
            '<div class="note">%s</div>' % note]
-    if level in ('note', 'fishy', 'hot'):
+    for flag_level, family, why in flags:
         # A heat explanation is plain text inside a comment, so code names come in backticks;
         # they become code spans after escaping, so nothing else in it can turn into markup.
-        text = re.sub(r'`([^`]+)`', r'<code>\1</code>', html.escape(reason)) if reason else 'please check this change'
-        out.append('<p class="flag %s"><b>%s:</b> %s</p>' % (level, FLAG_LABEL[level], text))
+        text = re.sub(r'`([^`]+)`', r'<code>\1</code>', html.escape(why)) if why else 'please check this change'
+        out.append('<p class="flag %s %s"><b>%s:</b> %s</p>' % (flag_level, family, FLAG_LABEL[(flag_level, family)], text))
     out.append('<div class="card">')
     out.append('<figcaption><span class="where">%s</span><span class="tools"></span></figcaption>' % where)
     if h.body:
@@ -764,8 +792,8 @@ def figure(h, ident, level, reason, note='', ranges=None):
 LEGEND = [
     (0, 'skip', 'Nothing to decide or fear. Trust the description.'),
     (1, 'read', 'Ordinary code. One attentive pass.'),
-    (2, 'note', 'You have a decision to make. The explanation says which.'),
-    (3, 'fishy', 'Something here does not add up. The explanation says how far it was checked.'),
+    (2, 'note', 'A decision to make, or a debt to weigh. The explanation says which.'),
+    (3, 'fishy', 'Something does not add up, or a burden that cannot stay. The explanation says what.'),
     (4, 'hot', 'This hunk decides something costly. Read every line, however it looks.'),
 ]
 
@@ -831,7 +859,7 @@ def render(hunks, texts, git_args, out_path='', sources=None):
     seen, unknown, dupes, mark_problems = {}, [], [], []
     concept_problems = list(_CONCEPT_PROBLEMS)
 
-    def fig(hid, level, reason, note='', marks=()):
+    def fig(hid, level, flags=(), note='', marks=()):
         if hid is None:
             # Not a hunk: a mark that stood where no hunk was. Report it and render nothing.
             mark_problems.extend(m[2] for m in marks)
@@ -845,7 +873,7 @@ def render(hunks, texts, git_args, out_path='', sources=None):
             dupes.append(hid)
         ranges, problems = resolve_marks(by_id[hid], marks)
         mark_problems.extend(problems)
-        return figure(by_id[hid], hid if n == 1 else '%s-%d' % (hid, n), level, reason, note, ranges)
+        return figure(by_id[hid], hid if n == 1 else '%s-%d' % (hid, n), level, flags, note, ranges)
 
     mark_problems.extend(_PROBLEMS)
     body = []
@@ -872,7 +900,7 @@ def render(hunks, texts, git_args, out_path='', sources=None):
         body.append('<div class="intro"><p>These hunks were not placed in any topic. '
                     'They are shown here so nothing is hidden.</p></div>')
         body.append('<section class="beat"><div class="say"></div><div class="show">%s</div></section>'
-                    % '\n'.join(fig(h.id, None, '') for h in missing))
+                    % '\n'.join(fig(h.id, None) for h in missing))
         body.append('</section>')
 
     top = _git('rev-parse', '--show-toplevel')
@@ -922,8 +950,8 @@ def chapter_concepts(ch, by_id, n):
     prose = [ch['intro']]
     for beat in ch['beats']:
         prose.append(beat['say'])
-        for hid, level, reason, note, marks in beat['items']:
-            prose += [note, reason]
+        for hid, level, flags, note, marks in beat['items']:
+            prose += [note] + [flag[2] for flag in flags]
             if hid in by_id:
                 h = by_id[hid]
                 code.append((language_of(h.path, h.body), '\n'.join(l[1:] for l in h.body[1:])))
@@ -951,8 +979,8 @@ def _beat_html(beat, fig):
     if beat['say']:
         say.append(beat['say'])
     show = []
-    for hid, level, reason, note, marks in beat['items']:
-        show.append(fig(hid, level, reason, note, marks))
+    for hid, level, flags, note, marks in beat['items']:
+        show.append(fig(hid, level, flags, note, marks))
     show = [piece for piece in show if piece]   # a hunk-less problem item renders nothing
     if not show:
         return '<section class="beat solo"><div class="say">%s</div></section>' % '\n'.join(say)

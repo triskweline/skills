@@ -126,7 +126,7 @@ data, and nobody would know.</p>
       <p>A second paragraph, so the sticky column has something to be sticky about.</p>
     </div>
     <div class="show">
-      <figure class="hunk lvl-hot" id="h1" data-key="deadbeef" data-level="4" data-reason="runs on every request" data-focus="3,6-7" data-dim="4-5">
+      <figure class="hunk lvl-hot" id="h1" data-key="deadbeef" data-level="4" data-focus="3,6-7" data-dim="4-5">
         <div class="note"><p><span class="lvl">hot</span>The four readers and writers, swapped for the accessor.</p></div>
         <p class="flag hot"><b>Costly if wrong:</b> runs on every request; a wrong reader here lets every form through</p>
         <div class="card">
@@ -142,7 +142,7 @@ data, and nobody would know.</p>
 </code></pre>
         </div>
       </figure>
-      <figure class="hunk lvl-fishy" id="h2" data-key="cafebabe" data-level="3" data-reason="submitter can be null">
+      <figure class="hunk lvl-fishy" id="h2" data-key="cafebabe" data-level="3">
         <div class="note"><p><span class="lvl">fishy</span>The disable path, same swap.</p></div>
         <p class="flag fishy"><b>Weird:</b> readDisabled is called with a submitter that can be null two lines up</p>
         <div class="card">
@@ -168,7 +168,7 @@ data, and nobody would know.</p>
 </code></pre>
         </div>
       </figure>
-      <figure class="hunk lvl-note file" id="h3" data-key="feedface" data-level="2" data-reason="a 2x asset with no 1x sibling">
+      <figure class="hunk lvl-note file" id="h3" data-key="feedface" data-level="2">
         <div class="note"><p><span class="lvl">note</span>The retina logo, replaced wholesale.</p></div>
         <p class="flag note"><b>Decide:</b> a 2x asset with no 1x sibling; fine if the layout only ever uses this size</p>
         <div class="card">

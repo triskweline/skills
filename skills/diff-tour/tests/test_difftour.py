@@ -135,10 +135,10 @@ class Repo(RepoCase):
         # Prose before a placeholder belongs to the beat; prose after it is the hunk's note.
         self.assertRegex(page, r'(?s)<div class="say">[^<]*<h3>First beat</h3>.*Beat prose.*Desc of h1.*</div><div class="show">')
         self.assertIn('<figure class="hunk lvl-fishy" id="h3"', page)
-        self.assertIn('data-level="3" data-reason="the greeting lost its exclamation"', page)
+        self.assertIn('data-level="3"', page)
         # The sentence opens with the badge, the reason follows in the level's colour, then the card.
         self.assertIn('<div class="note"><p><span class="lvl">fishy</span>Desc of h3.</p></div>\n'
-                      '<p class="flag fishy"><b>Weird:</b> the greeting lost its exclamation</p>\n'
+                      '<p class="flag fishy behaviour"><b>Weird:</b> the greeting lost its exclamation</p>\n'
                       '<div class="card">\n<figcaption><span class="where">b.txt:1', page)
         self.assertIn('<figure class="hunk lvl-plain" id="h1" data-key="', page)
         self.assertIn('data-level="1"', page)
@@ -576,7 +576,7 @@ class Repo(RepoCase):
         for hid in moved_ids:
             self.assertRegex(page, r'id="%s" [^>]*data-dim="[0-9,-]+"' % hid)   # dimmed with no worker mark
         self.assertNotRegex(page, r'id="h1" [^>]*data-dim')
-        self.assertNotIn('line mark', err)
+        self.assertNotIn('comment:', err)
 
     def test_dim_yields_to_focus_and_whole_hunk_marks_are_dropped(self):
         # h2 body: 1 " line7" 2 " line8" 3 " line9" 4 "-line10" 5 "+line10 tail"
@@ -640,7 +640,7 @@ console.log('ok');
 
     def test_fishy_without_reason_gets_a_default(self):
         page, out, err = self.assemble('<h2>A</h2><!-- hunk h1 fishy --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('<p class="flag fishy"><b>Weird:</b> please check this change</p>', page)
+        self.assertIn('<p class="flag fishy behaviour"><b>Weird:</b> please check this change</p>', page)
 
     def test_all_five_levels_render(self):
         page, out, err = self.assemble(
@@ -652,15 +652,44 @@ console.log('ok');
         self.assertIn('<span class="lvl">skip</span>', page)
         self.assertNotIn('class="flag skip"', page)
         self.assertIn('<figure class="hunk lvl-note" id="h2"', page)
-        self.assertIn('<p class="flag note"><b>Decide:</b> a default worth a conscious yes</p>', page)
+        self.assertIn('<p class="flag note behaviour"><b>Decide:</b> a default worth a conscious yes</p>', page)
         self.assertIn('<figure class="hunk lvl-hot" id="h3"', page)
-        self.assertIn('data-level="4" data-reason="verification runs on every request"', page)
-        self.assertIn('<p class="flag hot"><b>Costly if wrong:</b> verification runs on every request</p>', page)
+        self.assertIn('data-level="4"', page)
+        self.assertIn('<p class="flag hot behaviour"><b>Costly if wrong:</b> verification runs on every request</p>', page)
         self.assertIn('<figure class="hunk lvl-plain file" id="h4"', page)
-        # Reasons are escaped into the attribute and the aside alike.
+        # Reasons are escaped.
         page, out, err = self.assemble('<h2>A</h2><!-- hunk h1 note: uses <b> & "quotes" --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('data-reason="uses &lt;b&gt; &amp; &quot;quotes&quot;"', page)
         self.assertIn(' uses &lt;b&gt; &amp; &quot;quotes&quot;</p>', page)
+
+    def test_one_flag_per_reason_and_the_highest_sets_the_level(self):
+        page, out, err = self.assemble(
+            '<h2>A</h2>\n'
+            '<!-- hunk h1 -->\n<!-- fishy: the guard lets `nil` roles through -->\n<!-- note taste: a second sum of the day -->\n<p>S1.</p>\n'
+            '<!-- hunk h2 skip -->\n<!-- read taste: a vague local name -->\n<p>S2.</p>\n'
+            '<!-- hunk h3 -->\n<!-- fishy taste: one-screen logic in `User` -->\n<p>S3.</p>\n'
+            '<!-- hunk h4 -->')
+        self.assertEqual(err, '')
+        h1 = page[page.index('id="h1"'):page.index('id="h2"')]
+        self.assertIn('data-level="3"', h1)
+        self.assertIn('<p class="flag fishy behaviour"><b>Weird:</b> the guard lets <code>nil</code> roles through</p>', h1)
+        self.assertIn('<p class="flag note taste"><b>Debt:</b> a second sum of the day</p>', h1)
+        self.assertLess(h1.index('Weird'), h1.index('Debt'))     # in the order written
+        # A flag lifts a skip hunk to its own level.
+        self.assertIn('<figure class="hunk lvl-plain" id="h2"', page)
+        self.assertIn('<p class="flag read taste"><b>Nit:</b> a vague local name</p>', page)
+        self.assertIn('<figure class="hunk lvl-fishy" id="h3"', page)
+        self.assertIn('<b>Tar pit:</b>', page)
+
+    def test_flags_that_do_not_exist_or_belong_to_no_hunk_are_reported(self):
+        page, out, err = self.assemble(
+            '<h2>A</h2>\n<h3>B</h3>\n<!-- note: before any hunk -->\n<p>Beat.</p>\n'
+            '<!-- hunk h1 -->\n<!-- hot taste: taste never reaches hot -->\n<!-- read: no behaviour nit -->\n<p>S.</p>\n'
+            '<!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
+        self.assertIn('comment: a flag comment stood before any placeholder and was ignored', err)
+        self.assertIn('comment: h1: a "hot taste" flag does not exist and was ignored', err)
+        self.assertIn('comment: h1: a "read" flag does not exist and was ignored', err)
+        self.assertIn('<figure class="hunk lvl-plain" id="h1"', page)
+        self.assertNotIn('before any hunk', page)
 
     def test_missing_double_dash_prints_usage(self):
         code, out, err = hunks(self.dir, 'HEAD')
