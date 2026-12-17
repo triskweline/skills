@@ -186,18 +186,11 @@ body {
   border-bottom: 1px solid var(--line-2);
   display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .4rem;
 }
-/* The head holds the reading modes: a small label, then the three modes stacked, each with
-   a sub-label saying what it shows, then Reset. */
-#nav .nav-head { gap: .5rem .25rem; }
-#nav .nav-head .modes { flex: 1 0 100%; display: grid; gap: .25rem; }
-#nav .nav-head .modes button.mode { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .4rem .45rem; text-align: left; line-height: 1.2; }
-#nav .nav-head .modes button.mode b { font-weight: 600; font-size: 13px; }
-#nav .nav-head .modes button.mode span { font-size: 11px; color: var(--muted); }
-#nav .nav-head button.mode[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-#nav .nav-head .lbl { flex: 1 0 100%; font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-#nav .nav-head button.plain { padding: .3rem .4rem; display: inline-flex; align-items: center; gap: .3rem; }
-#nav .nav-head button.reset { margin-left: auto; }
-#nav .nav-head .sq { width: 10px; height: 10px; border-radius: 2px; }
+/* The head names the current reading mode, chosen in the cards under the summary, and
+   holds Reset. */
+#nav .nav-head { justify-content: space-between; }
+#nav .nav-head .current-mode { font-size: 15px; font-weight: 600; color: var(--ink); }
+#nav .nav-head button.plain { padding: .3rem .5rem; }
 /* The chapter list shares the sidebar's height in proportion to chapter size: report.js
    sets each entry's flex-grow to its hunk count, so a forty-hunk chapter takes more room
    than a two-hunk one, and every entry keeps a minimum height so small chapters stay
@@ -210,9 +203,11 @@ body {
 }
 #nav > ol > li + li { border-top: 1px solid var(--line-2); }
 /* The chapter's heat, as one fat stripe down its left edge: one segment per hunk in
-   reading order, sized by the hunk's line count, coloured by its level. report.js paints
-   it as a gradient. It links nothing; it is a glance, not a control. */
-#nav > ol > li > .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--stripe); }
+   reading order, sized by the hunk's line count, coloured by its level. A note, fishy or
+   hot segment shows its flags on hover and links to its hunk. */
+#nav > ol > li > .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 11px; display: flex; flex-direction: column; }
+#nav > ol > li > .stripe > * { display: block; flex-basis: 0; min-height: 2px; }
+#nav > ol > li > .stripe > a:hover { filter: brightness(.85); }
 #nav > ol > li > a {
   display: flex; align-items: baseline; gap: .55rem;
   padding: .5rem 1.25rem .5rem 1.25rem;
@@ -332,50 +327,58 @@ h1 {
   letter-spacing: -.015em; margin: 0;
 }
 p.meta {
-  margin: .7rem 0 0; color: var(--muted);
+  margin: 0 0 .5rem; color: var(--muted);
   font: 12.5px/1.6 var(--mono);
 }
 p.meta b { color: var(--ink-2); font-weight: 500; }
 p.meta b.added { color: var(--ok); }
 p.meta b.removed { color: var(--fishy); }
 
-/* The way past the summary and legend, for a reader who already knows the change. */
-p.skip { margin: .8rem 0 0; }
-p.skip a {
-  font: 500 14px/1.4 var(--sans); color: var(--accent);
-  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent); text-underline-offset: 3px;
+/* The summary's tabs: a strip of tabs on the top-left corner of a card that holds the
+   open panel. Without JavaScript the strip is hidden and every panel shows, under its own
+   heading. */
+.summary .tabs { margin-top: 2rem; }
+.summary .tablist { display: none; }
+.js .summary .tablist {
+  display: inline-flex; position: relative; z-index: 1; margin-bottom: -1px;
+  background: var(--panel-2); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 10px 10px 0 0; overflow: hidden;
 }
-p.skip a:hover { text-decoration-color: var(--accent); }
-
-/* A folded part: its heading is the toggle. A chevron hangs in the margin, so the heading
-   lines up with the headings that do not fold, and turns down when open; while folded,
-   a muted ellipsis after the heading says there is more. */
-details.fold > summary { list-style: none; position: relative; display: flex; align-items: baseline; gap: .45rem; cursor: pointer; width: fit-content; }
-details.fold > summary::-webkit-details-marker { display: none; }
-details.fold > summary::before {
-  content: ""; position: absolute; left: -1.25rem; top: 50%;
-  width: .42rem; height: .42rem; border-right: 1.7px solid var(--muted); border-bottom: 1.7px solid var(--muted);
-  transform: translate(-25%, -60%) rotate(-45deg); transition: transform .15s;
+.summary .tablist button {
+  border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: transparent; padding: .65rem 1.35rem; cursor: pointer;
+  font: 600 14.5px/1.2 var(--sans); color: var(--muted);
 }
-details.fold[open] > summary::before { transform: translate(-25%, -75%) rotate(45deg); }
-details.fold > summary > :is(h2, h3) { margin: 0; }
-details.fold > summary .toggle { color: var(--muted); font-weight: 400; font-size: 1.05rem; }
-details.fold > summary:has(> h2) .toggle { font-size: 1.37rem; }
-details.fold > summary .toggle::before { content: "…"; }
-details.fold[open] > summary .toggle::before { content: none; }
-details.fold > summary:hover > :is(h2, h3) { color: var(--accent); }
-details.fold > summary:hover::before { border-color: var(--accent); }
-details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.summary details.fold { margin: 1.5rem 0 0; }
-.summary details.fold > .fold-body { margin-top: .5rem; }
-details.fold.guide { margin: 3rem 0 0; }
-details.fold.guide > .fold-body { margin-top: .6rem; }
+.summary .tablist button:last-child { border-right: 0; }
+.summary .tablist button:hover { color: var(--ink); }
+.summary .tablist button[aria-selected="true"] { background: var(--panel); color: var(--ink); border-bottom-color: var(--panel); box-shadow: inset 0 2px 0 var(--accent); }
+.js .summary .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 0 10px 10px 10px; padding: 1.2rem 1.5rem 1.4rem; }
+.js .summary .panel[hidden] { display: none; }
+.js .summary .panel-title { display: none; }
+.summary .panel > :first-child, .summary .panel > .panel-title + * { margin-top: 0; }
+.summary .panel > :last-child { margin-bottom: 0; }
+.summary .panel table { margin: 0 0 1.4rem; }
 
-/* The legend: one row per attention level, the level's square on the left, what it asks
-   of the reader, and for skip, read and note a button that marks every hunk of that
-   level viewed. That is how a reader chooses how deep to go: a skim marks skip, read
-   and note viewed and leaves fishy and hot open. The squares are the strips' squares. */
-h2.legend-title { font-size: 1.37rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+/* The reading modes, as three cards under the summary: what each gives the reader, and
+   how much is left to read in it. */
+.ways { margin-top: 2.6rem; max-width: 900px; }
+.ways h2 { font-size: 1.3rem; line-height: 1.3; font-weight: 600; margin: 0 0 .8rem; color: var(--ink); }
+.ways .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+button.mode {
+  display: flex; flex-direction: column; gap: .4rem; text-align: left; cursor: pointer;
+  border: 2px solid var(--line); background: var(--panel); border-radius: 10px;
+  padding: .9rem 1rem; min-height: 8rem; font: inherit; color: var(--ink-2);
+}
+button.mode:hover { border-color: var(--faint); }
+button.mode b { font-size: 17px; font-weight: 600; color: var(--ink); }
+button.mode .what { font-size: 13.5px; line-height: 1.45; }
+button.mode .count { margin-top: auto; font: 12.5px/1.4 var(--mono); color: var(--ink); }
+button.mode[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 900px) { .ways .modes { grid-template-columns: 1fr; } }
+
+/* The legend, in the summary's "How to read" tab: one row per attention level, the
+   level's square on the left, what it asks of the reader and which labels it carries.
+   The squares are the strips' squares. */
 .legend {
   max-width: 900px; margin: 0;
   display: grid; grid-template-columns: auto auto 1fr; gap: .35rem .8rem; align-items: center;

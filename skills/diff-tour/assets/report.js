@@ -11,6 +11,9 @@
   'use strict';
 
   var uid = document.documentElement.getAttribute('data-uid') || 'x';
+  /* Tells the stylesheet that the controls below are live: the summary's tabs show one
+     panel at a time only then, and stay a plain document otherwise. */
+  document.documentElement.classList.add('js');
 
   /* ---- storage. file:// shares one origin across every tour on the machine, so keys
      carry the tour's own uid. Browsers that refuse storage for file origins throw on
@@ -258,23 +261,31 @@
   var links = {};
   var LEVEL_VAR = ['var(--line)', 'var(--l1)', 'var(--l2)', 'var(--l3)', 'var(--l4)'];
 
+  function lines(fig) {
+    var code = fig.querySelector('pre > code');
+    return code ? Math.max(1, code.textContent.split('\n').length - 1) : 1;
+  }
+  /* One segment per hunk. A note, fishy or hot segment carries its flags as a tooltip and
+     links to its hunk, so the reader learns why a chapter is warm without scrolling. */
   function stripe(figs) {
-    var sizes = figs.map(function (fig) {
-      var code = fig.querySelector('pre > code');
-      return code ? Math.max(1, code.textContent.split('\n').length - 1) : 1;
-    });
-    var total = sizes.reduce(function (a, b) { return a + b; }, 0) || 1;
-    var stops = [], at = 0;
-    figs.forEach(function (fig, i) {
-      var lvl = +(fig.getAttribute('data-level') || '1');
-      var from = at, to = at + 100 * sizes[i] / total;
-      stops.push(LEVEL_VAR[lvl] + ' ' + from.toFixed(2) + '% ' + to.toFixed(2) + '%');
-      at = to;
-    });
     var el = document.createElement('span');
     el.className = 'stripe';
-    el.setAttribute('aria-hidden', 'true');
-    el.style.setProperty('--stripe', 'linear-gradient(to bottom, ' + stops.join(', ') + ')');
+    figs.forEach(function (fig) {
+      var lvl = +(fig.getAttribute('data-level') || '1');
+      var seg = document.createElement(lvl >= 2 ? 'a' : 'span');
+      seg.style.flexGrow = lines(fig);
+      seg.style.background = LEVEL_VAR[lvl];
+      if (lvl >= 2) {
+        var why = [].map.call(fig.querySelectorAll(':scope > p.flag'), function (p) { return p.textContent.trim(); });
+        seg.href = '#' + fig.id;
+        seg.title = why.concat(fig.getAttribute('data-loc') || []).join('\n');
+        seg.setAttribute('aria-label', seg.title);
+        seg.addEventListener('click', function () { collapse(fig, false); });
+      } else {
+        seg.setAttribute('aria-hidden', 'true');
+      }
+      el.appendChild(seg);
+    });
     return el;
   }
 
@@ -338,8 +349,9 @@
     if (bar) bar.style.setProperty('--progress', (need.length ? 100 * countSeen(need) / need.length : 100) + '%');
   });
 
-  /* ---- the sidebar's mode buttons. The tooltip says exactly what a mode sets aside and
-     how many hunks that is in this tour; the sub-label in the markup says it in short. ---- */
+  /* ---- the reading-mode cards under the summary. Each card's count says how much is
+     left to read in that mode; the tooltip says exactly what it folds. The sidebar head
+     names the current mode. ---- */
   function level(f) { return f.getAttribute('data-level') || '1'; }
   var SET_ASIDE = {
     deep: 'skip hunks',
@@ -352,7 +364,11 @@
     var was = mode;
     mode = name;
     var n = hunks.filter(aside).length;
+    var left = hunks.filter(function (f) { return !aside(f); });
     mode = was;
+    var count = b.querySelector('.count');
+    if (count) count.textContent = left.length + ' hunk' + (left.length === 1 ? '' : 's') + ' \u00b7 '
+      + left.reduce(function (sum, f) { return sum + lines(f); }, 0) + ' lines';
     b.title = 'Folds ' + SET_ASIDE[name] + ' (' + n + ' of ' + hunks.length + ' here). Folded hunks don\u2019t count as left to read; fishy and hot hunks always stay open.';
     b.addEventListener('click', function () {
       if (mode === name) return;
@@ -362,6 +378,36 @@
       repaint();
     });
     painters.push(function () { b.setAttribute('aria-pressed', mode === name ? 'true' : 'false'); });
+  });
+  var current = document.querySelector('#nav .current-mode');
+  if (current) painters.push(function () {
+    var on = document.querySelector('button.mode[data-mode="' + mode + '"] b');
+    current.textContent = on ? on.textContent : '';
+  });
+
+  /* ---- the summary's tabs: one panel at a time, the first open. ---- */
+  [].forEach.call(document.querySelectorAll('.tabs'), function (box) {
+    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        show(next);
+        next.focus();
+      });
+    });
+    if (tabs.length) show(tabs[0]);
   });
 
   var reset = nav && nav.querySelector('.reset');
@@ -603,23 +649,6 @@
 
   /* The legend's example hunk is static, so its faded lines get their hover here. */
   [].forEach.call(document.querySelectorAll('.marks-demo .ln.dim'), hoverDim);
-
-  /* ---- the legend is the same on every tour, so once the reader has seen it on two
-     tours it starts folded. Seen means scrolled into view, counted once per page; the key
-     has no tour uid, since every tour on the machine shares the file:// origin. ---- */
-  var guideFold = document.querySelector('details.guide');
-  if (guideFold) {
-    var guideKey = 'difftour.guide-seen', guideSeen = +(store.get(guideKey) || 0);
-    if (guideSeen >= 2) guideFold.open = false;
-    else if (window.IntersectionObserver) {
-      var watch = new IntersectionObserver(function (entries) {
-        if (!entries.some(function (e) { return e.isIntersecting; })) return;
-        watch.disconnect();
-        store.set(guideKey, String(guideSeen + 1));
-      }, { threshold: 0.6 });
-      watch.observe(guideFold.querySelector('.legend'));
-    }
-  }
 
   /* ---- key concepts: each chapter carries popovers explaining the names its worker
      picked. Every occurrence of such a name in the chapter's code and code spans gets a

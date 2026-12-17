@@ -484,41 +484,67 @@ def _arrow_column(summary_html):
     return ROW.sub(row, summary_html)
 
 
-PROBLEM_H2 = re.compile(r'(<h2[^>]*>\s*the problem\s*</h2>)(.*?)(?=<h2\b|$)', re.S | re.I)
-
-
-def _problem_block(summary_html):
-    """The problem is the one part of the summary whose job is to make the reader care, so
-    it is set larger than body copy; wrapping it lets the stylesheet find it."""
-    return PROBLEM_H2.sub(lambda m: m.group(1) + '\n<div class="problem">' + m.group(2).strip() + '</div>\n',
-                          summary_html, count=1)
-
-
 def _with_bylines(summary_html):
     def add(m):
         key = re.sub(r'<[^>]+>', '', m.group(3)).strip().lower().rstrip('.')
         line = BYLINES.get(key)
         return m.group(1) + ('\n<p class="byline">%s</p>' % line if line else '')
-    return _folds(_spectrum_rows(_arrow_column(_problem_block(HEADING.sub(add, summary_html)))))
+    return _spectrum_rows(_arrow_column(HEADING.sub(add, summary_html)))
 
 
-# Two parts of the summary matter only to some readers, some of the time: they start folded
-# under their heading, and a click opens them. Native <details>, so they open with the
-# keyboard and without JavaScript.
-FOLDED = ('not changed, deliberately', 'alternatives')
-FOLD_H3 = re.compile(r'(<h3[^>]*>(.*?)</h3>)(.*?)(?=<h[23]\b|$)', re.S | re.I)
+# The summary's fixed <h2> sections, laid out under the title: the problem as a paragraph of
+# its own, set larger, since it is the one part whose job is to make the reader care; the
+# rest as tabs, pairing what goes together, with the reading guide as the last tab. Any
+# other section joins the first tab, so nothing a summary holds is lost.
+H2_SPLIT = re.compile(r'(<h2[^>]*>.*?</h2>)', re.S | re.I)
+TABS = [('changes', 'Changes'), ('approach', 'Approach'), ('reading', 'How to read')]
 
 
-def fold(heading, body, cls='fold', open_=False):
-    return ('<details class="%s"%s><summary>%s<span class="toggle" aria-hidden="true"></span></summary>'
-            '<div class="fold-body">%s</div></details>\n' % (cls, ' open' if open_ else '', heading, body.strip()))
+def _heading_key(heading):
+    return re.sub(r'<[^>]+>', '', heading).strip().lower().rstrip('.')
 
 
-def _folds(summary_html):
-    def wrap(m):
-        key = re.sub(r'<[^>]+>', '', m.group(2)).strip().lower().rstrip('.')
-        return fold(m.group(1), m.group(3)) if key in FOLDED else m.group(0)
-    return FOLD_H3.sub(wrap, summary_html)
+def summary_head(summary_html):
+    parts = H2_SPLIT.split(summary_html or '')
+    problem, panels = [parts[0]], {'changes': [], 'approach': []}
+    for i in range(1, len(parts), 2):
+        key, body = _heading_key(parts[i]), parts[i + 1]
+        if key == 'the problem':
+            problem.append(body)
+        elif key == 'what changes':
+            panels['changes'].append(body)
+        elif key == 'how it was built':
+            panels['approach'].append('<h3>How it was built</h3>' + body)
+        else:
+            panels['changes'].append(parts[i] + body)
+    panels['reading'] = ['<div class="legend">%s</div>\n%s' % (
+        ''.join('<div class="row"><span class="sq l%d"></span><b>%s</b><span>%s</span></div>' % row for row in LEGEND),
+        marks_example())]
+    out = []
+    if ''.join(problem).strip():
+        out.append('<div class="problem">%s</div>' % ''.join(problem).strip())
+    tabs = [(key, label) for key, label in TABS if ''.join(panels[key]).strip()]
+    out.append('<div class="tabs"><div class="tablist" role="tablist" aria-label="About this change">%s</div>%s</div>' % (
+        ''.join('<button type="button" role="tab" id="tab-%s" aria-controls="panel-%s" aria-selected="%s">%s</button>'
+                % (key, key, 'true' if n == 0 else 'false', label) for n, (key, label) in enumerate(tabs)),
+        ''.join('<section class="panel" id="panel-%s" role="tabpanel" aria-labelledby="tab-%s"><h2 class="panel-title">%s</h2>%s</section>'
+                % (key, key, label, '\n'.join(panels[key]).strip()) for key, label in tabs)))
+    return '<div class="summary">%s</div>' % '\n'.join(out)
+
+
+# The reading modes, as three cards under the summary. report.js fills each card's count
+# and wires the choice; without JavaScript they are a plain description.
+MODES = [
+    ('deep', 'Deep dive', 'Nearly all code and tests. Only the mechanical parts, like lockfiles and renames, stay folded.'),
+    ('review', 'Review', 'All the code. Tests only where something needs your attention.'),
+    ('triage', 'Triage', 'Only what needs your judgement: decisions, debts and risks. Everything routine stays folded.'),
+]
+
+
+def ways():
+    return ('<section class="ways"><h2>Ways to read this tour</h2><div class="modes" role="group" aria-label="Reading mode">%s</div></section>'
+            % ''.join('<button class="mode" type="button" data-mode="%s"><b>%s</b><span class="what">%s</span><span class="count"></span></button>'
+                      % mode for mode in MODES))
 
 
 SPECTRUM_H3 = re.compile(r'<h3[^>]*>\s*alternatives\s*</h3>', re.I)
@@ -785,23 +811,15 @@ def figure(h, ident, level, flags=(), note='', ranges=None):
 
 # ---------------------------------------------------------------------- page
 
-# The legend, once, at the top: the level's square on the left, what it asks of the
-# reader on the right. It is explanation only; the reading modes that fold whole levels
-# live in the sidebar, where they stay in reach. It opens unfolded until the reader has
-# seen it on two tours; report.js counts and folds it then.
+# The legend, in the summary's "How to read" tab: the level's square on the left, what it
+# asks of the reader and which flag labels it carries on the right.
 LEGEND = [
-    (0, 'skip', 'Nothing to decide or fear. Trust the description.'),
-    (1, 'read', 'Ordinary code. One attentive pass.'),
-    (2, 'note', 'A decision to make, or a debt to weigh. The explanation says which.'),
-    (3, 'fishy', 'Something does not add up, or a burden that cannot stay. The explanation says what.'),
-    (4, 'hot', 'This hunk decides something costly. Read every line, however it looks.'),
+    (0, 'skip', 'Nothing to decide or fear. Trust the sentence.'),
+    (1, 'read', 'Ordinary code. One attentive pass. A Nit says what reads a little worse.'),
+    (2, 'note', 'Decide: a decision to make. Debt: a shortcut to weigh.'),
+    (3, 'fishy', 'Weird: something does not add up. Tar pit: a burden that cannot stay.'),
+    (4, 'hot', 'Costly if wrong: read every line, however it looks.'),
 ]
-
-
-def legend():
-    rows = ''.join('<div class="row"><span class="sq l%d"></span><b>%s</b><span>%s</span></div>' % row for row in LEGEND)
-    return fold('<h2 class="legend-title">How to read this tour</h2>',
-                '<div class="legend">%s</div>\n%s' % (rows, marks_example()), 'fold guide', open_=True)
 
 
 # The line marks, explained by example: a fixed mini hunk, the same on every tour, with each
@@ -911,16 +929,10 @@ def render(hunks, texts, git_args, out_path='', sources=None):
     # share marks, while re-assembling the same tour keeps them.
     uid = hashlib.md5(os.path.abspath(out_path or 'diff-tour.html').encode('utf-8')).hexdigest()[:10]
     title = title or 'Diff tour'
-    head = ['<h1>%s</h1>' % title,
-            '<p class="meta">%s</p>' % _meta(hunks, repo, source)]
-    # A reader who already knows the change goes straight to the first chapter.
-    if body:
-        head.append('<p class="skip"><a href="#topic-1">Skip to the code</a></p>')
-    if summary:
-        head.append('<div class="summary">%s</div>' % summary)
-    # The legend sits between the summary and the first chapter: the reader meets the
-    # story first and the rules just before the first hunk they apply to.
-    head.append(legend())
+    head = ['<p class="meta">%s</p>' % _meta(hunks, repo, source),
+            '<h1>%s</h1>' % title,
+            summary_head(summary),
+            ways()]
 
     page = _read('layout.html')
     page = re.sub(r'<!--\s*\n  diff tour — the page shell.*?-->\n', '', page, count=1, flags=re.S)

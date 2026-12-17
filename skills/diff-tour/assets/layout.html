@@ -27,7 +27,7 @@
       div.ctx                      git's function context: the nearest declaration above the hunk
     section.beat.solo              a beat with no hunks — full width
 
-  The sidebar head's reading-mode buttons and the theme switch are markup here and wired by
+  The sidebar head's current mode and Reset button, and the theme switch, are markup here and wired by
   report.js; every other control — the chapter nav with its heat stripes, the beats'
   change lists, the viewed toggles, the flash that announces a finished chapter — is
   injected by report.js. The progress bar along the
@@ -56,12 +56,7 @@
 
 <nav id="nav">
   <div class="nav-head">
-    <span class="lbl">Reading mode</span>
-    <div class="modes" role="group" aria-label="Reading mode">
-      <button class="plain mode" type="button" data-mode="deep"><b>Deep dive</b><span>Everything but skip hunks</span></button>
-      <button class="plain mode" type="button" data-mode="review"><b>Review</b><span>All code, flagged tests</span></button>
-      <button class="plain mode" type="button" data-mode="triage"><b>Triage</b><span>Flagged code, risky tests</span></button>
-    </div>
+    <b class="current-mode"></b>
     <button class="plain reset" type="button" title="clear every viewed mark">Reset viewed</button>
   </div>
   <ol></ol>

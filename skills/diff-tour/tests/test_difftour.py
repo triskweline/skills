@@ -127,7 +127,7 @@ class Repo(RepoCase):
         self.assertTrue(page.startswith('<!doctype html>'))
         self.assertIn('<title>Tour x</title>', page)
         self.assertIn('<h1>Tour <code>x</code></h1>', page)
-        self.assertIn('<div class="summary"><p>The summary.</p></div>', page)
+        self.assertIn('<div class="summary"><div class="problem"><p>The summary.</p></div>', page)
         self.assertIn('<h2><span class="n">1</span><span class="t">Topic one</span></h2>', page)
         self.assertIn('<div class="intro"><p>Chapter intro.</p></div>', page)
         self.assertIn('<h3>First beat</h3>', page)
@@ -265,7 +265,10 @@ class Repo(RepoCase):
         self.assertEqual(page.count('<section class="chapter"'), 1)
         self.assertIn('<section class="chapter" id="topic-1">', page)
         self.assertIn('<div class="summary">', page)
-        self.assertLess(page.index('<div class="summary">'), page.index('<h2 class="legend-title">How to read this tour</h2>'))
+        # An unknown section joins the first tab; the reading guide is the last.
+        self.assertLess(page.index('id="panel-changes"'), page.index('<h2>What this change achieves</h2>'))
+        self.assertLess(page.index('<h2>What this change achieves</h2>'), page.index('id="panel-approach"'))
+        self.assertLess(page.index('id="panel-approach"'), page.index('id="panel-reading"'))
         # The line marks are explained by a fixed example right under the levels.
         self.assertLess(page.index('<div class="legend">'), page.index('<h3 class="marks-title">Inside a hunk</h3>'))
         for label in ('Must see', 'Normal', 'Skippable'):
@@ -277,7 +280,9 @@ class Repo(RepoCase):
         page, out, err = self.assemble(
             '<h1>T</h1>\n<h2>The problem</h2>\n<p>Setup, then the sting.</p>\n<h2>What changes</h2>\n<p>Nothing a user or API sees changes</p>',
             '<h2>Only chapter</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('<h2>The problem</h2>\n<div class="problem"><p>Setup, then the sting.</p></div>\n<h2>What changes</h2>', page)
+        self.assertIn('<div class="summary"><div class="problem"><p>Setup, then the sting.</p></div>\n<div class="tabs">', page)
+        self.assertNotIn('<h2>The problem</h2>', page)
+        self.assertIn('<h2 class="panel-title">Changes</h2><p>Nothing a user or API sees changes</p></section>', page)
 
     def test_before_after_table_gets_an_arrow_column(self):
         page, out, err = self.assemble(
@@ -307,32 +312,37 @@ class Repo(RepoCase):
         self.assertIn('</div><div class="prose"><p>Patch it.</p>\n<p>Patch it. <span class="buys"><strong>Buys:</strong> two lines.</span> '
                       '<span class="costs"><b>Costs</b>: still\nleaks.</span></p></div></div>', page)
         self.assertIn('<div class="lbl"><h4>Where this change sits</h4>\n</div><div class="prose"><p>Between.</p></div>', page)
-        # Alternatives start folded under their heading, the rows inside the fold.
-        self.assertIn('<details class="fold"><summary><h3>Alternatives</h3><span class="toggle" aria-hidden="true"></span></summary>'
-                      '<div class="fold-body"><div class="spectrum">', page)
-        self.assertLess(page.index('<h2>How it was built</h2>'), page.index('<details class="fold">'))
+        # How it was built and the alternatives share the Approach tab, open.
+        self.assertIn('<section class="panel" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach">'
+                      '<h2 class="panel-title">Approach</h2><h3>How it was built</h3>', page)
+        self.assertIn('<h3>Alternatives</h3>\n<div class="spectrum">', page)
+        self.assertNotIn('<details', page)
 
-    def test_not_changed_starts_folded_under_what_changes(self):
+    def test_what_changes_and_not_changed_share_the_first_tab(self):
         page, out, err = self.assemble(
             '<h1>T</h1>\n<h2>What changes</h2>\n<p>Rows.</p>\n<h3>Not changed, deliberately</h3>\n<ul><li>The store.</li></ul>\n'
             '<h2>How it was built</h2>\n<p>Thus.</p>',
             '<h2>Only chapter</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('<details class="fold"><summary><h3>Not changed, deliberately</h3><span class="toggle" aria-hidden="true"></span></summary>'
-                      '<div class="fold-body"><ul><li>The store.</li></ul></div></details>\n<h2>How it was built</h2>', page)
+        self.assertIn('<h2 class="panel-title">Changes</h2><p>Rows.</p>\n<h3>Not changed, deliberately</h3>\n<ul><li>The store.</li></ul></section>', page)
+        self.assertIn('<button type="button" role="tab" id="tab-changes" aria-controls="panel-changes" aria-selected="true">Changes</button>'
+                      '<button type="button" role="tab" id="tab-approach" aria-controls="panel-approach" aria-selected="false">Approach</button>'
+                      '<button type="button" role="tab" id="tab-reading" aria-controls="panel-reading" aria-selected="false">How to read</button>', page)
 
-    def test_page_opens_with_a_way_to_skip_to_the_code(self):
+    def test_page_opens_with_meta_title_summary_and_ways_to_read(self):
         page, out, err = self.assemble('<h1>T</h1>\n<h2>The problem</h2>\n<p>Why.</p>',
                                        '<h2>A</h2><!-- hunk h1 --><!-- hunk h2 --><!-- hunk h3 --><!-- hunk h4 -->')
-        self.assertIn('<p class="skip"><a href="#topic-1">Skip to the code</a></p>', page)
-        self.assertLess(page.index('<p class="meta">'), page.index('<p class="skip">'))
-        self.assertNotIn('standfirst', page)
-        # The legend opens unfolded, the example inside it; report.js folds it once the
-        # reader has seen it twice. Its levels carry no buttons: the reading modes are in the sidebar.
-        self.assertIn('<details class="fold guide" open><summary><h2 class="legend-title">How to read this tour</h2>', page)
-        self.assertNotIn('class="seen level"', page)
+        self.assertLess(page.index('<p class="meta">'), page.index('<h1>T</h1>'))
+        self.assertNotIn('Skip to the code', page)
+        # With only a problem, the reading guide is the one tab.
+        self.assertIn('<div class="tablist" role="tablist" aria-label="About this change">'
+                      '<button type="button" role="tab" id="tab-reading" aria-controls="panel-reading" aria-selected="true">How to read</button></div>', page)
+        self.assertLess(page.index('id="panel-reading"'), page.index('<div class="legend">'))
+        # The reading modes follow the summary, before the first chapter.
+        self.assertIn('<section class="ways"><h2>Ways to read this tour</h2>', page)
         for mode in ('deep', 'review', 'triage'):
             self.assertIn('data-mode="%s"' % mode, page)
-        self.assertLess(page.index('<details class="fold guide"'), page.index('<h3 class="marks-title">Inside a hunk</h3>'))
+        self.assertLess(page.index('<div class="summary">'), page.index('<section class="ways">'))
+        self.assertLess(page.index('<section class="ways">'), page.index('<section class="chapter"'))
 
     def test_cross_reference_links_survive_into_the_page(self):
         page, out, err = self.assemble(
