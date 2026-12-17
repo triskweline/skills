@@ -76,7 +76,7 @@ These rules hold for every piece of prose in the tour, the summary and the chapt
 
 **Short is right when little happens.** The limits in this skill are ceilings, not targets. The reader saves the most time where you write the least.
 
-**Outer layers summarise their inner layers.** The tour's prose is nested in layers: a chapter's summary, the prose of its beats, and for each hunk its sentence and, where it has one, its heat explanation. A reader moves inwards only as far as they need to. So an outer layer says what its inner layers hold, well enough for the reader to decide whether to open them at all.
+**Outer layers summarise their inner layers.** The tour's prose is nested in layers: a chapter's summary, the prose of its beats, and for each hunk its sentence and, where it has them, its flags. A reader moves inwards only as far as they need to. So an outer layer says what its inner layers hold, well enough for the reader to decide whether to open them at all.
 
 **Never list what the code shows.** Not the columns a migration adds, not the keys of a settings block, not the methods of a trait, not the cases a test runs through. The diff sits one glance below; a list of its contents makes the reader read the change twice. List only when a list is the clearest way to say something the diff does not show.
 
@@ -171,7 +171,7 @@ Concept # One key concept of a topic; the page underlines its name and explains 
 Hunk # One annotated diff hunk
 + id: string                 # h17, minted by the script
 + sentence: html             # always present, in a <p>; one sentence
-+ heat_level: 'skip' | none | 'note' | 'fishy' | 'hot'  # 'skip' on the placeholder, otherwise its highest flag's
++ heat_level: 'skip' | 'read' | 'note' | 'fishy' | 'hot'  # 'skip' on the placeholder; else its highest flag's, read without one
 + flags: Flag[]              # comments after the placeholder, one per reason, at most three
 + focus: text[]              # rare: quoted blocks of lines a reader must not miss; comments after the placeholder
 + dim: text[]                # rare: quoted blocks of lines a reader of this topic can pass over
@@ -345,7 +345,7 @@ The "Topics in order" line is the same for every worker; it is what lets a worke
 
 For a worker holding several topics, repeat the block from "Topic N" through "Shared with" once per topic, in reading order, under one "Write your fragment to" line; the directory is named after the first topic. That does not skew the numbering: the script numbers chapters by `<h2>` order across all fragments, so a fragment in `topic-05/` holding topics 5 and 6 yields chapters 5 and 6, and the directory number only sorts the fragment into place. That is the whole briefing. Nothing about assembling, nothing about other topics, no path other than the worker's own file.
 
-What a worker does with this briefing is described in *Part 5: Worker, during fan-out*. Before you fork, use the `/code-like-me` skill unless it is already in your context, so every worker inherits the human's taste. Fork all workers in one message, then go straight on to Part 3 without waiting for them.
+What a worker does with this briefing is described in *Part 5: Worker, during fan-out*. Before you fork, use the `/code-like-me` skill unless it is already in your context, so every worker inherits the human's taste; this costs nothing against the clustering budget. Fork all workers in one message, then go straight on to Part 3 without waiting for them.
 
 # Part 3: Orchestrator, during fan-out
 
@@ -500,7 +500,7 @@ The steps below are in the order you do them. Read them once, then work.
 
 ## Explore your topic's concepts
 
-**This step is an investment.** Before you form beats, list your doubts about your topic, such as how a concept works in this repository or what a key concept you will explain is for, why the change does something, whether the code does what its names and tests claim, or a taste smell such as a duplicate worth a lookup (see *Taste*). The orchestrator's reading is in your context already; do not repeat it. Then check your doubts, one call each, the one that would mislead the reader most first, reading under `SRC`. Keep going while ungrounded doubt remains and your **worker budget** of 3 tool calls lasts; stop early only when nothing ungrounded is left. When there are more doubts than calls, check the most dangerous ones and state the rest as doubts in your prose.
+**This step is an investment.** Before you form beats, list your doubts about your topic, such as how a concept works in this repository or what a key concept you will explain is for, why the change does something, whether the code does what its names and tests claim, or a suspected deviation such as a duplicate worth a lookup (see *Taste*). The orchestrator's reading is in your context already; do not repeat it. Then check your doubts, one call each, the one that would mislead the reader most first, reading under `SRC`. Keep going while ungrounded doubt remains and your **worker budget** of 3 tool calls lasts; stop early only when nothing ungrounded is left. When there are more doubts than calls, check the most dangerous ones and state the rest as doubts in your prose.
 
 You already have every hunk in context from the numbered diff; never spend a call re-reading it. Once you start forming beats, you make no more calls.
 
@@ -528,14 +528,14 @@ A hurried reader reads the chapter summaries and stops, a careful one opens the 
 
 Every hunk gets one of five heat levels. A level is a reading instruction: it tells the human how carefully to read the hunk, not whether the change is right. Readers use it to triage: they skip skip hunks, skim read hunks, and read note, fishy and hot hunks fully.
 
-A level comes from **flags**. A flag is one reason for the level, written as a comment after the hunk's placeholder, and the hunk takes the level of its highest flag. A hunk without a flag is read; `skip` sits on the placeholder, since it needs no reason. One reason gets one flag, a hunk carries at most three, and one decision gets one flag, on the hunk where it is taken.
+A level comes from **flags**. A flag is one reason for the level, written as a comment after the hunk's placeholder, and the hunk takes the level of its highest flag. A hunk without a flag is read; `skip` sits on the placeholder, since it needs no reason. One reason gets one flag, on the hunk where it arises, and a hunk carries at most three.
 
 Flags come in two **families** on the same levels. **Behaviour** is what the code does and decides when someone runs it. **Taste** is what the code costs every future reader, human or agent, who has to reason about it or change it. What a test proves is behaviour; how a test is built is taste.
 
 | Level | Behaviour | Taste | Means |
 |---|---|---|---|
 | skip | `<!-- hunk h17 skip -->` | | nothing to decide or fear; trust the sentence |
-| read | `<!-- hunk h17 -->` | `<!-- read taste: … -->` Nit | ordinary code; one attentive pass |
+| read | (no flag) | `<!-- read taste: … -->` Nit | ordinary code; one attentive pass |
 | note | `<!-- note: … -->` Decide | `<!-- note taste: … -->` Debt | a decision to make, or a debt to weigh |
 | fishy | `<!-- fishy: … -->` Weird | `<!-- fishy taste: … -->` Tar pit | something does not add up, or a burden that cannot stay |
 | hot | `<!-- hot: … -->` Costly if wrong | | this hunk decides something costly |
@@ -546,11 +546,11 @@ The word after each comment is the label the page shows. Give each reason the hi
 
 **Hot: this hunk decides something costly, and a subtle mistake in that decision would be irreversible, or silent and wide.** The hunk must contain the decision itself: the condition that grants access, the query that selects what gets deleted, the amount that gets charged, the list of who receives an email, the filter that decides what leaves the system in an export. Hot is about cost, not suspicion: a correct payment call is still hot. The renamed variable next to it is not, and neither is a moved method, a log line or wiring in payment or auth code; a mistake there fails loudly or does not matter. A broken public method that raises at once is not hot either: the mistake announces itself.
 
-**Fishy: something here does not add up.** The code contradicts itself, its own names or comments, its tests, the goal of the change, or how the framework actually works. A guard whose name says it blocks something that the framework's semantics let through. A test whose title claims more than its assertions prove. Two hunks that expect different things of the same method. An assumption about the codebase that the code around it seems to contradict. Fishy is the one level that may rest on a hunch, when something feels off before you can say why. Its heat explanation always ends with how far you got: checked, not checked, or a hunch.
+**Fishy: something here does not add up.** The code contradicts itself, its own names or comments, its tests, the goal of the change, or how the framework actually works. A guard whose name says it blocks something that the framework's semantics let through. A test whose title claims more than its assertions prove. Two hunks that expect different things of the same method. An assumption about the codebase that the code around it seems to contradict. This is the one flag that may rest on a hunch, when something feels off before you can say why. Its heat explanation always ends with how far you got: checked, not checked, or a hunch.
 
 **Note: the reader has a decision to make.** The change takes a decision about what the software does that the reader should accept knowingly. A note names what is different from before; a property the code already had is not a note.
 
-Its heat explanation first says what the consequence is if nothing more changes, then asks the question the reader decides: "Inactive admins are now erased like everyone else. Should they be kept?" If you cannot put a decision into such a question, it is not a note; use read. A real decision is a non-rhetorical question with several answers a competent colleague could defend. If every answer but one is absurd, the hunk only does the obvious thing; use read. If your own explanation concludes that nothing needs deciding, such as "harmless here", drop the flag. When several hunks share a decision, only the hunk where it is taken gets the note, and the others stay read.
+Its heat explanation first says what the consequence is if nothing more changes, then asks the question the reader decides: "Inactive admins are now erased like everyone else. Should they be kept?" If you cannot put a decision into such a question, it is not a note; use read. A real decision is a non-rhetorical question with several answers a competent colleague could defend. If every answer but one is absurd, the hunk only does the obvious thing; use read. If your own explanation concludes that nothing needs deciding, such as "harmless here", drop the flag.
 
 Where the reader's decisions show, and how to write them:
 
@@ -582,13 +582,13 @@ Guidance on how code is built from other sources adds to this skill's own and ov
 
 <!-- #endregion -->
 
-A taste smell is a doubt like any other. Judge it from what the diff shows, in the same pass as everything else, and spend a lookup on it only from your budget, ranked against your other doubts by how badly it would mislead the reader.
+A suspected deviation is a doubt like any other: judge it from the diff in the same pass, and look it up only from your worker budget.
 
 - **Nit** (`read taste`). The code reads a little worse, but stays local, and on its own it wouldn't make the reader ask for a rework of this change.
 - **Debt** (`note taste`). A deviation or shortcut the reader could accept under time pressure, but it adds maintenance or reasoning effort later and should be cleaned up eventually. A test slightly too clever for its own good is debt.
 - **Tar pit** (`fishy taste`). It adds considerable maintenance or reasoning effort, or sets a trap for whoever skips that reasoning or gets it wrong. It can't stay that way. A second version of a core domain concept is a tar pit.
 
-A deviation gets no flag when a clear trade-off explains it, when there is no obvious other way than the one the code shows, when it follows the project's own convention, when the change only touches the code, or when the human already decided on it in this conversation. A comment or a note in agent instructions that only warns about a quirk explains nothing, so the flag stays; when the change documents a quirk of its own code, the flag goes on that code, not on the documentation.
+A deviation gets no flag when a clear trade-off explains it, when there is no obvious other way than the one the code shows, when it follows the project's own convention, when the deviation was already there and the change only touches it, or when the human already decided on it in this conversation. A comment or a note in agent instructions that only warns about a quirk explains nothing, so the flag stays; when the change documents a quirk of its own code, the flag goes on that code, not on the documentation.
 
 **A duplicate is worth a lookup** only when the diff defines a function or module that serves the change indirectly, and that an app of this kind must already have: a UI polish change in a time-tracking app that sums up a day's bookings, to show how much the human worked. Flag it once you have found the existing one, and name it; when nothing turns up, there is no flag.
 
@@ -608,7 +608,7 @@ Heat levels help a hurried reader choose which hunks to read. Marks help the sam
 
 Marks follow from decisions you have already made, so they cost no tool call and a moment per hunk. Ask once per hunk: would a hurried reader read this whole? A hunk short enough to take in at a glance needs no marks. For every other hunk, whatever its level, place the focus and the dims together. Skip hunks get no marks at all; the reader trusts the sentence.
 
-**Focus marks the essentials.** Ask: if the reader read only these lines, would they get what the change does? Mark the lines that make the answer yes: the line that does the thing, the condition that decides, the new call, the changed value, the assignment that carries the new state. Usually one range of one to five lines. A read hunk gets its focus like any other; the level says how carefully to read the hunk, the focus says where to start. In a hunk with flags the focus also covers the lines their heat explanations are about, always, so a flag always comes with a strip in the gutter; when those are not the same lines as the essentials, mark both. A heat explanation about the hunk as a whole, or about an absence, adds no range, and the essentials still get theirs. Never more than three ranges in one hunk, and never a whole hunk.
+**Focus marks the essentials.** Ask: if the reader read only these lines, would they get what the change does? Mark the lines that make the answer yes: the line that does the thing, the condition that decides, the new call, the changed value, the assignment that carries the new state. Usually one range of one to five lines. A read hunk gets its focus like any other; the level says how carefully to read the hunk, the focus says where to start. In a hunk with flags the focus also covers the lines their heat explanations are about; when those are not the same lines as the essentials, mark both. A heat explanation about the hunk as a whole, or about an absence, adds no range, and the essentials still get theirs. Never more than three ranges in one hunk, and never a whole hunk.
 
 **Dim marks what can be skipped.** Ask of each run of lines: if the reader skipped this, would they misunderstand the change? Where the answer is no, dim the run. It is no for a helper that does what its name says, a trivial transformation that maps, formats or builds a hash, a URL or a path, setup and teardown, wiring and registration, a thin delegation, a rename or signature change echoed down a file, and the part of a shared hunk that belongs to another topic. Code that merely moved, within a file or between files, is dimmed by the script without your help; a hunk's marker line says how much of it moved, `(moved: 30 of 40 lines)`, and a hunk that is mostly moved code is usually a skip. It is yes wherever the change's behaviour is decided: a condition or guard, a write or a delete, the call that does the thing, error handling that picks an outcome. Those lines stay unmarked, however dull they look. A run of five lines counts as much as a run of fifty, several dims in one hunk are normal, and together they tell the reader: the substance of this hunk is what you can still see. Only closing braces, `end`, blank lines and a lone import are not worth a mark; a programmer scans those without help. A dim covers the whole run or nothing, never a sample of it. It may cover most of a hunk when the rest is the point; a hunk that could be dimmed entirely is a skip. Never dim a whole hunk.
 
@@ -686,7 +686,7 @@ Plain text, no HTML, no `--` inside; a code name in the explanation goes in back
 
 ## Write the topic fragment
 
-Write the whole topic as one HTML fragment to the path you were given. One `Write`, no re-reading. The content of every paragraph follows *Narrate for a reader who zooms*; the placeholders follow *Give each hunk a heat level*. This is the shape:
+Write the whole topic as one HTML fragment to the path you were given. One `Write`, no re-reading. The content of every paragraph follows *Narrate for a reader who zooms*; the placeholders and flags follow *Give each hunk a heat level*. This is the shape:
 
 ```html
 <h2>Topic title</h2>

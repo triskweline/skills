@@ -9,7 +9,7 @@ deserves to be read.
 
 Say "tour this branch", "walk me through this PR" or run `/diff-tour main..HEAD`. Open the
 report, read the chapters in order, and spend your attention where the marks say a mistake
-would hurt. It explains the change; judging it stays with you.
+would hurt or the code would cost you later. It explains the change; judging it stays with you.
 
 ## Install
 
