@@ -20,9 +20,13 @@ more. It looks like this:
 ### Open decisions
 
 🟡🟡🟡🟡  **R12 · Expensive requirement:** "undo send" is 40% of the diff. *Lean: drop it, medium.*  
-🟡🟡  **R9 · Unused opportunity:** the delay report has its own check for late flights instead of using `Flight#late?`, and the two disagree on a delay of exactly 5 minutes. *Lean: leave it, strong: one rule would change the numbers in reports already sent to the airport authority.*
+🟡🟡  **R9 · Unused opportunity:** the delay report has its own check for late flights instead of using `Flight#late?`, and the two disagree on a delay of exactly 5 minutes. *Lean: unify, medium: future reports would count a few flights a year differently.*
 
 *Reply `apply R9` to follow a lean, `discuss R9` to talk one through, or `discuss` to go through all decisions one at a time.*
+
+### Kept on purpose
+
+🟡  **R6 · Two delay rules in the airline export:** the export must follow each airline's own definition, by contract.
 
 ### Simplified, with trade-offs
 
@@ -42,7 +46,7 @@ more. It looks like this:
 
 - **The heading** names the diff. The italic line below it counts what you applied: the
   concepts and lines of logic it removed. Open decisions don't count yet.
-- **Three sections,** in this order, empty ones left out. Nothing else goes into the report:
+- **Four sections,** in this order, empty ones left out. Nothing else goes into the report:
   no tests, no ideas not pursued, no duplicates outside the scope. No tables, and no emojis
   in headings.
 - **Each item is one line:** its size bar, two no-break spaces (U+00A0), the code and title
@@ -62,6 +66,8 @@ more. It looks like this:
   look. Then your lean in italics with the consequence the human most needs to
   know and its strength, strong or medium. If no short lean would be honest, write
   *Lean: see `discuss`*.
+- **Kept on purpose:** each duplicate you are sure should stay, with what stands in the way
+  of one version. Nothing to decide; the human can still `discuss` it.
 - **Simplified, with trade-offs:** the title says what behaves differently now, the sentence
   why that is acceptable, and the existing code it changed, in parentheses. At level
   aggressive, name the assumption. End with *Confidence: high* or *Confidence: medium*.
@@ -87,7 +93,8 @@ says how to number, present and track the decisions. Keep following it for every
 Each gets a headline with its code and kind, like "**R9 · Unused opportunity:** two checks
 for late flights", the situation and what it costs in a short paragraph,
 its options with their codes (a duplicate's ways back: R9A drop the detail, R9B unify, R9C
-accept the duplicate), and your lean. Where your lean would be weak, say what the decision
+accept the duplicate), each with what it does to the code's size and how much code a
+reviewer must read, and your lean. Where your lean would be weak, say what the decision
 hinges on, and which way you'd go if the human doesn't know either.
 
 When the human replies `discuss R9`, do the same for that one item, without showing
