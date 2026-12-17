@@ -62,13 +62,14 @@
      they open folded and never stand between the reader and a finished chapter, but they
      are not marked viewed, so their beat's prose never fades and switching modes is free.
      Each mode names the highest level it sets aside, in code and in test files. Notes in
-     code, and every fishy and hot hunk, are never set aside. ---- */
+     code, and every fishy and hot hunk, are never set aside. The mode is the reader's
+     preference, not the tour's, so it is kept across tours, like the theme. ---- */
   var MODES = {
     deep: { code: 0, tests: 0 },
     review: { code: 0, tests: 1 },
     triage: { code: 1, tests: 2 }
   };
-  var modeKey = 'difftour.' + uid + '.mode';
+  var modeKey = 'difftour.mode';
   var mode = MODES[store.get(modeKey)] ? store.get(modeKey) : 'deep';
   function aside(f) { return +level(f) <= MODES[mode][f.hasAttribute('data-test') ? 'tests' : 'code']; }
   /* Progress counts only the hunks the reader owes a look. A hunk set aside can still be
