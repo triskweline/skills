@@ -58,10 +58,22 @@
   function seen(fig) { return fig.classList.contains('seen'); }
   function allSeen(figs) { return figs.length > 0 && figs.every(seen); }
   function countSeen(figs) { return figs.filter(seen).length; }
-  /* Progress counts only the hunks the reader owes a look. A skip hunk is not one: the
-     legend tells the reader to trust its description, so it opens folded and never
-     stands between them and a finished chapter. It can still be opened and marked. */
-  function owed(figs) { return figs.filter(function (f) { return level(f) !== '0'; }); }
+  /* ---- reading mode. A mode sets aside the hunks the reader chose not to owe a look:
+     they open folded and never stand between the reader and a finished chapter, but they
+     are not marked viewed, so their beat's prose never fades and switching modes is free.
+     Each mode names the highest level it sets aside, in code and in test files. Notes in
+     code, and every fishy and hot hunk, are never set aside. ---- */
+  var MODES = {
+    deep: { code: 0, tests: 0 },
+    review: { code: 0, tests: 1 },
+    triage: { code: 1, tests: 2 }
+  };
+  var modeKey = 'difftour.' + uid + '.mode';
+  var mode = MODES[store.get(modeKey)] ? store.get(modeKey) : 'deep';
+  function aside(f) { return +level(f) <= MODES[mode][f.hasAttribute('data-test') ? 'tests' : 'code']; }
+  /* Progress counts only the hunks the reader owes a look. A hunk set aside can still be
+     opened and marked. */
+  function owed(figs) { return figs.filter(function (f) { return !aside(f); }); }
   function finished(figs) { return owed(figs).every(seen); }
 
   /* Collapsing is a separate, unpersisted state: the path in a hunk's header toggles it,
@@ -125,7 +137,8 @@
     hunks.forEach(function (f) {
       if (!keys[key(f)]) return;
       f.classList.toggle('seen', on);
-      collapse(f, on);
+      // An unmark while reading opens the hunk; a bulk unmark leaves set-aside hunks folded.
+      collapse(f, on || (!move && aside(f)));
     });
     announce(repaint(), on && move ? figs : null);
   }
@@ -160,9 +173,8 @@
       var loc = fig.getAttribute('data-loc');
       hit.parentNode.insertBefore(iconButton('copy', 'Copy ' + loc, function () { copy(loc); }), hit.nextSibling);
     }
-    /* A viewed hunk opens folded, and so does a skip hunk: the reader was told not to
-       read it. The skip hunk is not marked viewed by that. */
-    collapse(fig, seen(fig) || fig.getAttribute('data-level') === '0');
+    /* A viewed hunk opens folded, and so does one the reading mode sets aside. */
+    collapse(fig, seen(fig) || aside(fig));
 
     var tools = fig.querySelector('figcaption .tools');
     if (tools) {
@@ -325,30 +337,30 @@
     if (bar) bar.style.setProperty('--progress', (need.length ? 100 * countSeen(need) / need.length : 100) + '%');
   });
 
-  /* ---- the sidebar's bulk buttons: every skip hunk, every read hunk, or every skip or
-     read hunk in a test file (told by path, by the assembler). A press marks them all
-     viewed, or unmarks them when all already are. Note, fishy and hot hunks are never
-     marked in bulk, tests included: their warning is the reason to read them. The
-     count goes in the tooltip, so the row stays one line. ---- */
+  /* ---- the sidebar's mode buttons. The tooltip says exactly what a mode sets aside and
+     how many hunks that is in this tour; the sub-label in the markup says it in short. ---- */
   function level(f) { return f.getAttribute('data-level') || '1'; }
-  var BULK = {
-    skip: { figs: hunks.filter(function (f) { return level(f) === '0'; }), what: 'skip hunk' },
-    read: { figs: hunks.filter(function (f) { return level(f) === '1'; }), what: 'read hunk' },
-    tests: { figs: hunks.filter(function (f) { return f.hasAttribute('data-test') && (level(f) === '0' || level(f) === '1'); }),
-             what: 'skip or read hunk in a test file' }
+  var SET_ASIDE = {
+    deep: 'skip hunks',
+    review: 'skip hunks, and read hunks in test files',
+    triage: 'skip and read hunks, and notes in test files'
   };
-  [].slice.call(document.querySelectorAll('button.bulk')).forEach(function (b) {
-    var set = BULK[b.getAttribute('data-bulk')];
-    if (!set) return;
-    var own = set.figs, n = own.length;
-    b.addEventListener('click', function () { mark(own, !allSeen(own)); });
-    painters.push(function () {
-      var all = allSeen(own);
-      b.disabled = n === 0;
-      b.setAttribute('aria-pressed', all ? 'true' : 'false');
-      b.title = n === 0 ? 'No ' + set.what + 's in this tour'
-        : (all ? 'Unmark the ' : 'Mark ') + (n === 1 ? 'the one ' + set.what : 'all ' + n + ' ' + set.what + 's') + (all ? '' : ' viewed');
+  [].slice.call(document.querySelectorAll('button.mode')).forEach(function (b) {
+    var name = b.getAttribute('data-mode');
+    if (!MODES[name]) return;
+    var was = mode;
+    mode = name;
+    var n = hunks.filter(aside).length;
+    mode = was;
+    b.title = 'Folds ' + SET_ASIDE[name] + ' (' + n + ' of ' + hunks.length + ' here). Folded hunks don\u2019t count as left to read; fishy and hot hunks always stay open.';
+    b.addEventListener('click', function () {
+      if (mode === name) return;
+      mode = name;
+      store.set(modeKey, name);
+      hunks.forEach(function (f) { if (!seen(f)) collapse(f, aside(f)); });
+      repaint();
     });
+    painters.push(function () { b.setAttribute('aria-pressed', mode === name ? 'true' : 'false'); });
   });
 
   var reset = nav && nav.querySelector('.reset');
@@ -446,7 +458,7 @@
        the chapter's title. */
     var after = Math.max.apply(null, marked.map(function (f) { return hunks.indexOf(f); }));
     var next = null;
-    function open(f) { return !seen(f) && level(f) !== '0'; }
+    function open(f) { return !seen(f) && !aside(f); }
     for (var i = after + 1; i < hunks.length && !next; i++) if (open(hunks[i])) next = hunks[i];
     for (var j = 0; j < hunks.length && !next; j++) if (open(hunks[j])) next = hunks[j];
     if (!next) return;

@@ -786,7 +786,7 @@ def figure(h, ident, level, flags=(), note='', ranges=None):
 # ---------------------------------------------------------------------- page
 
 # The legend, once, at the top: the level's square on the left, what it asks of the
-# reader on the right. It is explanation only; the buttons that mark whole levels viewed
+# reader on the right. It is explanation only; the reading modes that fold whole levels
 # live in the sidebar, where they stay in reach. It opens unfolded until the reader has
 # seen it on two tours; report.js counts and folds it then.
 LEGEND = [

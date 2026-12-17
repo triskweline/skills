@@ -327,11 +327,11 @@ class Repo(RepoCase):
         self.assertLess(page.index('<p class="meta">'), page.index('<p class="skip">'))
         self.assertNotIn('standfirst', page)
         # The legend opens unfolded, the example inside it; report.js folds it once the
-        # reader has seen it twice. Its levels carry no buttons: bulk marks are in the sidebar.
+        # reader has seen it twice. Its levels carry no buttons: the reading modes are in the sidebar.
         self.assertIn('<details class="fold guide" open><summary><h2 class="legend-title">How to read this tour</h2>', page)
         self.assertNotIn('class="seen level"', page)
-        for bulk in ('skip', 'read', 'tests'):
-            self.assertIn('data-bulk="%s"' % bulk, page)
+        for mode in ('deep', 'review', 'triage'):
+            self.assertIn('data-mode="%s"' % mode, page)
         self.assertLess(page.index('<details class="fold guide"'), page.index('<h3 class="marks-title">Inside a hunk</h3>'))
 
     def test_cross_reference_links_survive_into_the_page(self):

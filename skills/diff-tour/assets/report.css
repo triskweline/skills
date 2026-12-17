@@ -186,15 +186,18 @@ body {
   border-bottom: 1px solid var(--line-2);
   display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .4rem;
 }
-/* The head holds the bulk marks: a small label on its own row, then Skip, Read, Most
-   tests and Reset on one line. A finished bulk button turns green rather than gaining a
-   tick, so the line keeps its width. */
+/* The head holds the reading modes: a small label, then the three modes stacked, each with
+   a sub-label saying what it shows, then Reset. */
 #nav .nav-head { gap: .5rem .25rem; }
+#nav .nav-head .modes { flex: 1 0 100%; display: grid; gap: .25rem; }
+#nav .nav-head .modes button.mode { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .4rem .45rem; text-align: left; line-height: 1.2; }
+#nav .nav-head .modes button.mode b { font-weight: 600; font-size: 13px; }
+#nav .nav-head .modes button.mode span { font-size: 11px; color: var(--muted); }
+#nav .nav-head button.mode[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 #nav .nav-head .lbl { flex: 1 0 100%; font: 600 11px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 #nav .nav-head button.plain { padding: .3rem .4rem; display: inline-flex; align-items: center; gap: .3rem; }
 #nav .nav-head button.reset { margin-left: auto; }
 #nav .nav-head .sq { width: 10px; height: 10px; border-radius: 2px; }
-#nav .nav-head button.bulk[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); }
 /* The chapter list shares the sidebar's height in proportion to chapter size: report.js
    sets each entry's flex-grow to its hunk count, so a forty-hunk chapter takes more room
    than a two-hunk one, and every entry keeps a minimum height so small chapters stay
