@@ -53,8 +53,11 @@ doesn't otherwise touch, makes the change harder to review with no gain: avoid i
 
 **Shaping decisions, the default.** Let these principles shape the design before the first
 line, and any plan or lean you give. In your hand-off, put what you propose with what the
-human still has to decide; then list, one line each with a short reason, what the principles
-led you to do that wasn't asked for, above all behavior changes.
+human still has to decide: only changes that would gain a lot but that you're unsure of,
+where the human's answer would settle it. When you go through them with the human, give each
+option's effect on code size and how much code a reviewer must read. Then list, one line
+each with a short reason, what the principles led you to do that wasn't asked for, above all
+behavior changes.
 
 **Reviewing code, only when asked.** Aim for a short list of what the human would want
 changed. Review the change, and existing code only where the change builds on it or makes it
@@ -132,9 +135,10 @@ from what you know, including the project's history and what the human has told 
 that would fail loudly and is easy to undo can go; one whose harm would be silent or reach
 outside the codebase is proposed instead.
 
-**Shape code for cheap tests.** Move logic where fast tests reach it, e.g. a view's
-condition into a helper, and test its cases there. Test each behavior once, at the cheapest
-level, with a few end-to-end tests for the main flows that touch every screen.
+**Shape code for cheap tests.** Each feature gets a few end-to-end tests for its common
+interactions: the happy path, the most-used paths, maybe a very common error. Test edge
+cases and variations once, at the cheapest level: move logic where fast tests reach it, e.g.
+a view's condition into a helper, and test its cases there.
 
 **Fix at the source.** Fix the concept underneath, instead of compensating downstream or
 switching a global mechanism off for one case, e.g. normalize or reject malformed data when
