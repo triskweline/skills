@@ -27,11 +27,12 @@ what it would cost, then do what they decide.
 ## Size
 
 The whole skill is loaded every time, so every sentence costs in every run. It was cut from
-about 4,000 to about 2,750 words without losing what mattered; stay around that. When you add
-something, look for something it makes unnecessary.
+about 4,000 to about 2,750 words without losing what mattered; stay at or below that, and say
+each addition as briefly as its key statement allows. When you add something, look for
+something it makes unnecessary.
 
 - **Cut** what a strong model does by default, a second example that shows the same kind of
-  situation, restated sentences, and pointers between principles.
+  situation, a statement made twice in other words, and pointers between principles.
 - **Keep** the human's decided points, and the exceptions, purposes and boundaries that stop
   a literal reading: they are what the skill is for, even when they cost words.
 - **Merge principles only when one headline fits everything under it.** Merging just to save

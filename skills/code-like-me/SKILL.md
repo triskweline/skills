@@ -139,9 +139,9 @@ level, with a few end-to-end tests for the main flows that touch every screen.
 **Fix at the source.** Fix the concept underneath, instead of compensating downstream or
 switching a global mechanism off for one case, e.g. normalize or reject malformed data when
 it's written rather than cleaning it on every read, fix a race rather than hiding it with a
-`sleep` or `setTimeout()`. Fix quirks instead of documenting them, and argue from the sane
-design, not from how the code works today. Reaching beyond the task for this is wanted; when
-the fix would dwarf the task, propose it.
+`sleep` or `setTimeout()`. Fix quirks instead of documenting them in comments or agent
+instructions, and argue from the sane design, not from how the code works today. Reaching
+beyond the task for this is wanted; when the fix would dwarf the task, propose it.
 
 **Names are precise and follow the caller's intent.** A name is a promise to every caller,
 so it states the concept, not the code that happens to implement it today. Two intents get
