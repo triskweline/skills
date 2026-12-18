@@ -8,8 +8,10 @@ stances: installing it means adopting them.
 ## How to use
 
 The agent loads it before designing a non-trivial change, so the code fits this taste from
-the start, and when it reviews code, e.g. "review this like I would". `/build-alone` and
-`/self-review` use it too. To use your own taste instead, copy the skill and write down your
+the start, and when it reviews code, e.g. "review this like I would": it fixes what you'd
+clearly want and lists the rest. Ask for comments only, e.g. on a colleague's merge request,
+and it changes nothing. `/build-alone`, `/trim-code`, `/self-review` and `/diff-tour` use it
+too. To use your own taste instead, copy the skill and write down your
 own principles, or leave it out.
 
 ## Install
