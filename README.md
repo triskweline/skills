@@ -1,4 +1,4 @@
-# triskweline/skills
+# <img src="artwork/cover.webp" alt="triskweline/skills" width="400">
 
 A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for use with Claude Code and other agent tools.
 

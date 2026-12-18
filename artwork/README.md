@@ -19,6 +19,8 @@ screens.
   `heading.png`). Everything about one skill's plaques lives here, so a rename moves one
   folder, and a removed skill takes its folder along. The art lives outside `skills/` on
   purpose: installing a skill copies its folder, and nobody needs the images there.
+- `cover.webp`: the cover at the top of the root README, stored at 800 px wide and shown at
+  400, WebP to keep its transparent corners at a quarter of a PNG's size.
 - `toolkit/`: the scripts. `render.cjs` composes art, frame and name into the plaques.
   `integrate.py` puts the plaques into the READMEs, and with `--check` verifies they are
   there. `frames/` holds the blank frames, and `plaque.css` the design they're drawn from:
