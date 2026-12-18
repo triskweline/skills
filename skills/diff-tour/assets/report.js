@@ -105,6 +105,50 @@
     return b;
   }
 
+  /* ---- tooltips: one shared popover, tethered to whatever the pointer or the keyboard is
+     on, and shown at once, unlike a title attribute. Its content is HTML. `side` says
+     where it opens: "right" for the sidebar strip at the screen's left edge, "below" for
+     everything else; the stylesheet flips it where it would leave the screen. ---- */
+  var tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.id = 'tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.setAttribute('popover', 'manual');
+  document.body.appendChild(tip);
+  var tipAt = null;
+  var anchoring = !!(window.CSS && CSS.supports && CSS.supports('position-anchor: --tip'));
+  function hideTip() {
+    if (!tipAt) return;
+    tipAt.style.anchorName = '';
+    tipAt.removeAttribute('aria-describedby');
+    tipAt = null;
+    try { tip.hidePopover(); } catch (e) {}
+  }
+  function showTip(el, html, side) {
+    hideTip();
+    tipAt = el;
+    el.style.anchorName = '--tip';
+    el.setAttribute('aria-describedby', 'tip');
+    tip.innerHTML = html;
+    tip.setAttribute('data-side', side);
+    try { tip.showPopover(); } catch (e) { return; }
+    if (!anchoring) {
+      /* Without anchor positioning, place it by hand, kept inside the window. */
+      var r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+      var x = side === 'right' ? r.right + 8 : r.left, y = side === 'right' ? r.top : r.bottom + 8;
+      tip.style.left = Math.max(8, Math.min(x, innerWidth - t.width - 8)) + 'px';
+      tip.style.top = Math.max(8, Math.min(y, innerHeight - t.height - 8)) + 'px';
+    }
+  }
+  function tooltip(el, html, side) {
+    function show() { showTip(el, typeof html === 'function' ? html() : html, side); }
+    el.addEventListener('pointerenter', show);
+    el.addEventListener('focus', show);
+    el.addEventListener('pointerleave', hideTip);
+    el.addEventListener('blur', hideTip);
+  }
+  if (!anchoring) window.addEventListener('scroll', hideTip, { passive: true });
+
   function collapse(fig, on) {
     fig.classList.toggle('collapsed', on);
     var ctl = fig.querySelector('[aria-expanded]');
@@ -276,10 +320,13 @@
       seg.style.flexGrow = lines(fig);
       seg.style.background = LEVEL_VAR[lvl];
       if (lvl >= 2) {
-        var why = [].map.call(fig.querySelectorAll(':scope > p.flag'), function (p) { return p.textContent.trim(); });
+        var flags = [].slice.call(fig.querySelectorAll(':scope > p.flag'));
+        var loc = document.createElement('p');
+        loc.className = 'loc';
+        loc.textContent = fig.getAttribute('data-loc') || '';
         seg.href = '#' + fig.id;
-        seg.title = why.concat(fig.getAttribute('data-loc') || []).join('\n');
-        seg.setAttribute('aria-label', seg.title);
+        seg.setAttribute('aria-label', flags.map(function (p) { return p.textContent.trim(); }).concat(loc.textContent).join(' '));
+        tooltip(seg, flags.map(function (p) { return p.outerHTML; }).join('') + loc.outerHTML, 'right');
         seg.addEventListener('click', function () { collapse(fig, false); });
       } else {
         seg.setAttribute('aria-hidden', 'true');
@@ -353,11 +400,20 @@
      left to read in that mode; the tooltip says exactly what it folds. The sidebar head
      names the current mode. ---- */
   function level(f) { return f.getAttribute('data-level') || '1'; }
-  var SET_ASIDE = {
-    deep: 'skip hunks',
-    review: 'skip hunks, and read hunks in test files',
-    triage: 'skip and read hunks, and notes in test files'
-  };
+  /* What a mode shows, as a table: code and tests against the five levels, a filled square
+     for a level that stays open, a dashed outline for one it folds. */
+  function matrix(name, folded) {
+    var names = ['skip', 'read', 'note', 'fishy', 'hot'];
+    var rows = [['Code', 'code'], ['Tests', 'tests']].map(function (row) {
+      return '<tr><th>' + row[0] + '</th>' + names.map(function (_, i) {
+        var off = i <= MODES[name][row[1]];
+        return '<td><span class="sq l' + i + (off ? ' off' : '') + '" aria-label="' + (off ? 'folded' : 'open') + '"></span></td>';
+      }).join('') + '</tr>';
+    });
+    return '<table class="matrix"><tr><th></th>' + names.map(function (l) { return '<th>' + l + '</th>'; }).join('') + '</tr>'
+      + rows.join('') + '</table><p>Outlined levels open folded and don\u2019t count as left to read: '
+      + folded + ' of ' + hunks.length + ' hunks here.</p>';
+  }
   [].slice.call(document.querySelectorAll('button.mode')).forEach(function (b) {
     var name = b.getAttribute('data-mode');
     if (!MODES[name]) return;
@@ -369,7 +425,7 @@
     var count = b.querySelector('.count');
     if (count) count.textContent = left.length + ' hunk' + (left.length === 1 ? '' : 's') + ' \u00b7 '
       + left.reduce(function (sum, f) { return sum + lines(f); }, 0) + ' lines';
-    b.title = 'Folds ' + SET_ASIDE[name] + ' (' + n + ' of ' + hunks.length + ' here). Folded hunks don\u2019t count as left to read; fishy and hot hunks always stay open.';
+    tooltip(b, matrix(name, n), 'below');
     b.addEventListener('click', function () {
       if (mode === name) return;
       mode = name;

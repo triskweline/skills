@@ -808,3 +808,38 @@ pre.diff .ln.copied { animation: line-copied 1.1s ease-out; outline: 2px solid t
   background: var(--panel-2); border: 1px solid var(--line-2);
   border-radius: 4px; padding: .1em .3em;
 }
+
+/* ------------------------------------------------------------------ tooltips
+   One shared popover, tethered by report.js to what the pointer or keyboard is on. The
+   strip sits at the screen's left edge, so its tooltip opens to the right, downwards,
+   and upwards where the bottom is near; elsewhere it opens below and flips as needed.
+   Without anchor positioning, report.js places it by hand inside the window. */
+.tip[popover] {
+  inset: auto; margin: 0; position: fixed; position-anchor: --tip;
+  width: max-content; max-width: min(24rem, calc(100vw - 24px));
+  padding: .55rem .75rem; pointer-events: none;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  font: 13.5px/1.45 var(--sans); text-align: left;
+}
+@position-try --tip-right-up { position-area: right span-top; margin: 0 0 0 8px; }
+@position-try --tip-above { position-area: top span-right; margin: 0 0 8px; }
+.tip[data-side="right"] { position-area: right span-bottom; margin-left: 8px; position-try-fallbacks: --tip-right-up, flip-inline; }
+.tip[data-side="below"] { position-area: bottom span-right; margin-top: 8px; position-try-fallbacks: --tip-above, flip-inline, flip-block flip-inline; }
+.tip p { margin: 0 0 .35rem; }
+.tip p:last-child { margin-bottom: 0; }
+/* A flag line carries its level as a class, e.g. `note`, which page-wide rules also style. */
+.tip p.flag { font-size: inherit; max-width: none; }
+.tip p.flag b { font-weight: 600; }
+.tip p.flag.read { color: var(--muted); }
+.tip p.flag.note { color: var(--l2-ink); }
+.tip p.flag.fishy { color: var(--l3-ink); }
+.tip p.flag.hot { color: var(--l4-ink); }
+.tip p.flag code { font: 0.92em/1.4 var(--mono); }
+.tip p.loc { font: 12px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.tip table.matrix { border-collapse: collapse; margin: 0 0 .45rem; }
+.tip .matrix th, .tip .matrix td { padding: .2rem .4rem; font: 500 12px/1.2 var(--sans); color: var(--muted); text-align: center; }
+.tip .matrix th:first-child { text-align: left; color: var(--ink); padding-left: 0; }
+.tip .matrix td .sq { display: inline-block; vertical-align: middle; }
+.tip .sq.off { background: transparent; border: 1.5px dashed var(--faint); }
