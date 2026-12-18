@@ -19,9 +19,9 @@ npx skills add triskweline/skills --global --skill \
 ```
 
 Drop `--global` to install into the current project instead of your user account. The
-other skills in the command are optional companions, see below.
+other skills in the command are recommended companions, see below.
 
-## Optional companion skills
+## Recommended companion skills
 
 This skill works best with the following companions:
 

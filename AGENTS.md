@@ -173,7 +173,7 @@ else. The one-line role in the table is all the agent needs to substitute, and a
 the call site invites it to skip the installed skill.
 
 When you add, remove or rename a reference to another skill, update the table, and the
-skill's `README.md`: its install command and its "Optional companion skills" list (see "The
+skill's `README.md`: its install command and its "Recommended companion skills" list (see "The
 README describes the dependencies again" below). `tests/test_skill_references.py` fails when
 a referenced skill does not exist, or when the table, the body and the README don't name the
 same skills.
@@ -183,7 +183,7 @@ same skills.
 Every skill under `skills/` has a `README.md` in its folder: a heading that shows its large
 plaque, a short overview of what it does, "How to use" (when to call it, what to say, what
 you get back), "Install" with the `npx skills add` command, and for a skill with
-dependencies, "Optional companion skills". Keep it short and abstract: it says what the
+dependencies, "Recommended companion skills". Keep it short and abstract: it says what the
 skill is for, it doesn't retell the skill's steps or rules. Copy an existing README when you
 add a skill, with a plain `# /<name>` heading until its plaque exists.
 
@@ -211,7 +211,7 @@ while a skill has no plaques.
 
 **The README describes the dependencies again, for a person deciding whether to install.**
 The install command names the skill and every skill in its dependency table, each on a line
-of its own, so the whole package is one paste. "Optional companion skills" lists the same
+of its own, so the whole package is one paste. "Recommended companion skills" lists the same
 skills, one line each. "You" is the reader. A line says in plain words what they gain,
 without the skill's internal terms, and for a dependency that holds the maintainer's taste,
 that they can replace it. It doesn't copy the role from the table: a role doesn't sell the
