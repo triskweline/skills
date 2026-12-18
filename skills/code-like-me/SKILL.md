@@ -59,19 +59,24 @@ option's effect on code size and how much code a reviewer must read. Then list, 
 each with a short reason, what the principles led you to do that wasn't asked for, above all
 behavior changes.
 
-**Reviewing code, only when asked.** Aim for a short list of what the human would want
+**Reviewing and fixing, only when asked.** Aim for a short list of what the human would want
 changed. Review the change, and existing code only where the change builds on it or makes it
 worse. A reasonable compromise between principles is not a finding: report only where the
 human would have built it differently. For each finding, name the principle, what to change,
-and its cost in other principles, if any. Order findings by the list, and keep minor ones
-short. In your own unfinished work, fix instead of reporting.
+precisely enough that another agent could apply it, and its cost in other principles, if
+any. Order findings by the list, and keep minor ones short. Fix what the human would clearly
+want, and report the rest.
+
+**Commenting only, when asked:** review the same way, but change nothing; report every
+finding, and mark those you would have fixed.
 
 ## Principles
 
 **Defend against avoidable duplication of existing concepts.** The same knowledge lives in
 one place, and two pieces of code are the same knowledge when they would have to change
 together, for the same reason. Before building a concept, look for an existing one and reuse
-it, with a parameter for a detail the requirements ask for. Where reuse would lose
+it, e.g. with a parameter for a detail the requirements ask for, or a thin version that adds
+the detail and leaves the rest to it. Where reuse would lose
 precision, weigh the impact: how often it would be wrong, how much that matters, whether
 anyone relies on the exact result. Two near-identical calculations usually cost more than a
 small imprecision, since every reader and later change must deal with both. Propose
@@ -94,7 +99,8 @@ simplify its interface. The opposite is a model without named queries, where eve
 writes its own query for essentials.
 
 **Don't rely on callers' discipline.** Callers will use your code in every way it allows, so
-put what must always hold where they can't skip it. Rules and normalization go where every
+where a misuse would leave bad state behind, put what must always hold where they can't skip
+it. Where a misuse already fails within the same call, no check is needed. Rules and normalization go where every
 ordinary write passes, like a database constraint, a constructor or a validation the
 framework always runs, not in a special method callers have to remember, since they'll set
 attributes directly. An object is fully usable once it exists, never half-initialized, and
