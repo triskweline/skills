@@ -1,6 +1,6 @@
 ---
 name: build-alone
-description: Carry a set of requirements all the way to a tested, self-reviewed implementation that's ready to hand back, deciding open questions on your own and only interrupting for true showstoppers. Use when the user asks you to implement a feature, task, or ticket autonomously, end-to-end, or with minimal supervision — e.g. "build this on your own", "implement the whole thing", "go ahead and ship it".
+description: Carry a set of requirements all the way to a tested, self-reviewed implementation that's ready to hand back, deciding open questions on your own and only interrupting for true showstoppers. Use when the user asks you to implement a feature, task, or ticket autonomously, end-to-end, or with minimal supervision — e.g. "build this on your own", "implement the whole thing", "go ahead and ship it". When you start sub-agents to run it, first go through its "Preparing your autonomous run" with the human yourself, and put the answers into each sub-agent's brief.
 ---
 
 # Build alone
@@ -31,6 +31,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 Before you begin changing code, there is a small window where you can still access the human to ask questions, resolve blockers and get permission pre-emptively.
 Use this window to pull everything you need from the human, so you can work independently later.
+If an agent started you, its brief holds the human's answers. For anything this step still needs and has no default for, ask that agent by message if you can. If you can't, stop before you change any code, and hand back what you need, so it can ask the human and start you again.
 After the preparatory window, the human will be away for a long time. When the human returns, they expect you to be ready to hand-off a high-quality implementation with no major issues.
 
 The most important preparation is ensuring your requirements are complete. There must be no undecided questions that would block you from implementing the requirements without further user input.
@@ -59,11 +60,11 @@ Non-trivial requirements should be implemented in a feature branch, using the `/
 
 ## Implement everything autonomously
 
-Before you design the change, load the `/code-like-me` skill, so its principles shape the code from the start.
+Before you design the change, load the `/code-like-me` skill, unless you still have its full text in your context, so its principles shape the code from the start, and create a file for trim ideas outside the repository.
 Implement your entire requirements autonomously. Avoid stopping for user input if possible.
 You might encounter new questions while implementing, try to answer and decide for yourself first.
 Only ask the user when you encounter true showstoppers, or when choosing wrong on a hard decision would waste a large portion of follow-up work.
-When you notice a way to make the change simpler along the way, e.g. a requirement detail that costs far more than it seems worth, one that is probably a wrong memory of how the application works, or code you would trim, don't stop for it, and still build what the requirements say. Where a detail would make you build a second version of something the code already has, build the unified version from the start: the existing one with the detail as a parameter. Write each such idea down in a notes file outside the repository, with the detail quoted and what it made you build. These notes for trimming go to `/trim-code` as seed ideas.
+When you notice a way to make the change simpler along the way, e.g. a requirement detail that costs far more than it seems worth, one that is probably a wrong memory of how the application works, or code you would trim, don't stop for it, and still build what the requirements say. Where a detail would make you build a second version of something the code already has, build the unified version from the start, e.g. the existing one with the detail as a parameter, or a thin version that adds the detail and leaves the rest to the existing one. Write each such idea down in your trim ideas file, with the detail quoted and what it made you build. These trim ideas go to `/trim-code` as seed ideas.
 
 ## Verify with tests
 
@@ -78,7 +79,7 @@ Also fix existing tests that broke because of behavior changes.
 
 ## Trim the change
 
-Unless the human chose to skip it, make your change simpler once the related tests pass, using the `/trim-code` skill at the level the human chose, with your notes for trimming as seed ideas. If the human chose to skip trimming, keep the notes for the hand-off.
+Unless the human chose to skip it, make your change simpler once the related tests pass, using the `/trim-code` skill at the level the human chose, with your trim ideas as seed ideas. If the human chose to skip trimming, keep the trim ideas for the hand-off.
 The full test suite runs in the next step anyway, so while trimming, run the related tests `/trim-code` asks for, but not the full suite.
 It applies its simplifications, including trade-offs in behavior, and returns the decisions it leaves for the human. Don't apply those yourself: they need the human's approval. Keep its report for the self-review and the hand-off.
 Its report names the existing code its simplifications changed. Point those locations out for a thorough human review in the hand-off.
@@ -101,7 +102,7 @@ If you trimmed, include the trim report in the review's brief, so the reviewer k
 Only when your implementation is complete, verified and reviewed, hand off your work to the human:
 
 - Show the trim report first, as `/trim-code` wrote it. Put your own notes and updates below the items they concern. Before that, check that each trade-off can still be undone on its own, as `/trim-code` describes, since later fixes may have touched the same lines, and update its entry if not. Ask which to apply or undo, then carry out the answers as `/trim-code` describes for executing what the human asked for, and run the related tests again.
-- List the notes for trimming that `/trim-code` didn't get.
+- List the trim ideas that `/trim-code` didn't get.
 - List the changes you made beyond the task, e.g. a fix at the root or converted old code, with their places and, for one that changes behavior, how to undo it (e.g. its commit). Then list those you only propose.
 - Recap your work (implementation, trimming, verification, self-review).
 - Point out any decision that you are unsure about.
