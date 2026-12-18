@@ -323,13 +323,13 @@
       var flags = [].slice.call(fig.querySelectorAll(':scope > p.flag'));
       var loc = document.createElement('p');
       loc.className = 'loc';
-      loc.textContent = fig.getAttribute('data-loc') || '';
+      loc.textContent = (fig.getAttribute('data-loc') || '').replace(/:\d+$/, '');
       var why = flags.length ? flags.map(function (p) { return p.outerHTML; }).join('')
         : '<p class="level"><b>' + LEVEL_NAME[lvl] + '</b></p>';
       seg.href = '#' + fig.id;
-      seg.setAttribute('aria-label', (flags.length ? flags.map(function (p) { return p.textContent.trim(); }).join(' ')
-        : LEVEL_NAME[lvl]) + ' ' + loc.textContent);
-      tooltip(seg, why + loc.outerHTML, 'right');
+      seg.setAttribute('aria-label', loc.textContent + ': ' + (flags.length
+        ? flags.map(function (p) { return p.textContent.trim(); }).join(' ') : LEVEL_NAME[lvl]));
+      tooltip(seg, loc.outerHTML + why, 'right');
       seg.addEventListener('click', function () { collapse(fig, false); });
       el.appendChild(seg);
     });
