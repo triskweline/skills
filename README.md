@@ -2,6 +2,18 @@
 
 A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for use with Claude Code and other agent tools.
 
+## Install or update all
+
+```bash
+npx skills add triskweline/skills --global --skill '*'
+```
+
+This installs every skill in its latest version, including skills that are new since you
+last installed. Later, `npx skills update -g` keeps them current. To install only some
+skills, use the install command on a skill's page: it brings along the companion skills
+that skill works best with. Drop `--global` to install into the current project instead
+of your user account.
+
 ## Building software
 
 A comprehensive set of skills to move software requirements from idea to deployment, with
