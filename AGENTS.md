@@ -32,6 +32,10 @@ file only covers what is true across the repository.
 Before editing a skill, read the `MAINTAINING.md` in its folder, if there is one: it holds
 the notes for agents that edit that skill.
 
+Be selective with feedback from agents that used a skill: one job is an agent's whole world,
+not ours. Adopt only what improves the skill for most jobs, as a general rule said briefly,
+and weigh it against the skill's size. Reject what is specific to one agent's task.
+
 Where a skill has tests, run them before committing a change to it. `diff-tour`, for
 instance, has `skills/diff-tour/tests/test_difftour.py`.
 
