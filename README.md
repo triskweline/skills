@@ -1,6 +1,6 @@
 # <img src="artwork/cover.webp" alt="triskweline/skills" width="400">
 
-A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for use with Claude Code and other agent tools.
+A collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) built around the idea that agents should do most of the work, but humans should make the decisions that matter and understand the code they own. The skills support the entire development lifecycle, with particular attention to software design, conceptual simplicity, and effective use of human attention.
 
 ## Screenshots
 
