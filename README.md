@@ -2,6 +2,19 @@
 
 A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for use with Claude Code and other agent tools.
 
+<table>
+  <tr>
+    <td><a href="artwork/screenshots/decision-series.png"><img src="artwork/screenshots/decision-series.png" alt="Going through decisions one at a time" height="200"></a></td>
+    <td><a href="artwork/screenshots/trim-code-report.png"><img src="artwork/screenshots/trim-code-report.png" alt="A trim-code report" height="200"></a></td>
+    <td><a href="artwork/screenshots/diff-tour-page-diffs.png"><img src="artwork/screenshots/diff-tour-page-diffs.png" alt="A diff tour page" height="200"></a></td>
+  </tr>
+  <tr>
+    <td><a href="skills/agree-on-everything"><code>/agree-on-everything</code></a>: one decision at a time</td>
+    <td><a href="skills/trim-code"><code>/trim-code</code></a>: what it simplified, and what it left to you</td>
+    <td><a href="skills/diff-tour"><code>/diff-tour</code></a>: a change explained as a tour</td>
+  </tr>
+</table>
+
 ## Install or update all
 
 ```bash
