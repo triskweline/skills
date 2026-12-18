@@ -6,6 +6,8 @@ source of truth. What keeps the behavior it applies on its own; what you'd most 
 it applies too, each with a clean undo; the rest it brings to you as a short list of
 decisions.
 
+<a href="../../artwork/screenshots/trim-code-report.png"><img src="../../artwork/screenshots/trim-code-report.png" alt="A trim-code report" width="640"></a>
+
 ## How to use
 
 Run `/trim-code` once a change works, e.g. after an agent implemented a feature, or say
