@@ -3,13 +3,14 @@
 Walks you through a change you didn't write but must review and take responsibility for. It
 produces an HTML report that narrates the diff as a tour: chapters in a reading order that
 builds understanding, prose for every hunk, and a mark saying how carefully each hunk
-deserves to be read.
+deserves to be read, and why: what the code decides, or where it's built against your taste.
 
 ## How to use
 
 Say "tour this branch", "walk me through this PR" or run `/diff-tour main..HEAD`. Open the
-report, read the chapters in order, and spend your attention where the marks say a mistake
-would hurt or the code would cost you later. It explains the change; judging it stays with you.
+report and pick how to read it: Deep dive, Review, or Triage when time is short. Read the
+chapters in order, and spend your attention where the marks say a mistake would hurt or the
+code would cost you later. It explains the change; judging it stays with you.
 
 ## Install
 
