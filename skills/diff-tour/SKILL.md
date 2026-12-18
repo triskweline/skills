@@ -345,7 +345,7 @@ The "Topics in order" line is the same for every worker; it is what lets a worke
 
 For a worker holding several topics, repeat the block from "Topic N" through "Shared with" once per topic, in reading order, under one "Write your fragment to" line; the directory is named after the first topic. That does not skew the numbering: the script numbers chapters by `<h2>` order across all fragments, so a fragment in `topic-05/` holding topics 5 and 6 yields chapters 5 and 6, and the directory number only sorts the fragment into place. That is the whole briefing. Nothing about assembling, nothing about other topics, no path other than the worker's own file.
 
-What a worker does with this briefing is described in *Part 5: Worker, during fan-out*. Before you fork, use the `/code-like-me` skill unless it is already in your context, so every worker inherits the human's taste; this costs nothing against the clustering budget. Fork all workers in one message, then go straight on to Part 3 without waiting for them.
+What a worker does with this briefing is described in *Part 5: Worker, during fan-out*. Before you fork, use the `/code-like-me` skill unless you still have its full text in your context, so every worker inherits the human's taste; this costs nothing against the clustering budget. Fork all workers in one message, then go straight on to Part 3 without waiting for them.
 
 # Part 3: Orchestrator, during fan-out
 
