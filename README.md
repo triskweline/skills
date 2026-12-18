@@ -2,6 +2,11 @@
 
 A personal collection of [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for use with Claude Code and other agent tools.
 
+## Screenshots
+
+Where a skill shows you its results, a lot of care went into keeping them short and easy to
+scan. Here are three of them; the other skills' output got the same attention.
+
 <table>
   <tr>
     <td><a href="artwork/screenshots/decision-series.png"><img src="artwork/screenshots/decision-series.png" alt="Going through decisions one at a time" height="200"></a></td>
