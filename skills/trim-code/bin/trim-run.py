@@ -13,7 +13,8 @@
       Reverse an applied idea, or one still in progress. If later changes touched the
       same lines, merge, leave conflict markers and list the files that have them.
   trim-run.py check <run>
-      Say for each applied idea whether it can still be undone on its own.
+      Say for each applied idea whether it can still be undone on its own, and if not,
+      which later ideas are in the way, or that work outside the run touched its lines.
   trim-run.py status [<run>]
       List the ideas of a run: applied, in progress or undone. Without <run>, list this
       repository's runs, newest first.
@@ -228,20 +229,48 @@ def cmd_undo(args):
         sys.exit(1)
 
 
+def in_the_way(root, run, code, patch, later):
+    """Which later ideas block undoing `code` on its own: reverse them, newest first, in a
+    scratch index holding the working tree, until `code`'s patch reverses cleanly there.
+    Returns their codes, or None if even reversing them all doesn't help: then work outside
+    the run touched its lines. The working tree and the human's index stay alone."""
+    index = os.path.join(run, 'check-index')
+    try:
+        git(root, 'add', '-A', index=index)
+        reversed_codes = []
+        for other in reversed(later):
+            other_patch = patch_of(run, other)
+            if not other_patch or git(root, 'apply', '-R', '--cached', other_patch,
+                                      index=index, check=False).returncode != 0:
+                continue
+            reversed_codes.append(other)
+            if git(root, 'apply', '-R', '--cached', '--check', patch,
+                   index=index, check=False).returncode == 0:
+                return reversed_codes
+        return None
+    finally:
+        if os.path.exists(index):
+            os.remove(index)
+
+
 def cmd_check(args):
     if len(args) != 1:
         die('usage: trim-run.py check <run>')
     run = open_run(args[0])
     root = repo_root()
+    applied = [code for code, state in ideas(run) if state == 'applied']
     blocked = 0
-    for code, state in ideas(run):
-        if state != 'applied':
-            continue
+    for i, code in enumerate(applied):
         patch = patch_of(run, code)
-        ok = patch and git(root, 'apply', '-R', '--check', patch, check=False).returncode == 0
-        print('%s: %s' % (code, 'can be undone on its own' if ok
-                          else 'cannot be undone on its own: later changes touched its lines'))
-        blocked += 0 if ok else 1
+        if patch and git(root, 'apply', '-R', '--check', patch, check=False).returncode == 0:
+            print('%s: can be undone on its own' % code)
+            continue
+        blocked += 1
+        culprits = in_the_way(root, run, code, patch, applied[i + 1:]) if patch else None
+        if culprits:
+            print('%s: cannot be undone on its own: undo %s first' % (code, ', '.join(culprits)))
+        else:
+            print('%s: cannot be undone on its own: later work outside this run touched its lines' % code)
     sys.exit(1 if blocked else 0)
 
 

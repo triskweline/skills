@@ -4,8 +4,12 @@ The main agent reads this file at step 5. The format is strict; don't write it f
 
 ## Step 5: report
 
-If another skill called you, hand this report back to it; it shows the report to the human
-as you wrote it. Otherwise give it to the human.
+If you were called, by another skill or by an agent that started you as its sub-agent, hand
+this report back to the caller, in its format if it asks for one, with the run directory's
+path. Also write each open decision in full to `decisions.md` in the run directory, one
+section per code: where it is, each option with what it changes and its sizes, and your
+lean. Then the caller can ask the human and carry out the replies without you. Otherwise
+give the report to the human.
 
 Write the report for the human, in their words, not this skill's: no "outcome", "balance",
 "pass" or "scope". Keep it compact, so that what the human must decide or check stands out:

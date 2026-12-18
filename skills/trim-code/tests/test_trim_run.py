@@ -117,12 +117,27 @@ class TrimRun(unittest.TestCase):
         self.trim('after', run, 'R4', 'exclaim')
         check = self.trim('check', run, ok=False)
         self.assertEqual(check.returncode, 1)
-        self.assertIn('R3: cannot be undone on its own', check.stdout)
+        self.assertIn('R3: cannot be undone on its own: undo R4 first', check.stdout)
         self.assertIn('R4: can be undone on its own', check.stdout)
         undo = self.trim('undo', run, 'R3', ok=False)
         self.assertEqual(undo.returncode, 1, undo.stdout + undo.stderr)
         self.assertIn('conflict: lib/report.rb', undo.stdout)
         self.assertIn('<<<<<<<', read(self.path('lib/report.rb')))
+
+    def test_check_names_work_outside_the_run_and_leaves_the_index_alone(self):
+        run = self.init()
+        self.trim('before', run, 'R3')
+        write(self.path('lib/report.rb'), 'one\nTWO\nthree\n')
+        self.trim('after', run, 'R3', 'shout')
+        write(self.path('lib/report.rb'), 'one\nTWO, fixed in review\nthree\n')  # no idea of the run
+        sh(self.repo, 'git', 'add', 'lib/report.rb')
+        staged = sh(self.repo, 'git', 'diff', '--cached').stdout
+        check = self.trim('check', run, ok=False)
+        self.assertIn('R3: cannot be undone on its own: later work outside this run touched its lines',
+                      check.stdout)
+        self.assertEqual(sh(self.repo, 'git', 'diff', '--cached').stdout, staged)
+        self.assertEqual(read(self.path('lib/report.rb')), 'one\nTWO, fixed in review\nthree\n')
+        self.assertFalse(os.path.exists(os.path.join(run, 'check-index')))
 
     def test_status_without_a_run_lists_the_runs(self):
         run = self.init()

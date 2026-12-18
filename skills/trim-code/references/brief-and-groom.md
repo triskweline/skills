@@ -7,7 +7,7 @@ The main agent reads this file at step 1, and uses it again at step 3.
 Use three fresh sub-agents, a concept pass, a structure pass and a local pass, not forks of
 your context: they should see the code, not your justifications for it. They are also your
 outside view on the outcomes, since they didn't write the code. Run them in parallel. For a
-small diff, one fresh sub-agent may take all three passes. For a large one, split the
+small diff, up to a few hundred changed lines, one fresh sub-agent may take all three passes. For a large one, split the
 concept pass by area, so no part of the inventory gets a shallow look. Give every pass the
 same brief:
 
@@ -41,12 +41,11 @@ give it what a pass would have reported (see "Rules for all passes" in
 `references/passes.md`), for a duplicate the inputs on which
 the versions differ.
 
-Every trade-off should have been judged by two agents, but no pass has seen your own ideas
-or the seed ideas. So before any of them may be a trade-off, give your own ideas and the seed
-ideas to one fresh sub-agent. Brief it as in step 1, but instead of a pass's section, give it
-each idea with what a pass would have reported, and ask for its proposed outcome. Where it
-doesn't propose a trim or a trade-off, the idea is a decision. If you didn't write the
-change, you have no ideas of your own that need this second opinion.
+Every trade-off should have been judged by two agents: you, and for an idea a pass reported,
+that pass. For the ideas only you bring, your own and the seed ideas no pass reported, give
+those you would pursue to one fresh sub-agent. Brief it as in step 1, but instead of a
+pass's section, give it each idea with what a pass would have reported, and ask for its
+proposed outcome. Where it doesn't propose a trim or a trade-off, the idea is a decision.
 
 Combine ideas that the passes found more than once, and ideas that are alternatives to each
 other. When alternatives would end in different outcomes, keep both; the report says which

@@ -52,7 +52,7 @@ are in this skill's `references/` folder: read the step's file in full when you 
 1. **Brief the passes:** `references/brief-and-groom.md`.
 2. **The passes gather ideas:** they read this file and `references/passes.md`.
 3. **Groom the ideas and decide their outcomes:** `references/brief-and-groom.md`. Load the
-   `/code-like-me` skill first: it guards against simplifications that make code worse in
+   `/code-like-me` skill first, unless you still have its full text in your context: it guards against simplifications that make code worse in
    other ways, like code so abstract it's hard to reason about. Its principles may give way a
    little, never a lot; where one truly contradicts this skill, this skill wins. The passes
    don't load it, so finding the balance is up to you.
@@ -135,13 +135,14 @@ using Y because Z", where Z is a requirement detail (quoted), an obstacle in Y's
 nothing visible: the author didn't find Y. Its ways back to one truth:
 
 - **drop the detail** Z and use Y,
-- **unify** X and Y into one implementation that covers Z, usually Y with Z as a parameter,
+- **unify** X and Y into one implementation that covers Z, e.g. Y with Z as a parameter, or
+  a thin version that adds Z and leaves the rest to Y,
 - **accept the duplicate**, and name its cost: two truths from now on.
 
 For each input on which the versions differ, say whether the difference comes from Z or is
 an accident. A difference with a reason you can point to in the code counts like Z, e.g.
-cancelled flights left out because they get a notice of their own. Only Z may become a
-parameter. Where the difference is an accident, the new code takes Y's behavior. A merge
+cancelled flights left out because they get a notice of their own. Only Z may make the
+versions differ. Where the difference is an accident, the new code takes Y's behavior. A merge
 that changes any caller's answer is never a trim; a unify that keeps every caller's answers
 can be one.
 
