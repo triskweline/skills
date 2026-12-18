@@ -65,7 +65,7 @@ worse. A reasonable compromise between principles is not a finding: report only 
 human would have built it differently. For each finding, name the principle, what to change,
 precisely enough that another agent could apply it, and its cost in other principles, if
 any. Order findings by the list, and keep minor ones short. Fix what the human would clearly
-want, and report the rest.
+want, list what you fixed, a line each, and report the rest.
 
 **Commenting only, when asked.** Review the same way, but change nothing; report every
 finding, and mark those you would have fixed.
