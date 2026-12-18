@@ -304,33 +304,33 @@
   var list = nav && nav.querySelector('ol');
   var links = {};
   var LEVEL_VAR = ['var(--line)', 'var(--l1)', 'var(--l2)', 'var(--l3)', 'var(--l4)'];
+  var LEVEL_NAME = ['Skip', 'Read', 'Note', 'Fishy', 'Hot'];
 
   function lines(fig) {
     var code = fig.querySelector('pre > code');
     return code ? Math.max(1, code.textContent.split('\n').length - 1) : 1;
   }
-  /* One segment per hunk. A note, fishy or hot segment carries its flags as a tooltip and
-     links to its hunk, so the reader learns why a chapter is warm without scrolling. */
+  /* One segment per hunk, linked to it. Its tooltip shows the hunk's flags, so the reader
+     learns why a chapter is warm without scrolling; a hunk without flags names its level. */
   function stripe(figs) {
     var el = document.createElement('span');
     el.className = 'stripe';
     figs.forEach(function (fig) {
       var lvl = +(fig.getAttribute('data-level') || '1');
-      var seg = document.createElement(lvl >= 2 ? 'a' : 'span');
+      var seg = document.createElement('a');
       seg.style.flexGrow = lines(fig);
-      seg.style.background = LEVEL_VAR[lvl];
-      if (lvl >= 2) {
-        var flags = [].slice.call(fig.querySelectorAll(':scope > p.flag'));
-        var loc = document.createElement('p');
-        loc.className = 'loc';
-        loc.textContent = fig.getAttribute('data-loc') || '';
-        seg.href = '#' + fig.id;
-        seg.setAttribute('aria-label', flags.map(function (p) { return p.textContent.trim(); }).concat(loc.textContent).join(' '));
-        tooltip(seg, flags.map(function (p) { return p.outerHTML; }).join('') + loc.outerHTML, 'right');
-        seg.addEventListener('click', function () { collapse(fig, false); });
-      } else {
-        seg.setAttribute('aria-hidden', 'true');
-      }
+      seg.style.backgroundColor = LEVEL_VAR[lvl];
+      var flags = [].slice.call(fig.querySelectorAll(':scope > p.flag'));
+      var loc = document.createElement('p');
+      loc.className = 'loc';
+      loc.textContent = fig.getAttribute('data-loc') || '';
+      var why = flags.length ? flags.map(function (p) { return p.outerHTML; }).join('')
+        : '<p class="level"><b>' + LEVEL_NAME[lvl] + '</b></p>';
+      seg.href = '#' + fig.id;
+      seg.setAttribute('aria-label', (flags.length ? flags.map(function (p) { return p.textContent.trim(); }).join(' ')
+        : LEVEL_NAME[lvl]) + ' ' + loc.textContent);
+      tooltip(seg, why + loc.outerHTML, 'right');
+      seg.addEventListener('click', function () { collapse(fig, false); });
       el.appendChild(seg);
     });
     return el;
@@ -401,8 +401,8 @@
      names the current mode. ---- */
   function level(f) { return f.getAttribute('data-level') || '1'; }
   /* What a mode shows, as a table: code and tests against the five levels, a filled square
-     for a level that stays open, a dashed outline for one it folds. */
-  function matrix(name, folded) {
+     for a level that stays open, a dashed outline with an × for one it folds. */
+  function matrix(name) {
     var names = ['skip', 'read', 'note', 'fishy', 'hot'];
     var rows = [['Code', 'code'], ['Tests', 'tests']].map(function (row) {
       return '<tr><th>' + row[0] + '</th>' + names.map(function (_, i) {
@@ -411,21 +411,19 @@
       }).join('') + '</tr>';
     });
     return '<table class="matrix"><tr><th></th>' + names.map(function (l) { return '<th>' + l + '</th>'; }).join('') + '</tr>'
-      + rows.join('') + '</table><p>Outlined levels open folded and don\u2019t count as left to read: '
-      + folded + ' of ' + hunks.length + ' hunks here.</p>';
+      + rows.join('') + '</table>';
   }
   [].slice.call(document.querySelectorAll('button.mode')).forEach(function (b) {
     var name = b.getAttribute('data-mode');
     if (!MODES[name]) return;
     var was = mode;
     mode = name;
-    var n = hunks.filter(aside).length;
     var left = hunks.filter(function (f) { return !aside(f); });
     mode = was;
     var count = b.querySelector('.count');
     if (count) count.textContent = left.length + ' hunk' + (left.length === 1 ? '' : 's') + ' \u00b7 '
       + left.reduce(function (sum, f) { return sum + lines(f); }, 0) + ' lines';
-    tooltip(b, matrix(name, n), 'below');
+    tooltip(b, matrix(name), 'below');
     b.addEventListener('click', function () {
       if (mode === name) return;
       mode = name;
