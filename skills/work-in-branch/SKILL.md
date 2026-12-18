@@ -1,26 +1,19 @@
 ---
 name: work-in-branch
-description: Make sure your work lands on a private feature branch and avoid breaking a protected branch like `main` or `master`. Use before you start making changes for a non-trivial task, or whenever you notice you're about to commit unreviewed work directly onto a protected branch.
+description: Make sure your work lands on a feature branch named by the project's convention, instead of a protected branch like `main` or `master`. Use before you start changes for a non-trivial task, or when you are about to commit unreviewed work onto a protected branch.
 ---
 
 # Work in a branch
 
-Ensure that you are on a feature branch, not `master`, `main`, `dev` or `production`.
-If not, ask the human whether to create one. If they agree, you create the branch yourself.
+Work committed straight to a protected branch skips review. Before you change anything for a
+non-trivial task, check whether you are on a protected branch, such as `main`, `master`,
+`dev` or `production`. If so, create a feature branch and switch to it without asking: a
+branch is cheap and easy to remove. Say in one line which branch you created.
 
-## Branch naming convention
+**Naming:** follow the convention most of the project's existing branches follow
+(`git branch -a`). Without one, use `initials/ticket-slug`: the git user's initials, the
+ticket ID if there is one, and a short slug of the task, e.g. `hk/123-sso-auth` for issue
+123, "Implement SSO authentication".
 
-Branch naming conventions may differ between projects. Check the project's house style by looking at older branches with `git branch -a`. Past branch naming may not be fully consistent, but you will usually see a predominant naming convention.
-Our fallback branch naming convention is `initials/ticket-slug`, e.g. `hk/123-sso-auth` for a user "Henning Koch" (only use initials, `hk` here), a linear issue ID `123` and a requirement like "Implement SSO authentication".
-Project house style wins over fallback convention.
-
-Propose a branch name, ask the human for confirmation, then create the branch.
-
-## Local or remote branch
-
-Ask the human whether to push the new feature branch to the remote.
-This is useful when we plan to later open a pull request for code reviews or CI tests.
-
-## Begin your work
-
-Now check whether we need a branch, and create one if needed.
+Creating the branch is local. Pushing it is a separate step for whoever needs a remote
+branch, e.g. to run CI.
