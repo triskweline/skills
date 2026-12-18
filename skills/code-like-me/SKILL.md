@@ -67,7 +67,7 @@ precisely enough that another agent could apply it, and its cost in other princi
 any. Order findings by the list, and keep minor ones short. Fix what the human would clearly
 want, and report the rest.
 
-**Commenting only, when asked:** review the same way, but change nothing; report every
+**Commenting only, when asked.** Review the same way, but change nothing; report every
 finding, and mark those you would have fixed.
 
 ## Principles

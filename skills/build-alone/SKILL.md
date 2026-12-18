@@ -31,7 +31,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 Before you begin changing code, there is a small window where you can still access the human to ask questions, resolve blockers and get permission pre-emptively.
 Use this window to pull everything you need from the human, so you can work independently later.
-If an agent started you, its brief holds the human's answers. For anything this step still needs and has no default for, ask that agent by message if you can. If you can't, stop before you change any code, and hand back what you need, so it can ask the human and start you again.
+If an agent started you, its brief holds the human's answers. For anything this window still needs and has no default for, ask that agent by message if you can. If you can't, stop before you change any code, and hand back what you need, so it can ask the human and start you again.
 After the preparatory window, the human will be away for a long time. When the human returns, they expect you to be ready to hand-off a high-quality implementation with no major issues.
 
 The most important preparation is ensuring your requirements are complete. There must be no undecided questions that would block you from implementing the requirements without further user input.
@@ -60,11 +60,11 @@ Non-trivial requirements should be implemented in a feature branch, using the `/
 
 ## Implement everything autonomously
 
-Before you design the change, load the `/code-like-me` skill, unless you still have its full text in your context, so its principles shape the code from the start, and create a file for trim ideas outside the repository.
+Before you design the change, load the `/code-like-me` skill, unless you still have its full text in your context, so its principles shape the code from the start. Create a file for trim ideas outside the repository.
 Implement your entire requirements autonomously. Avoid stopping for user input if possible.
 You might encounter new questions while implementing, try to answer and decide for yourself first.
 Only ask the user when you encounter true showstoppers, or when choosing wrong on a hard decision would waste a large portion of follow-up work.
-When you notice a way to make the change simpler along the way, e.g. a requirement detail that costs far more than it seems worth, one that is probably a wrong memory of how the application works, or code you would trim, don't stop for it, and still build what the requirements say. Where a detail would make you build a second version of something the code already has, build the unified version from the start, e.g. the existing one with the detail as a parameter, or a thin version that adds the detail and leaves the rest to the existing one. Write each such idea down in your trim ideas file, with the detail quoted and what it made you build. These trim ideas go to `/trim-code` as seed ideas.
+When you notice a way to make the change simpler along the way, e.g. a requirement detail that costs far more than it seems worth, one that is probably a wrong memory of how the application works, or code you would trim, don't stop for it, and still build what the requirements say. Where a detail would make you build a second version of something the code already has, build the unified version from the start, e.g. the existing one with the detail as a parameter, or a thin version that adds the detail and leaves the rest to the existing one. Write each such idea down in your trim ideas file, with the detail quoted and what it made you build.
 
 ## Verify with tests
 

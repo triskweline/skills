@@ -97,7 +97,7 @@ Its options, as far as they apply:
 - **a cheaper version** of the detail that keeps most of its value, e.g. a nightly update
   instead of a live one,
 - **unify**, where the detail would force a second version of something: one implementation
-  that covers the detail, usually the existing version with the detail as a parameter, so the
+  that covers the detail, e.g. the existing version with the detail as a parameter, so the
   codebase keeps one truth,
 - **build it as required**,
 - **ask the customer**, where only they can answer, e.g. whether a detail was meant at all.

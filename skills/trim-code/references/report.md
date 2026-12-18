@@ -5,10 +5,12 @@ The main agent reads this file at step 5. The format is strict; don't write it f
 ## Step 5: report
 
 If you were called, by another skill or by an agent that started you as its sub-agent, hand
-this report back to the caller, in its format if it asks for one, with the run directory's
-path. Also write each open decision in full to `decisions.md` in the run directory, one
-section per code: where it is, each option with what it changes and its sizes, and your
-lean. Then the caller can ask the human and carry out the replies without you. Otherwise
+this report back to the caller, in its format if it asks for one. Write each open decision
+to `open-decisions.md` in the run directory, one section per code, as you would present it
+for `discuss R9` (step 6). Add the run directory's path and how to carry out the human's
+replies without you: a decision from its section in that file; an undo by
+`git apply -R <run>/<patch>`, then an empty `<run>/<code>.undone`, or where the patch no
+longer reverses cleanly, `python3 <skill dir>/bin/trim-run.py undo <run> <code>`. Otherwise
 give the report to the human.
 
 Write the report for the human, in their words, not this skill's: no "outcome", "balance",

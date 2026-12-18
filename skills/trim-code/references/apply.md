@@ -16,8 +16,8 @@ For each idea, make a plan against the code as it is now:
   deleted check, what makes it unreachable on every path to it. For a merge or a reshape of
   existing code, the inputs on which the versions could differ, why they don't, and the
   test that pins each one down; if you can't show that, it is a trade-off. Where no test
-  reaches the behavior, the evidence is a look at the real output, e.g. for a style change
-  the affected screens at a desktop and a mobile size. Reasoning alone is weak evidence. For a new
+  can reasonably reach the behavior, like a style change, the evidence is a look at the real
+  output, e.g. the affected screens at a desktop and a mobile size. Reasoning alone is weak evidence. For a new
   representation, its shape and what each consumer stops doing itself; a consumer that
   needs something it lacks is where the idea fails,
 - for a trade-off: what exactly it gives up, and which tests are expected to change because
@@ -32,7 +32,7 @@ no longer holds up, decide again: a smaller version, another outcome, or not pur
 
 **Snapshot every idea you apply,** so it can be reverted or undone on its own later. Ideas
 the human would keep or undo together, like several stale comments, may share one snapshot,
-under a range code like `R10-R14`. The
+under a range code like `R10-R14` (plain hyphen). The
 script `bin/trim-run.py` in this skill's folder (called `<skill dir>` below) does all of it
 with git: it keeps a tree id per snapshot in a run directory, uses a temporary index there
 so the human's index and branches stay alone, and includes new files. It runs git from the
@@ -101,11 +101,6 @@ on its own. Where it can't, the report says which later ideas the undo would hav
 merged with.
 
 ## Step 7: execute what the human asked for
-
-The caller may carry out the human's replies itself, without this skill: a decision from its
-section in `decisions.md`, an undo by reversing the idea's patch in the run directory
-(`git apply -R <run>/R7-<idea-slug>.patch`). If a patch no longer reverses cleanly, because
-later changes touched the same lines, undo it with this skill's `undo` as described below.
 
 **To apply a decision,** plan and apply it as in step 4 above, with the same rules for
 snapshots, tests and reverting. For a change in behavior, the plan says what exactly changes

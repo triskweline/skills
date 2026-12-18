@@ -27,7 +27,7 @@ You may apply changes that aren't provably behavior-preserving when the maintain
 human you report to, would most likely want them. The human should get a short list of real
 decisions, not everything that isn't provably safe. In return, every such trade-off is
 reported for review, with what it gave up and a clean way to undo it. This holds whether the
-human called you or another skill did: undoing costs them as much as approving would, and a
+human called you or another skill or agent did: undoing costs them as much as approving would, and a
 short decision list matters more than control in advance.
 
 ## Dependency check
@@ -120,8 +120,8 @@ fifteen minutes, while passengers should still hear about every delay. A paramet
 values pick between bodies that share little is two functions in one shape. Two concerns
 also stay separate when one could be needed without the other: booking a desk and booking
 lunch stay apart even if every caller does both; a third function that calls both is fine. A
-requirement detail on top of a concept, like "late by more than five minutes", is the same
-concept with a parameter.
+requirement detail on top of a concept, like "late by more than five minutes", is still the
+same concept.
 
 ### Duplicates
 
