@@ -4,6 +4,8 @@ Turns a requirement whose approach is settled into a plan an agent can execute w
 further questions. It walks through the future implementation, finds every decision, edge
 case and blocker, and settles each one with you before any code is written.
 
+<a href="../../artwork/screenshots/decision-series.png"><img src="../../artwork/screenshots/decision-series.png" alt="Going through decisions one at a time" width="640"></a>
+
 ## How to use
 
 Say "let's plan this" or "let's agree on everything" once you know the approach. It goes

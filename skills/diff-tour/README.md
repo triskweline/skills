@@ -5,6 +5,8 @@ produces an HTML report that narrates the diff as a tour: chapters in a reading 
 builds understanding, prose for every hunk, and a mark saying how carefully each hunk
 deserves to be read, and why: what the code decides, or where it's built against your taste.
 
+<a href="../../artwork/screenshots/diff-tour-page-diffs.png"><img src="../../artwork/screenshots/diff-tour-page-diffs.png" alt="A diff tour page" width="640"></a>
+
 ## How to use
 
 Say "tour this branch", "walk me through this PR" or run `/diff-tour main..HEAD`. Open the
