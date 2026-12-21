@@ -73,6 +73,7 @@ By default, the sub-agent review focuses on the following quality dimensions:
 <!-- #endregion -->
 
 - **Regressions:** Does the new code conflict or damage behavior that existed before the change?
+- **Security:** Can users see or change what they shouldn't? Does untrusted input reach queries, HTML or shell commands unescaped?
 - **Tests:** Did we add test coverage for the new or changed functionality?
 - **Performance:** Does the new code make excessive database queries? Do we process large amounts of data in application code instead of pushing that work off to the database? Should heavy work be moved to an async background job?
 
