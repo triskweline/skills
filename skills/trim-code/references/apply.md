@@ -37,7 +37,9 @@ script `bin/trim-run.py` in this skill's folder (called `<skill dir>` below) doe
 with git: it keeps a tree id per snapshot in a run directory, uses a temporary index there
 so the human's index and branches stay alone, and includes new files. It runs git from the
 repository root wherever you call it from. Call it with `python3`, and keep the run
-directory's path it prints at `init`: you need it for every later call.
+directory's path it prints at `init`: you need it for every later call. Prefer the script.
+Where it doesn't fit, keep a record per idea that is precise enough to undo it on its own,
+like one commit per idea or a note of exactly what it changed.
 
 ```
 python3 <skill dir>/bin/trim-run.py init <diff-slug> [--base <rev>]  # run dir, `start`
@@ -94,7 +96,8 @@ the idea that broke it and handle it by the rules above for a failing test.
 
 When you revert, undo only that idea, with `undo`; it also reverses an idea still in
 progress. Never discard the diff's own uncommitted work. Don't commit, unless the human or
-the calling skill's workflow asks for it.
+the calling skill's workflow asks for it. When it does, commit each idea as soon as its tests
+pass, so no two ideas share a commit.
 
 Before you report, run `check`: it says for each applied idea whether it can still be undone
 on its own. Where it can't, the report says which later ideas the undo would have to be

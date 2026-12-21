@@ -68,8 +68,8 @@ are in this skill's `references/` folder: read the step's file in full when you 
 
 ## Terms
 
-- **The diff** is the code change you are trimming: a commit range or uncommitted work, as
-  it was before trimming began.
+- **The diff** is the code change you are trimming: a commit range, a list of commits or
+  uncommitted work, optionally limited to some paths, as it was before trimming began.
 - **Existing code** is every line the diff neither adds nor modifies.
 - **Specified behavior** is what the requirements, specifications or docs ask for, what
   tests pin down, and what code in this codebase uses. Not a detail nobody could sensibly
@@ -274,11 +274,12 @@ Typical cases:
   produce, a rescue around code that can't raise: an early error is enough, and if the case
   ever happens, the developers get an error report. A fallback for a case the schema or the
   outside world allows is not a trim: weigh it by "Loud or silent".
-- **Data and protective checks.** Removing data, and weakening a protective check, is
-  almost always a decision; apply it only in plainly harmless cases, like a column the diff
-  itself just added. Protective checks guard what gets stored or sent: authorization,
-  validations, database constraints, locks, protection against double processing, limits on
-  what a client may send. They are neither checks nothing can trigger nor extras.
+- **Data and protective checks.** Removing data, and weakening a protective check, is almost
+  always a decision; apply it only in plainly harmless cases, like a column the diff itself
+  just added. Protective checks guard what gets stored or sent: authorization, validations,
+  database constraints, locks, protection against double processing, limits on what a client
+  may send, and code that keeps old data or old clients working. They are neither checks
+  nothing can trigger nor extras.
 - **Dependencies.** A small library that replaces custom code is a normal judgement call; a
   dependency the project commits to, like an ORM, a framework or a build tool, is almost
   always a decision.

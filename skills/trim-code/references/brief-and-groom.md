@@ -7,9 +7,10 @@ The main agent reads this file at step 1, and uses it again at step 3.
 Use three fresh sub-agents, a concept pass, a structure pass and a local pass, not forks of
 your context: they should see the code, not your justifications for it. They are also your
 outside view on the outcomes, since they didn't write the code. Run them in parallel. For a
-small diff, up to a few hundred changed lines, one fresh sub-agent may take all three passes. For a large one, split the
-concept pass by area, so no part of the inventory gets a shallow look. Give every pass the
-same brief:
+small diff, up to a few hundred changed lines, one fresh sub-agent may take all three
+passes. For a large one, split the concept pass by area, so no part of the inventory gets a
+shallow look. When your caller limits sub-agents, give each one more passes. Give every pass
+the same brief:
 
 - **Requirements:** what you know about them, without your reasoning about how you built the
   diff. Quote the ticket or the human's own words where you can: one paraphrased word can
@@ -22,10 +23,10 @@ same brief:
   docs that existed before the diff. Your own design choices and reasons don't count, even
   where you wrote them into the code.
 - **Questions the human asked** about the structure, quoted.
-- **The diff:** a commit range. For uncommitted work, run the script's `init` with `--base`
-  and the base branch now (see `references/apply.md`), and give the passes the
-  `diff.patch` it writes into the run directory: a plain `git diff` leaves out new files
-  nobody added yet.
+- **The diff:** a commit range or list of commits, with the paths it is limited to, if any.
+  For uncommitted work, run the script's `init` with `--base` and the base branch now (see
+  `references/apply.md`), and give the passes the `diff.patch` it writes into the run
+  directory: a plain `git diff` leaves out new files nobody added yet.
 - **What to read:** the paths of this skill's `SKILL.md` and `references/passes.md`, with
   the instruction to read the intro of `SKILL.md` and its sections "Terms", "Concepts" and
   "Outcomes", then in `passes.md` "Rules for all passes" and the pass's own section. If a
