@@ -2,7 +2,8 @@
 """Snapshots, patches and undo for a trim-code run.
 
   trim-run.py init <diff-slug> [--base <rev>]
-      Make the run directory, take the `start` snapshot and print the directory's path.
+      Make the run directory, named <today>-<diff-slug> (so leave the date out of the slug),
+      take the `start` snapshot and print the directory's path.
       With --base, also write diff.patch: the change from <rev>'s tree to `start`, new
       files included, for the passes.
   trim-run.py before <run> <code>
@@ -206,6 +207,10 @@ def cmd_undo(args):
         now = snapshot(root, run, code + '.now')
         patch = os.path.join(run, '%s-in-progress.patch' % code)
         write_patch(root, before, now, patch)
+    if os.path.getsize(patch) == 0:
+        open(os.path.join(run, code + '.undone'), 'w').close()
+        print('%s: undone, it had changed nothing' % code)
+        return
     if git(root, 'apply', '-R', patch, check=False).returncode == 0:
         open(os.path.join(run, code + '.undone'), 'w').close()
         print('%s: undone' % code)
@@ -231,10 +236,23 @@ def cmd_undo(args):
 
 def in_the_way(root, run, code, patch, later):
     """Which later ideas block undoing `code` on its own: reverse them, newest first, in a
-    scratch index holding the working tree, until `code`'s patch reverses cleanly there.
-    Returns their codes, or None if even reversing them all doesn't help: then work outside
-    the run touched its lines. The working tree and the human's index stay alone."""
+    scratch index holding the working tree, until `code`'s patch reverses cleanly there, then
+    drop those that weren't needed after all. Returns their codes, or None if even reversing
+    them all doesn't help: then work outside the run touched its lines. The working tree and
+    the human's index stay alone."""
     index = os.path.join(run, 'check-index')
+
+    def undoable_after(codes):
+        if os.path.exists(index):
+            os.remove(index)
+        git(root, 'add', '-A', index=index)
+        for other in codes:
+            if git(root, 'apply', '-R', '--cached', patch_of(run, other),
+                   index=index, check=False).returncode != 0:
+                return False
+        return git(root, 'apply', '-R', '--cached', '--check', patch,
+                   index=index, check=False).returncode == 0
+
     try:
         git(root, 'add', '-A', index=index)
         reversed_codes = []
@@ -246,6 +264,10 @@ def in_the_way(root, run, code, patch, later):
             reversed_codes.append(other)
             if git(root, 'apply', '-R', '--cached', '--check', patch,
                    index=index, check=False).returncode == 0:
+                for other in list(reversed_codes):
+                    rest = [c for c in reversed_codes if c != other]
+                    if undoable_after(rest):
+                        reversed_codes = rest
                 return reversed_codes
         return None
     finally:

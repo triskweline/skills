@@ -124,6 +124,26 @@ class TrimRun(unittest.TestCase):
         self.assertIn('conflict: lib/report.rb', undo.stdout)
         self.assertIn('<<<<<<<', read(self.path('lib/report.rb')))
 
+    def test_undo_of_an_idea_that_changed_nothing(self):
+        run = self.init()
+        self.trim('before', run, 'R5')
+        self.assertIn('R5: undone, it had changed nothing', self.trim('undo', run, 'R5').stdout)
+        self.assertIn('R5: undone', self.trim('status', run).stdout)
+
+    def test_check_names_only_the_ideas_really_in_the_way(self):
+        run = self.init()
+        self.trim('before', run, 'R3')
+        write(self.path('lib/report.rb'), 'one\nTWO\nthree\n')
+        self.trim('after', run, 'R3', 'shout')
+        self.trim('before', run, 'R4')
+        write(self.path('lib/report.rb'), 'one\nTWO!\nthree\n')
+        self.trim('after', run, 'R4', 'exclaim')
+        self.trim('before', run, 'R5')
+        write(self.path('app/flight.rb'), 'def late?\n  delay > 5\nend\n')  # another file
+        self.trim('after', run, 'R5', 'threshold')
+        check = self.trim('check', run, ok=False)
+        self.assertIn('R3: cannot be undone on its own: undo R4 first\n', check.stdout)
+
     def test_check_names_work_outside_the_run_and_leaves_the_index_alone(self):
         run = self.init()
         self.trim('before', run, 'R3')
