@@ -44,11 +44,11 @@ Include one more question in that bundle: how far you may go beyond the task, in
 
 > Besides the task itself, I'll improve the code around it: while building, e.g. by fixing a problem at its root or converting old code to a better pattern, and afterwards by simplifying, above all where the change duplicates something the code already has, rewriting existing code where that is what it takes. This takes extra time. How far may I go on my own?
 >
-> - (a) Balanced (default): I'll make the changes that keep the behavior. Where you'd most likely want a change in behavior, I'll make it too and show it to you first at the end, with a way to undo it. The rest I'll bring to you as a short list of decisions.
-> - (b) Safe: I'll only make changes that keep the behavior. Everything else becomes a decision for you.
-> - (c) Only the task: no simplifying, and nothing beyond the task. I'll list my ideas in the hand-off.
+> - **Balanced** (default): I'll make the changes that keep the behavior. Where you'd most likely want a change in behavior, I'll make it too and show it to you first at the end, with a way to undo it. The rest I'll bring to you as a short list of decisions.
+> - **Safe:** I'll only make changes that keep the behavior. Everything else becomes a decision for you.
+> - **Task only:** no simplifying, and nothing beyond the task. I'll list my ideas in the hand-off.
 
-Without a clear answer, use (a). The answer also limits the changes beyond the task that `/code-like-me`'s principles call for: with (b), they keep the behavior; with (c), make none and list them as ideas in the hand-off. With (c), skip the trimming step below. If the human asks for more liberty than (a), `/trim-code` has a level for that, too.
+Without a clear answer, use Balanced. The answer also limits the changes beyond the task that `/code-like-me`'s principles call for: with Safe, they keep the behavior; with Task only, make none and list them as ideas in the hand-off. With Task only, skip the trimming step below. If the human asks for more liberty than Balanced, `/trim-code` has a level for that, too.
 
 Include in the bundle every permission that `/work-in-branch` and `/pass-all-checks` will need. The full test suite at the end usually runs on CI: before you ask, check whether the project has CI and a large suite, as `/pass-all-checks` describes under *Decide the test route first*. If so, include whatever starts a pipeline there: pushing the feature branch, and opening a draft merge request with the exact title and description you would use. Don't leave this for the end: by then the human is away, and the run would either stall or fall back to hours of local tests.
 
