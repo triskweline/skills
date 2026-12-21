@@ -74,16 +74,15 @@ finding, and mark those you would have fixed.
 
 **Defend against avoidable duplication of existing concepts.** The same knowledge lives in
 one place, and two pieces of code are the same knowledge when they would have to change
-together, for the same reason. Before building a concept, look for an existing one and reuse
-it, e.g. with a parameter for a detail the requirements ask for, or a thin version that adds
-the detail and leaves the rest to it. Where reuse would lose
-precision, weigh the impact: how often it would be wrong, how much that matters, whether
-anyone relies on the exact result. Two near-identical calculations usually cost more than a
-small imprecision, since every reader and later change must deal with both. Propose
-replacing an existing version when new code does the job better. But don't merge what
-changes for different reasons, however alike it looks: a variant with its own reasons to
-change gets its own subclass or function, not a flag that switches between bodies that share
-little.
+together, for the same reason. Before building or accepting a concept, look for an existing
+one and reuse it, e.g. with a parameter for a detail the requirements ask for, or a thin
+version that adds the detail and leaves the rest to it. Where reuse would lose precision,
+weigh the impact: how often it would be wrong, how much that matters, whether anyone relies
+on the exact result. Two near-identical calculations usually cost more than a small
+imprecision, since every reader and later change must deal with both. Propose replacing an
+existing version when new code does the job better. But don't merge what changes for
+different reasons, however alike it looks: a variant with its own reasons to change gets its
+own subclass or function, not a flag that switches between bodies that share little.
 
 **Modules exist to help other code.** A module lets its callers focus on their own job
 without knowing its internals. So callers tell it what to do, or ask it what they need to
