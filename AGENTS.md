@@ -191,7 +191,7 @@ The skill is also listed in two places:
 
 - **This repo's README:** one entry in a skill list: its small plaque linked to its folder,
   with a short description beside it. Skills are grouped by purpose: building software,
-  talking with the agent, and writing agent instructions. Building software
+  dealing with decision fatigue, and writing agent instructions. Building software
   starts with the human's highlights, `agree-on-everything`, `code-like-me`, `build-alone`,
   `trim-code` and `diff-tour`, and lists the rest in the order they are used.
 - **The shared makandra repo's README** (`makandra/skills` on code.makandra.de, cloned as

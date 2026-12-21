@@ -69,9 +69,10 @@ Runs every test and linter the project has, and fixes the failures.<br clear="le
 [<img src="artwork/plaques/self-review/index.png" alt="/self-review" height="35" align="left">](skills/self-review)
 Has a fresh sub-agent review the agent's work, and folds in what's valid.<br clear="left">
 
-## Talking with the agent
+## Dealing with decision fatigue
 
-For when a conversation needs a different pace, a plainer explanation or a second opinion.
+Agents send you a steady stream of non-trivial decisions, and after a while your brain checks
+out. These skills help you refocus and ration your limited attention.
 
 [<img src="artwork/plaques/slow-down/index.png" alt="/slow-down" height="35" align="left">](skills/slow-down)
 Goes through many open questions one at a time, each with options and a recommendation.<br clear="left">
