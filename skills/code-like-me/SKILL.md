@@ -70,6 +70,9 @@ want, list what you fixed, a line each, and report the rest.
 **Commenting only, when asked.** Review the same way, but change nothing; report every
 finding, and mark those you would have fixed.
 
+When a sub-agent writes or reviews code for this work, have it load this skill too, unless
+your process briefs it another way or it would be excessive for a small or mechanical task.
+
 ## Principles
 
 **Defend against avoidable duplication of existing concepts.** The same knowledge lives in
