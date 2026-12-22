@@ -31,7 +31,7 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 Before you begin changing code, there is a small window where you can still access the human to ask questions, resolve blockers and get permission pre-emptively.
 Use this window to pull everything you need from the human, so you can work independently later.
-If an agent started you, its brief holds the human's answers. For anything this window still needs and has no default for, ask that agent by message if you can. If you can't, stop before you change any code, and hand back what you need, so it can ask the human and start you again.
+If an agent started you, its brief holds the human's answers, and it wins where it changes a step, e.g. leaving the full suite to that agent. For anything this window still needs and has no default for, ask that agent by message if you can. If you can't, stop before you change any code, and hand back what you need, so it can ask the human and start you again.
 After the preparatory window, the human will be away for a long time. When the human returns, they expect you to be ready to hand-off a high-quality implementation with no major issues.
 
 The most important preparation is ensuring your requirements are complete. There must be no undecided questions that would block you from implementing the requirements without further user input.
