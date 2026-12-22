@@ -58,7 +58,7 @@ Walks you through a change you must review, as a guided tour with a mark on ever
 Compares genuinely different approaches to a requirement before anything is planned.<br clear="left">
 
 [<img src="artwork/plaques/challenge-requirements/index.png" alt="/challenge-requirements" height="35" align="left">](skills/challenge-requirements)
-Pushes back on requirement details that cost far more in code than they give.<br clear="left">
+Pushes back on requirement details that cost too much, defeat their own purpose or break a promise.<br clear="left">
 
 [<img src="artwork/plaques/work-in-branch/index.png" alt="/work-in-branch" height="35" align="left">](skills/work-in-branch)
 Makes sure work lands on a feature branch instead of `main`.<br clear="left">

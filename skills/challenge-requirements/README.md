@@ -1,9 +1,15 @@
 # <img src="../../artwork/plaques/challenge-requirements/heading.png" alt="/challenge-requirements" height="244">
 
-Pushes back on the few requirement details that cost far more in code than they give the
-customer, before anything is built. Often these details are a wrong memory of how the
-application works. It puts each one to you with what it costs and what giving it up would
-unlock.
+Pushes back on the few requirement details that would do the customer a disservice, before
+anything is built:
+
+- They cost far more in code than they give, often because of a wrong memory of how the
+  application works.
+- They work against what the change is for, e.g. new required fields in a form that was meant
+  to get shorter.
+- They break a promise your application makes to its users.
+
+It puts each one to you with the evidence, the alternatives, and what giving it up would unlock.
 
 ## How to use
 

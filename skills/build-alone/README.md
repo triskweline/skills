@@ -33,7 +33,7 @@ other skills in the command are recommended companions, see below.
 This skill works best with the following companions:
 
 - [`/agree-on-everything`](../agree-on-everything): settles every open question with you before the autonomous run starts.
-- [`/challenge-requirements`](../challenge-requirements): questions requirement details that cost far more than they give, while you are still there.
+- [`/challenge-requirements`](../challenge-requirements): questions requirement details worth pushing back on, while you are still there.
 - [`/work-in-branch`](../work-in-branch): keeps the work on a properly named feature branch.
 - [`/code-like-me`](../code-like-me): shapes the design by the maintainer's taste in code; replace it with your own taste, or leave it out.
 - [`/trim-code`](../trim-code): simplifies the working change before you review it.

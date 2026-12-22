@@ -39,15 +39,15 @@ If all are available, say nothing about it and go on. For each missing skill, sa
 
 | Skill | Role in this skill |
 | --- | --- |
-| `/challenge-requirements` | Finds the few requirement details that cost far more than they give the customer; they are discussed first. |
+| `/challenge-requirements` | Finds the few requirement details worth pushing back on, because they cost too much, work against the change's purpose or break a promise; they are discussed first. |
 | `/pick-battles` | Cuts a long list of decisions down to the ones that most need the human, when the human asks for it at the start. |
 | `/code-like-me` | Supplies the human's principles for code design, so leans on code decisions follow their taste. |
 
-## Simplifications
+## Questionable requirements
 
-Some requirement details cost far more in code than they give the customer, and giving one up can make several other decisions unnecessary. Once you have found your own decisions, find these details with the `/challenge-requirements` skill. Put the decisions it returns first, since they shape the others; in a series with chapters, they form the first chapter, named Simplifications. Say in each which of your decisions it would make unnecessary. Don't raise a detail among your own decisions that one of them already covers: a decision that depends on its outcome is a placeholder. For an "ask the customer" decision, write its question for the customer below the record at the end.
+Some requirement details cost far more in code than they give the customer, work against the purpose of the change, or break a promise the application makes. Giving one up can make several other decisions unnecessary. Once you have found your own decisions, find these details with the `/challenge-requirements` skill. Put the decisions it returns first, since they shape the others; in a series with chapters, they form the first chapter, named Requirements. Say in each which of your decisions it would make unnecessary, if any. Don't raise a detail among your own decisions that one of them already covers: a decision that depends on its outcome is a placeholder. For an "ask the customer" decision, write its question for the customer below the record at the end.
 
-Any answer, a simplification's in particular, may change other open decisions: make them obsolete, rewrite their question, or add new ones. A rewritten decision keeps its code and gets a new title. Say so in one sentence right after the answer, e.g. "Since *2A (reuse the late check)*, **5 (delay threshold)** and **7 (threshold settings)** are obsolete, and **6 (delay notice)** now asks who gets the notice."
+Any answer, one to these decisions in particular, may change other open decisions: make them obsolete, rewrite their question, or add new ones. A rewritten decision keeps its code and gets a new title. Say so in one sentence right after the answer, e.g. "Since *2A (reuse the late check)*, **5 (delay threshold)** and **7 (threshold settings)** are obsolete, and **6 (delay notice)** now asks who gets the notice."
 
 ## Starting
 
