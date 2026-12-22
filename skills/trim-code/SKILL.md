@@ -274,6 +274,8 @@ Typical cases:
   produce, a rescue around code that can't raise: an early error is enough, and if the case
   ever happens, the developers get an error report. A fallback for a case the schema or the
   outside world allows is not a trim: weigh it by "Loud or silent".
+- **Prompts.** Text an LLM executes, like a prompt, is code, but changing it changes
+  behavior silently: a decision, unless an evaluation shows the effect.
 - **Data and protective checks.** Removing data, and weakening a protective check, is almost
   always a decision; apply it only in plainly harmless cases, like a column the diff itself
   just added. Protective checks guard what gets stored or sent: authorization, validations,

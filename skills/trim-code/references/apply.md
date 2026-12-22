@@ -96,8 +96,8 @@ the idea that broke it and handle it by the rules above for a failing test.
 
 When you revert, undo only that idea, with `undo`; it also reverses an idea still in
 progress. Never discard the diff's own uncommitted work. Don't commit, unless the human or
-the calling skill's workflow asks for it. When it does, commit each idea as soon as its tests
-pass, so no two ideas share a commit.
+the calling skill's workflow asks for it. When it does, commit each snapshot as soon as its
+tests pass, so no two snapshots share a commit.
 
 Before you report, run `check`: it says for each applied idea whether it can still be undone
 on its own. Where it can't, the report says which later ideas the undo would have to be
